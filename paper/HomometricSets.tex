@@ -1,0 +1,1072 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[a4paper,hmargin=22mm,vmargin=22mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Alexey Kravatskiy},bookmarksnumbered=true}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dash}{\textemdash}
+\newcommand{\wide}[2]{\begin{tabular*}{#1\linewidth}{@{\extracolsep{\fill}}#2@{}}}
+\newcommand{\narrowend}{\end{tabular*}}
+\hypersetup{pdftitle={Homometric sets of six, seven and eight points in cyclic groups}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Hk}{H_{k,m}}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\supp}{supp}
+\definecolor{sea}{HTML}{00685F}
+\definecolor{mid}{HTML}{465E70}
+\definecolor{hair}{HTML}{A6B6BD}
+\definecolor{carmine}{HTML}{B44328}
+\definecolor{ink}{HTML}{172F43}
+\newcommand{\pic}[3]{\begin{minipage}{0.244\linewidth}
+\centering
+\begin{tikzpicture}[x=1.42cm,y=1.42cm]
+  \draw[hair,line width=.55pt](0,0) circle (1);
+  \foreach \pt in {0,...,35}{\fill[mid!60] ({90-10*\pt}:1) circle (0.85pt);}
+  \draw[sea!55,line width=.75pt] plot[variable=\p,samples at={#1}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
+  \draw[carmine!75,line width=.8pt] plot[variable=\p,samples at={#2}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
+  \foreach \pt in {#1}{\fill[sea] ({90-10*\pt}:1) circle (2.65pt);}
+  \foreach \pt in {#2}{\fill[carmine] ({90-10*\pt}:1) circle (2.65pt);}
+\end{tikzpicture}\\[1pt]
+{\fontsize{8.6}{10}\selectfont $#3$}
+\end{minipage}}
+\newcommand{\cir}[3]{\begin{minipage}{0.193\linewidth}
+\centering
+\begin{tikzpicture}[x=1.255cm,y=1.255cm]
+  \draw[hair,line width=.55pt](0,0) circle (1);
+  \foreach \pt in {0,...,30}{\fill[mid!72] ({90-360*\pt/31}:1) circle (0.85pt);}
+  \foreach \a in {#1}{\foreach \b in {#1}{\ifnum\a<\b
+    \draw[ink!30,line width=.36pt]({90-360*\a/31}:1)--({90-360*\b/31}:1);
+    \fi}}
+  \draw[sea,line width=1.5pt]({90-360*#2/31}:1)--({90-360*#3/31}:1);
+  \foreach \pt in {#1}{\fill[ink] ({90-360*\pt/31}:1) circle (2.15pt);}
+  \foreach \pt in {#2,#3}{\fill[sea] ({90-360*\pt/31}:1) circle (2.7pt);}
+\end{tikzpicture}\\[-1pt]
+{\fontsize{8.3}{10}\selectfont $#1$}
+\end{minipage}}
+\title[Homometric sets in cyclic groups]{Homometric sets of six, seven and eight points\\ in cyclic groups}
+\author{Alexey Kravatskiy}
+\address{MIRIAI (Moscow Independent Research Institute of Artificial Intelligence), Moscow, Russia}
+\email{\href{mailto:kravatskii.a@miriai.org}{kravatskii.a@miriai.org}}
+\date{30 December 2026}
+\subjclass[2020]{Primary 05A15. Secondary 05B10, 94A12, 00A65}
+\keywords{Homometric sets, cyclic groups, interval multisets, Z-relation, turnpike problem}
+\begin{document}
+\begin{abstract}
+We classify the $k$-element subsets of a cyclic group that have the same
+multiset of pairwise distances, up to translation and inversion, for
+$k=6,7,8$. The largest numbers of inequivalent realizations are $5$, $8$
+and $12$, respectively. We count the distance multisets of each multiplicity
+for every group order. For arbitrary fixed $k$ we prove existence and
+uniqueness, up to equivalence, of an irredundant catalogue of reduced linear
+templates. A computer-assisted enumeration using cyclic gaps yields
+$37$, $265$ and $1\,637$ such templates for pairs at the three weights.
+On the real line the corresponding minima are $1$, $6$ and $17$.
+At these weights every multiset of distances on the line has at most two
+realizations up to isometry, even when distances repeat.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{sec:intro}
+
+In a division of the octave into $36$ equal steps, consider the eight notes
+\[
+                \{0,1,3,6,12,15,19,27\}.
+\]
+Hold the antipodal pair $\{1,19\}$ fixed and move the other six notes
+by three steps. The internal intervals in each block are unchanged.
+The twelve directed intervals from the moving block to the fixed one
+run through all residues congruent to $1$ modulo $3$, once each.
+The move permutes these intervals. Reflecting the moving block alone
+gives further realizations. Together these operations produce twelve
+chords with the same interval counts, inequivalent under transposition
+and inversion. Can there be a thirteenth, perhaps in a finer division
+of the octave?
+
+\begin{figure}[ht]
+\centering
+\pic{0,3,6,12,15,27}{1,19}{0,1,3,6,12,15,19,27}\hfill
+\pic{3,6,9,15,18,30}{1,19}{1,3,6,9,15,18,19,30}\hfill
+\pic{6,9,12,18,21,33}{1,19}{1,6,9,12,18,19,21,33}\hfill
+\pic{0,9,12,15,21,24}{1,19}{0,1,9,12,15,19,21,24}
+\caption{Four realizations of one interval multiset in $\Z_{36}$. The
+diameter joins the two fixed notes. The hexagon rotates by three steps
+between consecutive drawings.}\label{fig:chords}
+\end{figure}
+
+\subsection{The reconstruction problem}
+For $A\subseteq\Z_n=\Z/n\Z$ of size $k$, form the multiset
+\[
+ D_n(A)=\bigl\{\!\bigl\{\min(|x-y|,n-|x-y|):\{x,y\}\subseteq A,\ x\ne y\bigr\}\!\bigr\},
+\]
+using representatives in $[0,n)$. We call $k$ the \emph{weight}. Two sets are \emph{homometric} if these multisets agree. A \emph{bracelet} is an orbit under $x\mapsto b\pm x$. We do not quotient by any other units. A \emph{fibre} is the set of all bracelets with a given distance multiset, also called its \emph{signature}. Write $\Hk(n)$ for the number of fibres of exactly $m$ bracelets, and $M(k)$ for the largest size over all $n$.
+
+The directed difference multiset $\Delta A$ consists of $y-x$ for $x,y\in A$, $x\ne y$. Each distance $d$ gives $d$ and $-d$, with two copies even when $2d=n$. Thus $D_n$ and $\Delta$ determine each other. Adding $k$ copies of zero gives the autocorrelation of the indicator of $A$. Its discrete Fourier transform is $|\widehat{\mathbf 1_A}|^2$. The same reconstruction question describes a binary phase retrieval problem and, in musical set theory, the classification of Z-related pitch-class sets.
+
+\subsection{Classification and enumeration}
+Rosenblatt \cite[Theorem 3.9]{R} treats four points. Erickson and
+Jones \cite[Problems 1.1 and 5.2]{EJ} classify the five-point pairs
+and count the resulting classes. They ask for a description at higher
+weights. In this paper each pair of bracelets is unordered, and the
+quantity we count is the number of entire fibres. For example, a fibre
+of size three contributes one to $H_{k,3}$ and zero to $H_{k,2}$.
+The number of unordered pairs is $\sum_{m\ge2}\binom m2\Hk(n)$.
+
+\begin{mainthm}[Computer-assisted classification]\label{thm:A}
+For $k=6,7,8$ the following table gives all possible nontrivial fibre
+sizes in cyclic groups of arbitrary order. The accompanying catalogue
+generates every unordered pair of distinct bracelets in a common fibre
+and is minimal in the linear format of Section~\ref{sec:templates}.
+\begin{center}\normalfont\small
+\wide{.92}{cccl}\toprule
+$k$ & $M(k)$ & Cyclic templates & Possible sizes $m\ge2$\\\midrule
+6 & 5 & 37 & $2,3,4,5$\\
+7 & 8 & 265 & $2,3,4,5,6,8$\\
+8 & 12 & $1\,637$ & $2,3,4,5,6,8,10,12$\\
+\bottomrule\narrowend
+\end{center}
+For every $n\ge1$ and $m\ge2$ we have
+\begin{equation}\label{eq:divisors}
+                  \Hk(n)=\sum_{d\mid n} P_{k,m,d}(n),
+\end{equation}
+where Appendix~\ref{app:A} lists every nonzero polynomial.
+\end{mainthm}
+
+In particular the answer to the opening question is negative.
+The table below gives the least order $n$ at which a given size occurs.
+A dash indicates an impossible size.
+\begin{center}\renewcommand{\arraystretch}{1.19}
+\wide{.91}{crrrrrrrr}\toprule
+$k\backslash m$ & 2&3&4&5&6&8&10&12\\\midrule
+6 & 12 & 16 & 24 & 31 & \dash & \dash & \dash & \dash\\
+7 & 12 & 16 & 24 & 30 & 24 & 36 & \dash & \dash\\
+8 & 12 & 18 & 16 & 28 & 24 & 48 & 45 & 36\\
+\bottomrule\narrowend\end{center}
+
+\subsection{Method of proof}
+Matching all distances of two six-point sets by a bijection already
+allows $15!$ permutations. Ordering the points around the circle replaces
+this choice by a sequence of much smaller ones. Once the common gaps have
+been matched, the shortest unresolved interval must fill a gap on the
+other side. Treating equalities as separate cases gives a finite search
+that is independent of the circumference.
+
+Two different questions remain after this search. Which descriptions of
+pairs are redundant? How many partners does a given set have when it lies
+in several descriptions? The first leads to the canonical catalogue
+of Theorem~\ref{thm:B}. For the second we intersect the domains of the
+linear maps found by the search and count integral points in each stratum.
+This distinction is essential even for the example in
+Figure~\ref{fig:chords}, whose single signature accounts for $66$ pairs.
+
+Sections~\ref{sec:line}--\ref{sec:general} give consequences on the line,
+describe the largest fibres and treat arbitrary weights.
+Sections~\ref{sec:search}--\ref{sec:counts} prove Theorem~\ref{thm:A}.
+Section~\ref{sec:verify} describes the verification.
+\section{Canonical linear templates}\label{sec:templates}
+For arbitrary $k$ we consider the problem of describing all homometric
+pairs in all cyclic groups by a single finite list of formulas.
+The order of the group is part of each instance.
+A template is an unordered pair of lists $A,B$ of $k$ points in
+\[
+                          G=\Z^r\oplus\Z_d,\qquad d\ge1 .
+\]
+We call it \emph{reduced} if the directed differences generate $G$. In a reduced template we require that the lists consist of distinct points, are incongruent under translations and sign, and satisfy $\Delta A=\Delta B$ in $G$. Choose $x_1,\ldots,x_r\in\Z_n$ freely. Choose $t\in\Z_n$ of \emph{exact} order $d$, which requires $d\mid n$. Use $t=0$ if $d=1$. Evaluate each row by
+\[
+                 (b_1,\ldots,b_r,c)\longmapsto
+                     b_1x_1+\cdots+b_rx_r+ct .
+\]
+Discard collisions within either list and instances in which the sets become congruent. Equivalently, we use every homomorphism to a cyclic group that is injective on the torsion subgroup. The formal equality of differences proves homometry after evaluation.
+
+For each remaining pair, put an undirected edge between its two bracelets. Ignore duplicate edges. With a complete catalogue the nontrivial fibres are exactly the connected components with at least two vertices. Each is a clique since every pair appears.
+
+A \emph{complete catalogue} is a finite list whose outputs are precisely
+the nontrivial homometric pairs in all cyclic groups. Call it
+\emph{irredundant} if removal of any entry destroys completeness.
+The following table refines Theorem~\ref{thm:A} by free rank.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\wide{.92}{crrrrrr}\toprule
+&\multicolumn{5}{c}{Number of free variables $r$}&\\
+\cmidrule(lr){2-6}
+Weight&4&3&2&1&0&Total\\\midrule
+6&\dash&1&6&6&24&37\\
+7&\dash&4&17&51&193&265\\
+8&2&13&41&215&1,366&1,637\\
+\bottomrule\narrowend\end{center}
+
+\begin{mainthm}[Canonical catalogue]\label{thm:B}
+For every fixed $k\ge 2$ there is a finite complete catalogue of reduced templates. After eliminating redundant entries, it is unique up to group isomorphisms, translations and signs on each list, and exchange. Its cardinality is minimal even among catalogues using arbitrary free ranks and possibly unused coordinates, with the same specialization rule.
+\end{mainthm}
+
+\subsection{Existence}
+Root each list at zero and use formal generators $a_2,\ldots,a_k,b_2,\ldots,b_k$. For each bijection of the $k(k-1)$ ordered pairs of different indices to a second copy, impose the matched difference equations $a_i-a_j=b_u-b_v$. This defines a finitely generated abelian group $H$. Its torsion subgroup $T$ is finite. For every $K\le T$ with $T/K$ cyclic, use the images of the two rooted lists in $H/K$. Omit collisions and congruences. These images generate the quotient, which has cyclic torsion, and the formal differences match.
+
+An actual homometric pair determines some such bijection and a homomorphism $H\to\Z_n$. Take $K$ to be the kernel on $T$. Then $T/K$ is cyclic and its image is faithful. Collisions and congruences in the quotient would persist in the given pair. Thus this finite construction covers every pair.
+
+\subsection{A finite cover lemma}
+For a template $U$ let $\ff(U)$ be all its nontrivial outputs, recording the order $n$ with each unordered pair of bracelets. The key point is that covering one template by finitely many others forces containment in a \emph{single} one.
+
+\begin{lemma}\label{lem:cover}
+Suppose $U,V_1,\ldots,V_h$ are reduced templates and $\ff(U)\subseteq\bigcup_i\ff(V_i)$. For some $i$ there is a surjection $G_{V_i}\to G_U$ injective on torsion that carries the two formal sets of $V_i$ to those of $U$, up to the allowed symmetries. In particular $\ff(U)\subseteq\ff(V_i)$.
+\end{lemma}
+\begin{proof}
+Write $G_U=\Z^s\oplus\Z_e$. For each $V_i$ test whether such a map exists. Choose the order of the lists, signs, and bijections of their entries. The required images of every directed difference are now prescribed in $G_U$, with translations eliminated. These differences generate $G_{V_i}$. A presentation on this generating set has finitely many relations. Check those relations on the prescribed images, and check that the image of a generator of the finite factor has its full order. This last test uses one equality and finitely many inequalities. The resulting map is surjective since its images include all differences of $U$.
+
+All these tests, and distinctness and incongruence in $U$, involve only finitely many equalities in $G_U$. They can be preserved simultaneously under
+\[
+        (v,c)\longmapsto (\ell(v\bmod p),c)\in\Z_p\oplus\Z_e\simeq\Z_{pe}
+\]
+for a sufficiently large prime $p\nmid e$. For the finitely many nonzero free vectors in the tests take $p$ so that all reduce to nonzero vectors and their number is smaller than $p$. Their annihilators do not cover the dual vector space, so choose a linear functional $\ell$ outside the union. For $s=0$ only the identity on the finite factor is needed.
+
+This cyclic instance of $U$ is covered by some $V_i$. Its successful correspondence therefore passes the very same tests in $G_U$. Composition with admissible specializations proves the inclusion.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:B}] In an irredundant finite catalogue no family contains another. If two such catalogues are complete, apply Lemma~\ref{lem:cover} from the first to the second and then back. Both inclusions must be equalities. Surjections both ways force equal free ranks and equal torsion orders, so the resulting maps are isomorphisms. This proves uniqueness.
+
+A competing record may have unused coordinates. If it has any nontrivial output, the formal lists must be collision-free and incongruent. If their formal difference multisets differed, the same finite separation argument would give an invalid cyclic output. Translate each list to contain zero and restrict the ambient group to the subgroup generated by its differences. This preserves admissibility of every old evaluation and can only enlarge the family. The resulting reduced records still give a complete catalogue. Deleting redundant records now proves the lower bound.\end{proof}
+
+\begin{remark}
+Minimality refers to one pair of linear lists per record with one
+exact-order parameter. Allowing arbitrary case distinctions within a
+record would make the number of records meaningless.
+\end{remark}
+\section{Homometric sets on the line}\label{sec:line}
+
+\begin{mainthm}\label{thm:C}
+In any torsion-free abelian group, using directed differences and identifying translations and sign, every nontrivial fibre of size-$k$ subsets for $k=6,7,8$ consists of exactly two members. All such pairs arise from the templates with $d=1$. On the real line these lists have minimum sizes $1,6,17$ among pairs of real linear formulas with unrestricted real parameters. No condition on repeated distances is required.
+\end{mainthm}
+\subsection{Prime cyclic groups}
+Here are the prime-order consequences of Appendix~\ref{app:A}. The thresholds also exceed or equal every prime occurring as a template order $d$ for the corresponding weight.
+\begin{center}\renewcommand{\arraystretch}{1.27}
+\wide{.91}{cccc}
+\toprule
+$k$ & Prime range & $H_{k,2}(p)$ & $H_{k,m}(p)$ for $m>2$\\\midrule
+6 & $p>31$ & $(p-1)(p-11)/12$ & 0\\
+7 & $p>47$ & $(p-1)(p-3)/4$ & 0\\
+8 & $p>67$ & $(p-1)(2p-17)/2$ & 0\\
+\bottomrule\narrowend\end{center}
+For example, the common test order $p=71$ gives 350, 1,190 and 4,375 nontrivial fibres. These are counts of distinct distance multisets.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}] Translate the input sets to contain zero. The subgroup they generate is free abelian of finite rank. If there are three pairwise incongruent realizations, reduce to a large prime using the finite separation argument of Lemma~\ref{lem:cover}, preserving distinctness and all failures of congruence. This contradicts the table.
+
+If a pair belongs to no $d=1$ template, the failure of every possible correspondence is again a finite list of tests. One can use the relations in Lemma~\ref{lem:cover}, or simply try all directed differences as parameters since each free basis vector is a formal difference in the computed templates. Preserve all failures simultaneously in a large prime group. Only $d=1$ can contribute there, contradicting Theorem~\ref{thm:A}. Formal differences prove the converse. On $\R$ the absolute distances and the signed differences determine each other.
+
+For minimality, each retained template has a private cyclic output by Section~\ref{sec:graphs}. Lift its parameter values to integers and evaluate without modular reduction. This pair remains nontrivial. If a second $d=1$ template realized the lifted pair over $\R$, its parameters would be integral differences. Reducing modulo the original order would contradict privacy.
+
+Now consider any competing linear family with a nontrivial output. Collisions, congruences and membership in any of our line families are each finite unions of linear subspaces of its parameter space. For membership, substitute all possible directed differences and test the resulting point correspondences. Since finitely many proper subspaces cannot cover a real vector space, one of the listed families covers the whole nontrivial output of the competitor. It can cover at most one private pair. This proves the claimed minima.\end{proof}
+
+\begin{remark}
+The same finite separation argument extends Theorem~\ref{thm:A}'s pair catalogue and its multiplicity bounds to abelian groups in which every finite subgroup is cyclic. Apply it in the subgroup generated by the rooted input, which is a free abelian group of finite rank in direct sum with a finite cyclic group.
+\end{remark}
+
+\subsection{Explicit real parameters}
+Allow arbitrary real parameters, discard repeated points and congruent pairs, and take translations and reflections of the two sets independently. For integer sets the same formulas work with integer parameters, since the displayed changes of basis are unimodular and the original free variables occur as directed differences.
+
+\subsubsection*{Six points}
+The single family, record 2, takes the familiar form
+\[
+\begin{aligned}
+ A&=\{0,x,y-2x,2y-2x,2y,3y-x\},\\
+ B&=\{0,x,y+2x,2y-x,2y+x,3y-x\}.
+\end{aligned}
+\]
+Taking $x=1,y=6$ gives Bloom's example \cite{Bloom}. The distinct-distance problem was studied by Bekir and Golomb \cite{BG}. Our calculation includes repeated distances throughout.
+
+\subsubsection*{Seven and eight points}
+For the following rows put $A=xU\cup(y+xV)$ and $B=xU'\cup(y+xV')$. The IDs refer to the corresponding weight in the catalogue.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\wide{.98}{rrllll}\toprule
+$k$&ID&$U$&$V$&$U'$&$V'$\\\midrule
+7&5&$0,1,3,6$&$0,1,5$&$0,3,5,6$&$0,4,5$\\
+8&16&$0,1,7,9,13$&$0,1,5$&$0,4,6,12,13$&$0,4,5$\\
+8&17&$0,1,3,4,7$&$0,1,5$&$0,3,4,6,7$&$0,4,5$\\
+8&18&$0,2,3,6,9$&$0,2,7$&$0,3,6,7,9$&$0,5,7$\\
+\bottomrule\narrowend\end{center}
+For weight eight, record 19, put $C=\{-2x-y,-2x,-2x+y,0,x\}$ and take
+\[
+      A=C\cup\{-x-3y,-2y,y\},\qquad B=C\cup\{-x+3y,-y,2y\}.
+\]
+
+\subsubsection*{The remaining pairs up to a common nonzero scale}
+\begin{center}\small\renewcommand{\arraystretch}{1.085}
+\wide{.95}{rrll}\toprule
+$k$&ID&$A$&$B$\\\midrule
+7 & 22 & $0,2,4,7,11,12,17$ & $0,2,7,9,12,13,17$\\
+7 & 23 & $0,2,3,7,9,10,15$ & $0,2,7,8,9,12,15$\\
+7 & 24 & $0,1,4,5,11,13,16$ & $0,1,5,10,12,13,16$\\
+7 & 25 & $0,1,3,4,9,11,15$ & $0,1,7,9,11,12,15$\\
+7 & 26 & $0,1,2,5,7,9,12$ & $0,1,5,7,8,10,12$\\
+8 & 57 & $0,3,6,8,13,14,18,23$ & $0,3,8,11,13,17,18,23$\\
+8 & 58 & $0,3,5,6,11,12,15,19$ & $0,3,6,7,9,14,15,19$\\
+8 & 59 & $0,2,3,8,10,11,15,20$ & $0,2,7,8,9,12,17,20$\\
+8 & 60 & $0,2,3,6,13,14,18,21$ & $0,2,3,10,14,15,18,21$\\
+8 & 61 & $0,2,3,5,6,12,16,21$ & $0,2,11,12,15,16,18,21$\\
+8 & 62 & $0,1,6,8,9,14,18,21$ & $0,1,8,9,13,15,18,21$\\
+8 & 63 & $0,1,3,8,10,16,18,22$ & $0,1,7,9,15,17,19,22$\\
+8 & 64 & $0,1,3,6,7,12,14,16$ & $0,1,5,7,11,13,14,16$\\
+8 & 65 & $0,1,3,4,9,11,13,16$ & $0,1,3,8,10,12,13,16$\\
+8 & 66 & $0,1,2,8,10,15,19,22$ & $0,1,8,9,15,18,20,22$\\
+8 & 67 & $0,1,2,5,6,8,10,13$ & $0,1,5,6,8,9,11,13$\\
+8 & 68 & $0,1,2,3,8,11,13,15$ & $0,1,2,8,10,12,13,15$\\
+8 & 69 & $0,1,2,3,4,8,12,15$ & $0,1,8,9,11,12,13,15$\\
+\bottomrule\narrowend\end{center}
+\section{Extremal fibres and exact factorizations}\label{sec:extremal}
+Write $I_d(n)=\one_{d\mid n}$, and define $B_L(n)$ to be zero if $L\nmid n$ and $\lfloor(t-1)/2\rfloor$ if $n=Lt$.
+\begin{mainthm}\label{thm:D}
+The largest multiplicities and their counts are
+\[
+   \begin{aligned}
+     M(6)&=5, & H_{6,5}(n)&=I_{31}(n),\\
+     M(7)&=8, & H_{7,8}(n)&=B_{12}(n),\\
+     M(8)&=12,& H_{8,12}(n)&=B_{12}(n).
+   \end{aligned}
+\]
+\end{mainthm}
+These equalities follow from Theorem~\ref{thm:A}. We now identify the actual sets in every extremal fibre.
+
+\subsection{A perfect difference set in the regular 31-gon}
+\begin{figure}[ht]
+\centering
+\cir{0,1,3,8,12,18}{1}{8}\hfill
+\cir{0,1,4,6,13,21}{6}{13}\hfill
+\cir{0,1,4,10,12,17}{10}{17}\hfill
+\cir{0,1,3,10,14,26}{3}{10}\hfill
+\cir{0,1,8,11,13,17}{1}{8}
+\caption{Five perfect difference sets in $\Z_{31}$. Every distance
+from $1$ to $15$ occurs once in each set. The marked chord has length
+$7$ in the cyclic metric.}\label{fig:31}
+\end{figure}
+
+The class in Figure~\ref{fig:31} was already known \cite{Wild}.
+The ordered differences of $A=\{0,1,3,8,12,18\}$ cover every nonzero residue modulo 31 once. Multiplication by $2^j$ for $0\le j<5$ preserves this property. The displayed sets are the distinct lexicographic minima of the resulting bracelets. When $31\mid n$, multiply their entries by $n/31$. The five remain inequivalent since any translation matching two nonempty subsets of the subgroup lies in that subgroup. The count proves uniqueness.
+
+\subsection{A transversal and a coset}
+Choose $q>h\ge2$ and let $L=qh$. In $\Z_L$ take a transversal $P$ of the residues modulo $q$ with trivial dihedral stabilizer. In $\Z_{Lt}$ choose $0<a<t/2$. For both signs $s$ and $0\le j<q$ form
+\[
+       S_{s,j}=t(sP+j)\ \cup\ \{a+qtb:0\le b<h\}.
+\]
+The cross-differences cover $a+t\Z_L$ exactly once, since reduction modulo $q$ determines the element of $P$. The internal differences are fixed. Any congruence must preserve the larger block, so its translation is zero modulo $t$ and its sign is positive since $2a\ne t$. The smaller block forces translation by a multiple of $qt$. Triviality of the stabilizer now gives $2q$ distinct bracelets.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\wide{.90}{rrrrlr}\toprule
+$k$&$q$&$h$&$L$&$P$&Size\\\midrule
+7&4&3&12&$0,1,3,6$&8\\
+8&6&2&12&$0,1,2,4,5,9$&12\\
+9&7&2&14&$0,1,2,3,5,6,11$&14\\
+\bottomrule\narrowend\end{center}
+The listed transversals have trivial stabilizers by inspection. The shortest interval recovers $a$, so the first two rows exhaust the counts above. The final row gives a lower bound.
+
+\subsection{A classification by two blocks}\label{sub:blocks}
+The extremal construction has a useful converse. It gives the following short classification of nine multiplicities across the three weights. For all other multiplicities the pair catalogue still applies.
+
+\begin{mainthm}\label{thm:E}
+In each row of the table, every class of size $m$ arises uniquely from a factorization in Appendix~\ref{app:B} and an admissible offset, or by scaling one exceptional signature from that appendix. We suppress the argument $n$ in $B_L$ and $I_d$.
+\begin{center}\normalfont\small\renewcommand{\arraystretch}{1.14}
+\wide{.91}{rrrrl}\toprule
+$k$&$m$&Factorizations&Exceptions&$\Hk(n)$\\\midrule
+6&4&3&6&$3B_8+2I_{24}+4I_{32}$\\
+6&5&0&1&$I_{31}$\\\midrule
+7&5&3&0&$3B_{10}$\\
+7&6&2&1&$2B_{12}+I_{24}$\\
+7&8&1&0&$B_{12}$\\\midrule
+8&5&8&18&$8B_{15}+6I_{28}+4I_{30}+8I_{32}$\\
+8&8&12&0&$12B_{16}$\\
+8&10&4&0&$4B_{15}$\\
+8&12&1&0&$B_{12}$\\
+\bottomrule\narrowend\end{center}
+\end{mainthm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+\emph{Construction.}
+For an entry $P,Q\subseteq\Z_L$ in Appendix~\ref{app:B}, $|P|+|Q|=k$ and the map $(p,q)\mapsto q-p$ is bijective onto $\Z_L$. Equivalently, $|P||Q|=L$ and $(P-P)\cap(Q-Q)=\{0\}$. This condition survives independent reflection and translation of the two blocks. For $n=Lt$ choose an integer offset $0<a<t/2$ and form
+\[
+                       tP'\ \cup\ (a+tQ')
+\]
+with $P',Q'$ ranging independently over all dihedral images in $\Z_L$. Internal differences stay fixed and the cross-differences in one direction give $a+t\Z_L$ once each.
+
+Write $o(P)$ for the number of dihedral images of $P$. The two block types are distinct. A translation preserving $\{0,a\}$ modulo $t$ must be zero modulo $t$. A reflection would exchange the blocks, which are inequivalent. Thus the quotient is by simultaneous translation in $\Z_L$. This action is free since any common stabilizing translation would fix a pair with a prescribed difference by uniqueness. The number of resulting bracelets is
+\[
+                               m=o(P)o(Q)/L .
+\]
+The two smallest distinct positive representatives of directed differences are $a,t-a$. This recovers the offset and $L$ at fixed $n$. The remaining question is whether some additional realization could belong to the same fibre.
+
+\emph{Recovery in the quotient.}
+Reduce any realization of the signature of the construction modulo $t$. All differences in the quotient are in $\{0,a,-a\}$. Fixing one occupied residue shows that there are at most three. Three would require $3a=0$ modulo $t$, and their multiplicities $u,v,w$ would satisfy
+\[
+             u+v+w=k,\qquad uv+vw+wu=L,\qquad u,v,w>0 .
+\]
+Indeed each pair of distinct residues contributes exactly one orientation to the residue $a$. The possible values of $uv+vw+wu$ and the required values of $L$ are disjoint.
+\begin{center}\renewcommand{\arraystretch}{1.16}
+\wide{.81}{cll}\toprule
+$k$ & Possible sums for three residues & Required $L$\\\midrule
+6 & $9,11,12$ & 8\\
+7 & $11,14,15,16$ & $10,12$\\
+8 & $13,17,19,20,21$ & $12,15,16$\\
+\bottomrule\narrowend\end{center}
+There are therefore exactly two occupied residues. By a translation and possibly a reflection put them at $0,a$, with the larger block at zero. Their sizes sum to $k$ and multiply to $L$, so they are determined. When the sizes agree we may arrange the block types in either order. The full cross-differences force an exact factorization in $\Z_L$.
+
+\emph{Recovering the block types.}
+The internal signature is the sum of the two directed difference multisets in $\Z_L$, read from the multiples of $t$. For each of the six pairs $(k,L)$ in the table, enumerate the two block sizes just determined, using one representative of each bracelet at order $L$. Test bijectivity and record the internal signature, identifying exchange when the sizes agree. Each signature occurs once in these lists, including those outside the multiplicities of Theorem~\ref{thm:E}. This recovers the two block types and proves that every constructed class has exactly the stated size.
+
+\emph{Exceptions and exhaustion.}
+A signature of order $N$ is primitive if its directed differences generate $\Z_N$. In a group of order $n$ the subgroup generated by the differences is intrinsic. Translating one point to zero places every point in that subgroup, and the same holds for all partners. Hence scaling a primitive signature from $N$ to $n$ gives one class of unchanged size for each $N\mid n$. The primitive order is recovered by dividing $n$ by the gcd of $n$ and all the differences.
+
+Each exception in Appendix~\ref{app:B} is primitive. Its size, distinctness and absence from the corresponding construction are checked at the primitive order. A constructed pair of blocks remains of the same type after division by $\gcd(a,t)$, so an exceptional signature stays exceptional at every multiple. Each factorization supplies $B_L(n)$ classes and each exception supplies $I_N(n)$. Their sum agrees identically with Appendix~\ref{app:A}. \end{proof}
+\section{Two results for arbitrary weights}\label{sec:general}
+The transversal construction gives a lower bound with no enumeration.
+
+\begin{proposition}\label{prop:growth}
+For all $k\ge8$, $M(k)\ge 2k-4$.
+\end{proposition}
+\begin{proof}
+Use Section~\ref{sec:extremal} with $h=2$ and $q=k-2$. For $q=7$ take the listed transversal. For $q=6$ or $q\ge8$ replace $3$ in $\{0,\ldots,q-1\}$ by $q+3$. Its cyclic gaps have two consecutive, distinct, unique lengths $4$ and $q-3$. A symmetry must fix both adjacent gap positions, hence is the identity.
+\end{proof}
+The values $M(4)=2$, $M(5)=3$ from \cite{R,EJ} and our $M(6)=5$, $M(7)=8$ might suggest the next Fibonacci number. The actual value is $M(8)=12$. At weight nine the construction gives fourteen at order 42. We leave the upper bound open.
+
+\subsection{Why divisors appear}
+
+\begin{proposition}\label{prop:polys}
+For fixed $k\ge2$ and $m\ge1$ there are finitely many nonzero rational polynomials $P_{k,m,d}$ of degree at most $k-1$ such that $\Hk(n)=\sum_{d\mid n}P_{k,m,d}(n)$ for all $n\ge1$. The polynomials are unique.
+\end{proposition}
+\begin{proof}
+Label a rooted set by $(0,x_2,\ldots,x_k)$ with distinct entries. Every partner has a representative containing zero, so its remaining entries are drawn from the finitely many expressions $x_i-x_j$, with $x_1=0$. Distinctness, homometry, congruence, and the number $s$ of signed translations fixing the source are all determined by Boolean combinations of homogeneous linear congruences. This also gives a bound on fibre size depending only on $k$.
+
+A bracelet with stabilizer order $s$ has $2n/s$ distinct images. Each has $k!$ labellings, and a fraction $1/n$ of all these labellings have first point zero. Thus sum the indicator of multiplicity $m$ over valid rooted inputs with weight $s/(2k!m)$. On each cell of the finite congruence arrangement the indicator and weight are constant.
+
+By inclusion-exclusion it suffices to count solutions of $Mx=0$ modulo $n$. With nonzero Smith invariants $a_1,\ldots,a_\ell$ the number is
+\[
+                        n^{k-1-\ell}\prod_{i=1}^{\ell}\gcd(n,a_i).
+\]
+Expand $\gcd(n,a)=\sum_{d\mid a,\ d\mid n}\varphi(d)$ and combine simultaneous divisibility constraints by taking least common multiples. To prove uniqueness, subtract two answers. For any index $e$, evaluate at $n=ep$ for arbitrarily large primes $p$ exceeding the support. The sum of the polynomials indexed by divisors of $e$ vanishes at infinitely many arguments. Induction on $e$ gives the claim.
+\end{proof}
+The same calculation works in any finite abelian group $G$ with translations and sign. Replace $n$ by $|G|$ and $\gcd(n,a_i)$ by the size of the kernel of multiplication by $a_i$ on $G$. Section~\ref{sec:counts} obtains the small-weight polynomials by a more economical integral-point calculation.
+\section{Enumeration by common gaps}\label{sec:search}
+We now begin the computational part of the proof of Theorem~\ref{thm:A}.
+\subsection{Cyclic words}
+Fix $k=6,7$ or $8$. Let $g=(g_0,\dots,g_{k-1})$ be the positive gap lengths in cyclic order. Their sum $N(g)$ is the circumference. An integral word yields the set of prefix sums up to, but excluding, the full sum. Changing the starting point and orientation induces the group $\D$ of the $2k$ permutations $i\mapsto j\pm i$ modulo $k$ on gap positions.
+
+A directed arc is a sum of $1$ to $k-1$ consecutive gaps. Each unordered pair supplies two arcs $d,N-d$, even when $2d=N$. Thus equal distance multisets at a fixed circumference are equivalent to equal multisets of directed arcs. During the search all gaps can be real. We will enumerate finitely many linear descriptions of pairs $(g,h)$ that work for every circumference.
+
+\subsection{Matching common gaps first}
+For two homometric words let $c$ be the multiset intersection size of their single gaps. Match all those occurrences bijectively and label them $1,\ldots,c$. The remaining gaps in opposite words have disjoint sets of values. Every arc of at least two gaps is strictly longer than the second smallest single gap, counting repetitions. The first two entries of the common arc multiset are therefore single gaps in both words. Consequently $c\ge2$. Also $c\ne k-1$ since the sums agree.
+
+For each $c$, choose the common positions in each word up to $\D$ and exchange. Fill these positions with labels in the first word and run through bijections to the second. Reduce the bijections by the two position stabilizers and, for identical position patterns, inversion of the bijection. The numbers of resulting patterns are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+$k\backslash c$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & Total\\
+\midrule
+6 & 6 & 13 & 33 & 0 & 10 & \dash & \dash & 62\\
+7 & 6 & 26 & 98 & 165 & 0 & 28 & \dash & 323\\
+8 & 10 & 46 & 283 & 791 & 1229 & 0 & 127 & 2486\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Replace the matched labels by positive variables $x_1,\ldots,x_c$, allowing accidental equalities. Start two lists of \emph{pending arcs}. Each contains the sums of all currently filled runs of length $2,\ldots,k-1$, with a separate occurrence for every start and length. Single common gaps are already matched. On filling any slot, add exactly the newly completed runs. Delete occurrences only in matched pairs, or when a new single gap consumes a pending arc of the opposite word. A known arc has strictly positive length.
+
+\subsection{The smallest missing gap}
+
+\begin{lemma}\label{lem:missing}
+If any single gap is missing in a valid completion of a partial
+matching, the shortest missing gap occurs as a pending arc on the
+other side, provided the initial matching of equal single gaps is maximal.
+\end{lemma}
+
+\begin{proof}
+If gaps remain unfilled, let $v$ be the smallest unfilled gap in a genuine completion with the chosen maximal matching. All missing single gaps of length $v$ are on just one side. Every still incomplete arc of at least two gaps is longer than $v$. Equality of the residual multisets forces a pending occurrence of $v$ on the opposite side. In particular a branch with no pending arcs and at least one unfilled gap cannot succeed.
+\end{proof}
+\subsection{Open cells and their closures}
+All decisions compare homogeneous linear forms in the $c$ variables. A search node represents the \emph{relative interior} of a pointed polyhedral cone. The initial cone is the nonnegative orthant, whose relative interior has all coordinates positive. Store the primitive integer extreme rays of the closed cone and the supports of their slacks in all inequalities used to define it. The initial inequalities are the coordinate inequalities.
+
+If $f$ takes both strict signs on the rays, the interior splits into the three nonempty cases $f<0$, $f=0$, $f>0$. The closures are obtained by imposing $f\le0$, $f=0$, $f\ge0$, respectively. Otherwise $f$ has a constant strict sign throughout the interior or vanishes identically. This follows because every interior point can be expressed using strictly positive coefficients on all rays. Subtract a sufficiently small multiple of the sum of the rays and expand the remainder.
+
+\subsection{Exact sections and half-spaces}
+
+\begin{lemma}\label{lem:cut}
+For a section by $f=0$, keep the old zero rays. For a cut by $f\ge0$, keep the old nonnegative rays. In both operations, for each pair of old rays $u,v$ with $f(u)>0>f(v)$, add the primitive vector proportional to
+\[
+                             f(u)v-f(v)u
+\]
+if no third old ray has slack support contained in $\supp(u)\cup\supp(v)$.
+\end{lemma}
+\begin{proof}
+The smallest face containing $u+v$ is obtained by setting to zero exactly the inequalities tight on both rays. Its extreme rays are precisely those with support contained in the indicated union. The support test therefore holds exactly for the two-dimensional faces. Every new extreme ray lies in the cutting hyperplane, in the relative interior of its smallest old face. The dimension must drop to one upon section, so that face has dimension two. Conversely the section of each crossing two-face yields an extreme ray.
+\end{proof}
+A crossing ray is a positive combination of its two parents, so its support on the old inequalities is exactly their union. For a half-space cut append a support bit for the new inequality on each strictly surviving old ray. Equality sections need no extra bit.
+
+\subsection{Preserving lower-dimensional solutions}
+The stored rays represent the closure. A zero value on some of them alone never justifies proceeding along an equality branch. An equality inside a cell requires either mixed strict signs or an identity. When signs are mixed, a separate equality cell is always included in a comparison split. This distinction keeps coincidences of distances and dependent gaps in the search.
+\subsection{The next gap}
+Choose the shortest pending arc across both lists at the sum of all current primitive rays. Call its form $x$ and its side $U$, and write $W$ for the opposite side. If an occurrence on $W$ agrees identically with $x$, cancel both and continue. Cancellation is valid pointwise even if the selected arc is shortest only at the chosen sample.
+
+Otherwise check whether $x$ is minimal throughout the cell. If a form $y$ can be strictly smaller, split by the sign of $x-y$ using Section~\ref{sec:search} and try again. Both signs occur since $x$ was minimal at an interior sample. Once $x$ is minimal throughout, any tie with the opposite list would be an identity. The opposite list therefore has no occurrence of $x$.
+
+\begin{lemma}\label{lem:forced}
+If there are unfilled positions, then in every genuine completion respecting the maximal matching, one of the empty positions of $W$ must be a gap of length $x$.
+\end{lemma}
+\begin{proof}
+If an empty position remains, let $v$ be the smallest unfilled gap. Lemma~\ref{lem:missing} shows $v\ge x$. Every incomplete arc of at least two gaps is strictly longer than $x$. To match the excess occurrence on $U$, a single unfilled gap on $W$ must equal $x$.
+\end{proof}
+Try every such slot, consuming the chosen arc. Identical new gaps on a given side may be inserted in increasing slot order. Indeed before any gap of a tied length is inserted, all required pending arcs of that length on the other side already exist. Filling one of these slots creates only longer arcs. Assign the tied values in order, even when some ties are exposed later by a restriction. No placement is possible on a full word.
+
+Two inexpensive necessary tests are used. Write $T_U,T_W$ for sums of already filled gaps and $b_U,b_W$ for the numbers of empty positions. If $U$ is full we need $T_U-T_W\ge b_W x$. When $b_W=1$ and $b_U>0$, all gaps remaining on $U$ must be strictly larger than $x$ by maximality. Thus $T_W-T_U>(b_U-1)x$. The program prunes only if the corresponding test is impossible in the cell.
+
+\subsection{Final comparisons}
+If just one gap remains in total, the difference of the partial sums fixes it. Retain the positive part, add the gap and all newly completed longer arcs to its list, and test the residual equality. For two full words the circumferences must agree. Cancel all identical pending forms. For any remaining occurrence, every match must give a difference taking both signs on the rays. Branch over all candidates for an occurrence with the fewest options, cutting by the equality and cancelling identities again. Each such equality lowers dimension.
+
+This is finite. Between slot insertions and cancellations there are finitely many pairwise comparisons of the fixed lists. An imposed comparison cannot change sign again inside a descendant. At a successful leaf every directed arc is matched. The preceding arguments prove that all nontrivial pairs occur. Keeping extra completions with additional common gaps is harmless.
+\section{From gap pairs to linear templates}\label{sec:graphs}
+\subsection{Extending a successful cell}
+For each ray of the closed cell, evaluate the completed words and store them as one row of a pair of matrices $(X,Y)$. The $k(k-1)$ arc columns of $X$ agree with those of $Y$ as multisets of entire columns. Indeed, each match is a linear identity on the cell and hence on its span. The two circumference columns also agree.
+
+Each column of $Y$ is a consecutive sum of columns of $X$ because a single gap is itself an arc. Consequently the relation on the rows defines a linear map
+\[
+       A:E=\operatorname{rowspan}X\longrightarrow\operatorname{rowspan}Y,
+       \qquad \lambda X\longmapsto\lambda Y .
+\]
+The reverse argument supplies its inverse. Each map takes strictly positive inputs to strictly positive outputs, and integral inputs to integral outputs. The arc identities hold throughout $E$. We may therefore replace the cell by the entire positive part of this graph.
+
+\subsection{Removing duplicate descriptions}
+Discard a graph when one fixed dihedral permutation identifies the two words on the entire span. A graph may still specialize to congruent words on a proper subspace. Such specializations remain in the calculation and are handled in Section~\ref{sec:counts}.
+
+We store both directions and use reduced row echelon form with primitive integral scaling, minimizing over independent dihedral permutations on the two sides. A lower-dimensional graph may be deleted if a larger one restricts to it, up to these same actions. A projective index modulo 11 suggests candidate inclusions. Every deletion requires an exact check of the larger domain's equations on a basis of the smaller one and equality of the two images on that basis under one common permutation. An unrecognized inclusion would only leave redundant data.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\wide{.96}{rrrrrr}
+\toprule
+$k$ & Raw rows & Directed orbits & Retained & Fixed by exchange & Unordered\\\midrule
+6&2,628&1,462&404&12&208\\
+7&37,891&18,327&4,363&55&2,209\\
+8&608,343&224,648&38,589&297&19,443\\
+\bottomrule\narrowend\end{center}
+The raw rows are distinct within each initial matching size. The retained orbits are closed under exchange. Thus the last column is half the sum of the preceding two.
+\subsection{Canonical nonnegative rays}
+We intersect the nonnegative orthant with the domain equations. At each section one can take every crossing pair in Lemma~\ref{lem:cut}, remove duplicates and retain only minimal nonempty coordinate supports. In a subspace intersected with the orthant, a ray is extreme exactly when its support is minimal. Indeed, a nonproportional vector supported there permits subtraction up to a first vanishing coordinate. Conversely, a decomposition of a minimal vector would force each summand to be proportional by the same subtraction argument. The resulting primitive rays span the domain since it contains a strictly positive point. We retain the ordered pairs of ray matrices and check the inverse maps and all arc identities on their columns.
+\subsection{Finding coordinates}
+For a graph with $b$ rows let $P_i,Q_i$ be the prefix columns of $X,Y$, including zero, and let $T$ be the common circumference column. The columns of $X$ and of $Y$ generate the same lattice $L\subseteq\Z^b$ by the consecutive sum property. It contains $T$. Our point coordinates live in
+\[
+                   L/\Z T\simeq \Z^{r}\oplus\Z_d,\qquad
+                   r=\operatorname{rank}L-1 ,
+\]
+where $d$ is the largest integer with $T/d\in L$. This follows by extending the primitive vector $T/d$ to a basis of $L$.
+
+One can project to independent rows and compute the index $q$ of $L$ in the resulting integer lattice by the gcd of the maximal minors. The gcd of the determinants using $T$ and $r$ gap columns is then $dq$. Indeed, expand the gap columns in a basis starting with $T/d$ and use multilinearity in both directions. A choice of $r$ prefix differences completing $T$ to absolute determinant $dq$ gives a basis together with $T/d$. In every graph the finite search over prefix differences produces such a choice. Changes of coordinates, translations, signs and exchange let many graphs share a single formula.
+
+\subsection{A short certificate for every graph}
+We verify coverage independently of the choice of coordinates. For each graph the certificate specifies a template number, a unit $u$ modulo $d$, and $r$ ordered pairs of prefix indices. Substitute
+\[
+                  t=uT/d,\qquad x_j=P_{i_j}-P_{h_j}
+\]
+in that record. In $\Q^b/\Z T$ the resulting sets must equal the two prefix sets up to exchange and separate translations and signs. To check this, multiply both sides by $d$. For each matched point, the difference must be a single integral multiple of $dT$ across all rows.
+
+Specialize by any real row combination giving a positive integral source word of sum $n$. The image is integral. All $x_j$ are integral. Both formal lists contain zero, so all specialized points are integral modulo $n$ even after allowing translations. Hence $ct$ is integral for each last coordinate $c$ of the first list. Since $\gcd(d,c_1,\ldots,c_k)=1$ and $dt=un$, the number $t$ is integral. It has order exactly $d$ modulo $n$. This proves coverage. Conversely the two formal directed difference multisets agree in the displayed group for every record, so the substitutions of Section~\ref{sec:templates} always preserve homometry.
+
+\subsection{Verifying irredundancy}
+Call an edge \emph{private} to a template if it is an output of that template alone. The certificate gives a candidate private edge for every template. Test every other record with $d\mid n$ and every possible $t$. Each free basis vector is a formal directed difference, so its value must occur among the $k(k-1)$ directed differences of the edge. Assign the variables in order, deducting every newly determined difference with its multiplicity. Reject a deficit and compare the final bracelets exactly. This exhaustive test finds no second template for any witness.
+
+Theorem~\ref{thm:B} therefore makes each of our three catalogues minimal. The verification checks generation of the full group since each free basis vector is a difference and the last coordinates generate the finite factor.
+\section{Intersections and exact enumeration}\label{sec:counts}
+\subsection{Which graphs apply to a given word?}
+Restore both directions and all source orientations. Fixing an orientation is essential, since several partners can be available in different orientations of the same domain. We identify target maps related by one dihedral permutation on the entire domain. We work with rational subspaces meeting the strictly positive orthant, always intersecting with that orthant when using them as domains.
+
+Start with the source spaces. Close the list under the following operations, keeping all orientations and ignoring any result without positive points.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Intersect any two spaces.
+\item On a space $F$ restrict all maps whose domains contain $F$ and include the identity. For $p\in\D$ cut $F$ by $g=pg$, and for each two distinct target maps up to symmetry cut it by $Ag=pBg$.
+\end{enumerate}
+Each proper operation lowers the dimension of at least one operand. To implement this, process dimensions from five down to one. At level $i$ meet the current spaces with all spaces of dimension at least $i$. Every new proper subspace of a current space has smaller dimension and there are only finitely many operations at the current level. A one-dimensional space has no proper positive subspace.
+
+Let $m_F$ count the restricted maps including the identity up to target symmetry, and $s_F$ count permutations fixing $F$ pointwise. Any positive $g$ in the union belongs to a unique smallest space $F$. Every original domain containing $g$ contains $F$. If two outputs at $g$ are congruent, the corresponding cut contains $g$ and hence all of $F$. The same argument applies to the stabilizer. Thus the exact multiplicity and stabilizer size at $g$ are $m_F,s_F$. Outside the union the multiplicity is one.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.07}
+\wide{.99}{rrrrrrrrrrr}\toprule
+$k$ & $\dim F\backslash m_F$ &1&2&3&4&5&6&8&10&12\\\midrule
+6 & 4 & \dash & 5 & \dash & \dash & \dash & \dash & \dash & \dash & \dash\\
+6 & 3 & 4 & 67 & \dash & \dash & \dash & \dash & \dash & \dash & \dash\\
+6 & 2 & 13 & 123 & 36 & 9 & \dash & \dash & \dash & \dash & \dash\\
+6 & 1 & 6 & 287 & 34 & 24 & 5 & \dash & \dash & \dash & \dash\\
+7 & 4 & \dash & 43 & \dash & \dash & \dash & \dash & \dash & \dash & \dash\\
+7 & 3 & 19 & 405 & 4 & 6 & \dash & \dash & \dash & \dash & \dash\\
+7 & 2 & 60 & 1633 & 10 & 23 & 9 & 7 & 4 & \dash & \dash\\
+7 & 1 & 49 & 2908 & 345 & 54 & \dash & 6 & \dash & \dash & \dash\\
+8 & 5 & \dash & 35 & \dash & \dash & \dash & \dash & \dash & \dash & \dash\\
+8 & 4 & 28 & 416 & \dash & \dash & \dash & \dash & \dash & \dash & \dash\\
+8 & 3 & 88 & 3224 & 12 & 84 & \dash & 6 & \dash & \dash & \dash\\
+8 & 2 & 250 & 12684 & 365 & 351 & 24 & 40 & 56 & 20 & 6\\
+8 & 1 & 195 & 25872 & 2137 & 828 & 90 & 60 & \dash & \dash & \dash\\
+\bottomrule\narrowend\end{center}
+The entries count orbits of spaces. There are 613, 5,585 and 46,871 orbits, respectively. Every space has a rational positive point outside the finite union of proper cuts, hence also an integral one by scaling. The column $m_F=1$ accounts for degenerations of otherwise nontrivial graphs. Other singleton fibres can occur outside the union.
+
+An oriented source space is represented by its sorted primitive rays. To compare target maps, keep that row order and minimize only over a common permutation of the columns on the target side.
+\subsection{Weights and series}
+Assign integer weights in descending dimension for $m\ge2$,
+\[
+ w_m(F)=s_F\mathbf 1_{m_F=m}-\sum_{U\supsetneq F}w_m(U).
+\]
+Use all orientations in the sum. At a positive word with smallest space $F$, the total weight of the spaces containing it equals $s_F\mathbf 1_{m_F=m}$. Its bracelet has $2k/s_F$ distinct gap words. A fibre contributes $m$ bracelets, so
+\[
+  \sum_{n\ge1}H_{k,m}(n)z^n=
+  \frac1{2km}\sum_{[F]}|\D F|\, w_m(F)
+       \sum_{g\in F\cap\Z_{>0}^k}z^{N(g)} .
+\]
+Here $|\D F|$ counts the distinct source spaces in one orbit.
+
+\subsection{Computing the inner sum}
+Slice each cone at $N=1$. Recursively join the first vertex to triangulations of all facets missing it, using the inherited ray order. These pulling triangulations agree on shared faces by induction. Facets are obtained by setting coordinates to zero and retaining the faces of codimension one. Take the distinct relatively open simplices of all dimensions whose interiors have positive coordinates. This partitions the desired open cone.
+
+For a simplicial piece with primitive rays $v_i$ and gcd $e$ of the absolute maximal minors of the ray matrix, its series is
+\[
+ \frac{\displaystyle\sum_{\substack{1\le b_i\le e\\
+                       v=\sum_i b_iv_i/e\ \in\Z^k}}z^{N(v)}}
+      {\displaystyle\prod_i(1-z^{N(v_i)})}.
+\]
+Indeed each positive coefficient is uniquely a nonnegative integer plus a number in $(0,1]$. At an integral point the denominators divide $e$ by Cramer's rule. In an already simplicial cone every proper face lies on the boundary of the orthant. The following counts are over all space representatives.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\wide{.98}{rrrrrrrrrrrr}\toprule
+$k\backslash e$&1&2&3&4&5&6&7&8&9&11&13\\\midrule
+6&600&19&2&\dash&\dash&\dash&\dash&\dash&\dash&\dash&\dash\\
+7&5,526&217&36&14&6&\dash&\dash&\dash&\dash&\dash&\dash\\
+8&45,896&2,057&496&261&91&52&30&8&18&8&2\\
+\bottomrule\narrowend\end{center}
+The index $e$ is also the number of shifts in the numerator, counted with multiplicity. Indeed it is the lattice index of the span of the rays over $\Z$ in the saturation of that span. Each coset has a unique representative with coefficients in $(0,1]$. The code verifies the shift count for every piece.
+
+\subsection{From cone sums to polynomials}
+After collecting equal rational terms, we interpolate candidate divisor polynomials. Proposition~\ref{prop:polys} guarantees the form of the answer. We do not need an a priori bound on the divisors that occur. The next step checks the resulting rational identity exactly.
+
+\subsection{Certificates for the polynomial identities}
+A polynomial term $cn^r$ supported on multiples of $d$ gives the series
+\[
+           c\left(z\frac{d}{dz}\right)^r\frac{z^d}{1-z^d}.
+\]
+It has denominator $(1-z^d)^{r+1}$ and numerator degree at most the denominator degree. Each cone term has the same degree bound since all shift coefficients are at most one. For each $d$, take the maximum required exponent of $1-z^d$ on either side. The product is a common denominator of degree $D$ with constant coefficient one.
+
+The cleared difference is a polynomial of degree at most $D$. Both constant terms vanish. It suffices to check equality at the coefficients of $z^1,\ldots,z^D$. We compute the cone coefficients by repeated addition of geometric series, clearing rational coefficients by their common denominator, and evaluate Appendix~\ref{app:A} independently at each integer.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\wide{.9}{rrrrr}\toprule
+Weight & Size $m$ & Collected terms & Nonzero $P_{k,m,d}$ & $D$\\\midrule
+6&2&80&31&687\\
+6&3&17&13&205\\
+6&4&4&4&88\\
+6&5&1&1&31\\\midrule
+7&2&371&60&2,203\\
+7&3&14&14&364\\
+7&4&7&4&114\\
+7&5&2&2&40\\
+7&6&1&1&24\\
+7&8&2&2&48\\\midrule
+8&2&1,233&88&4,949\\
+8&3&79&30&862\\
+8&4&27&12&391\\
+8&5&3&3&90\\
+8&6&7&6&207\\
+8&8&2&2&64\\
+8&10&2&2&60\\
+8&12&2&2&48\\
+\bottomrule\narrowend\end{center}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:A}]
+The search of Section~\ref{sec:search} covers all homometric pairs,
+including those satisfying extra linear relations. The graph certificates
+in Section~\ref{sec:graphs} establish both coverage and minimality of the
+listed templates. Every nontrivial fibre size must occur in the intersection
+table, and all eighteen rational identities pass the coefficient test above.
+Thus~\eqref{eq:divisors} holds for all orders. Evaluating through order
+$48$ gives the first occurrences in the introduction.
+\end{proof}
+\subsection{A consistency check across the three weights}
+The least orders exhibiting all the nontrivial sizes at one weight are $248$, $60$ and $240$, respectively. For instance, at weight eight the sizes $8,10,12$ require divisibility by $16,15,12$, and every size occurs at their least common multiple. To realize all eighteen weight--size combinations at once, the five-member hexachord class also forces $31\mid n$. The first such order is $7\,440=31\cdot240$ by direct evaluation.
+\section{Verification and examples}\label{sec:verify}
+\subsection{Scope of the computation}
+Theorem~\ref{thm:B} and the two propositions in Section~\ref{sec:general}
+admit proofs independent of the enumeration. For Theorem~\ref{thm:A}, the inputs
+are the three weights. The ancillary material includes the complete
+search, intermediate cones, reduced graphs, certificates, intersection
+spaces and exact polynomial coefficients. The same material is available
+in the project repository.\footnote{\url{https://github.com/alexlegeartis/HomometricSets}}
+There are two separate checks.
+The first starts with the stored graphs and verifies the substitutions,
+formal differences and private edges. The second regenerates the graphs
+from the common-gap patterns and verifies the enumeration of fibres.
+Only the latter calculation addresses completeness of the initial search.
+\subsection{Arithmetic in the finite reductions}
+There are at most twelve insertions. Before the final gap each new gap is a sum of some existing gaps. The two partial words together start with coefficients at most two and these at most double at each step. The final gap may be a difference of partial sums. Thus cut coefficients have magnitude at most $2^{13}$. The code checks a ray-coordinate bound of $10^6$ and a maximum of 512 rays for sections. Each crossing calculation is bounded by $2\cdot8\cdot2^{13}\cdot10^{12}<2^{63}$. Packed residual comparisons require less than $2^{15}$ per 16-bit lane. Primitive rows in graph elimination have magnitudes below $10^8$, with elimination products and dot products in signed 64-bit arithmetic. Entries for intersection screening have magnitudes below $2^{14}$, so dot products are below $2^{31}$ in magnitude and products of two such values below $2^{62}$. The counting code uses arbitrary-precision integers and fractions.
+
+\subsection{Checking the intersection index}
+A nonzero rational intersection contains a primitive integral vector, nonzero modulo seven. When the spanning rays retain rank modulo seven, every integral point reduces into their modular span by solving with a minor prime to seven. Disjoint projective reductions eliminate an intersection. Any rank loss triggers unrestricted testing. Exact tests reject an equation of one strict sign on the interior or inconsistent ratios on two rays. The remaining intersections use the sections of Section~\ref{sec:graphs}. No modular agreement is used as a certificate of a real intersection.
+\subsection{Two additional searches}
+At weight six an alternative search anchors a shortest gap in both words. Choose five further unordered pairs of source points from the remaining fourteen and choose orientations for their arcs. This gives $\binom{14}5 2^5=64\,064$ possibilities. Test equal circumferences, order the five labels up to reversal and match the remaining distances up to complementation.
+
+At weight seven match the seven target gaps to distinct unordered source pairs, choosing orientations. If the selected arcs cover all source gaps, equality of circumferences forces a permutation. Otherwise put an omitted source gap last. The selected arcs are among the 21 linear intervals on the remaining six gaps. At least two can be chosen as single gaps by Section~\ref{sec:search}. Reduce by reflection, order the arcs up to dihedral symmetry and match the remaining distances. These searches give the same reduced graph lists. They share the downstream mathematical reductions with the primary calculation.
+
+\subsection{Fixed orders}
+A separate enumeration visits every bracelet directly, computes its distance multiset and sorts equal signatures together. Orbit sizes sum to $\binom nk$ in every run. Direct counts agree with the formulas, including the singleton counts, at the following orders.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\wide{.87}{clrr}\toprule
+$k$&Orders tested&Bracelets&Edges through 48\\\midrule
+6&6--100&99,579,524&13,418\\
+7&7--64 and 71&53,777,249&47,151\\
+8&8--64 and 71&351,806,556&265,036\\
+\bottomrule\narrowend\end{center}
+The last column counts distinct pairs generated by the linear graphs. At every order through 48 the generated sets have matching intervals, each class is a clique and the counts exhaust the direct totals. For comparison, a direct check at weight nine through 42 finds one class of size fourteen at 42. The all-orders upper bound at weight nine is outside Theorem~\ref{thm:A}.
+
+\subsection{Equal divisions of the octave}
+Each entry below counts interval patterns admitting at least two pitch-class sets under transposition and inversion. The parenthesis gives the largest number of realizations of one pattern. The order-24 totals agree with Jedrzejewski and Johnson \cite{JJ}.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\wide{.9}{crrrr}\toprule
+Weight & 12 steps & 24 steps & 36 steps & 48 steps\\\midrule
+6 & 15 (2)&275 (4)&1,012 (3)&2,287 (4)\\
+7 & 3 (2)&676 (6)&2,885 (8)&8,505 (8)\\
+8 & 1 (2)&2,532 (6)&17,706 (12)&60,650 (12)\\
+\bottomrule\narrowend\end{center}
+At weight eight in $\Z_{12}$ the sole pair has representatives $\{0,1,2,3,4,6,8,9\}$ and $\{0,1,2,3,5,6,7,9\}$. Each has five occurrences of each distance from one to five and three of distance six.
+
+\subsection{Further questions}
+The gap search classifies pairs, while intersections determine how those pairs fit into whole fibres. This distinction matters at composite orders. For instance, the two weights $7$ and $8$ have equally many extremal signatures for every $n$ even though their numbers of generic parameters and their full multiplicity distributions differ.
+
+For the next weight, a natural question is whether fourteen is the maximum over all orders. A second question is to characterize, without exhaustive enumeration, the reduced templates of largest free rank at each weight. Such a description would explain the changes in the leading terms of the counts as the prime factors of $n$ vary. Finally one can ask for orbits under multiplication by arbitrary units, as in the five-point analysis of Methawisal \cite{M}. Throughout this paper only translations and sign are quotiented out.
+\appendix
+\clearpage
+\section{Divisor polynomials}\label{app:A}
+\subsection{Six points}
+For each weight $k$ use $\Hk(n)=\sum_{d\mid n}P_{k,m,d}(n)$. Only the divisors of $n$ contribute. Blank entries and all omitted polynomials are zero. The individual terms may be fractional or negative. They count whole classes only after summation.
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\wide{.97}{rllll}\toprule
+$d$&$P_{6,2,d}$&$P_{6,3,d}$&$P_{6,4,d}$&$P_{6,5,d}$\\\midrule
+1 & $(n^2-12n+11)/12$ &  &  & \\
+2 & $(n^3-18n^2+12n+88)/64$ & $(n-2)/4$ &  & \\
+3 & $(2n^2-27n+71)/6$ &  &  & \\
+4 & $(9n^2-106n+380)/32$ & $-1/2$ &  & \\
+5 & $2$ &  &  & \\
+6 & $(-2n+69)/6$ & $-1$ &  & \\
+7 & $2$ &  &  & \\
+8 & $(-7n+78)/4$ & $-1$ & $(3n-24)/16$ & \\
+9 & $(-n+15)/2$ & $(n-9)/6$ &  & \\
+10 & $8$ & $-2$ &  & \\
+12 & $n-14$ & $-1$ &  & \\
+14 & $9$ & $-3$ &  & \\
+15 & $(n-17)/2$ &  &  & \\
+16 & $3$ & $1$ & $-3/2$ & \\
+17 & $8$ &  &  & \\
+18 & $-3/2$ & $3/2$ &  & \\
+19 & $9$ &  &  & \\
+20 & $-4$ &  &  & \\
+21 & $13$ &  &  & \\
+23 & $11$ &  &  & \\
+24 & $4$ & $-2$ & $2$ & \\
+27 & $18$ &  &  & \\
+28 & $6$ &  &  & \\
+30 & $15/2$ &  &  & \\
+31 & $10$ &  &  & $1$\\
+32 & $-4$ & $-4$ & $4$ & \\
+36 & $6$ &  &  & \\
+39 & $-4$ & $2$ &  & \\
+42 & $3$ &  &  & \\
+44 & $5$ &  &  & \\
+52 & $6$ &  &  & \\
+\bottomrule\narrowend\end{center}
+
+\subsection{Recovering classes of size one for any weight}
+Subtract $\sum_{m\ge2}m\Hk(n)$ from the number of bracelets. The latter is
+\[
+  \frac1{2n}\left(\sum_{\ell\mid\gcd(n,k)}\varphi(\ell)\binom{n/\ell}{k/\ell}
+  +\sum_{s\text{ reflection}} [z^k](1+z)^{f_s}(1+z^2)^{(n-f_s)/2}\right).
+\]
+Here $f_s$ counts fixed points of the reflection $s$. For odd $n$ all reflections fix one point. For even $n$ half fix two and half fix none. The formula follows by counting fixed subsets cycle by cycle and averaging over the dihedral action.
+
+\clearpage
+\subsection{Seven points}
+Read down the left half, then down the right. The first table counts pairs that form entire fibres. The second counts the other nontrivial multiplicities.
+\subsubsection*{Two bracelets}
+\begin{center}\small\renewcommand{\arraystretch}{1.03}
+\wide{.96}{rlrl}\toprule
+$d$&$P_{7,2,d}$&$d$&$P_{7,2,d}$\\\midrule
+1 & $(n^2-4n+3)/4$ & 32 & $72$\\
+2 & $(n^3-16n^2+92n-124)/16$ & 33 & $30$\\
+3 & $(n^3-23n^2+159n-297)/48$ & 34 & $24$\\
+4 & $(-3n^2+50n-216)/16$ & 35 & $57$\\
+5 & $-n+3$ & 36 & $51$\\
+6 & $(37n^2-743n+2697)/48$ & 37 & $18$\\
+7 & $(13n-103)/2$ & 38 & $30$\\
+8 & $(6n^2-147n+676)/8$ & 39 & $30$\\
+9 & $-12$ & 40 & $68$\\
+10 & $(11n-320)/10$ & 41 & $20$\\
+11 & $-20$ & 42 & $99$\\
+12 & $(-n-40)/2$ & 43 & $7$\\
+13 & $2n-54$ & 44 & $35$\\
+14 & $-151/2$ & 45 & $36$\\
+15 & $-26$ & 47 & $23$\\
+16 & $4n-128$ & 48 & $18$\\
+17 & $-32$ & 50 & $10$\\
+18 & $(3n-288)/2$ & 52 & $2$\\
+19 & $-15$ & 56 & $6$\\
+20 & $-55$ & 57 & $9$\\
+21 & $n-21$ & 60 & $10$\\
+22 & $(5n-250)/2$ & 62 & $5$\\
+24 & $-99$ & 63 & $9$\\
+25 & $40$ & 64 & $8$\\
+26 & $-72$ & 65 & $12$\\
+27 & $9$ & 66 & $20$\\
+28 & $108$ & 76 & $3$\\
+29 & $28$ & 78 & $6$\\
+30 & $48$ & 80 & $8$\\
+31 & $20$ & 90 & $6$\\
+\bottomrule\narrowend\end{center}
+\subsubsection*{Three or more bracelets}
+\begin{center}\small\renewcommand{\arraystretch}{1.03}
+\wide{.96}{rrlrrl}\toprule
+$m$&$d$&$P_{7,m,d}$&$m$&$d$&$P_{7,m,d}$\\\midrule
+3 & 6 & $(n^2-20n+84)/48$ & 3 & 42 & $6$\\
+3 & 12 & $1/4$ & 3 & 45 & $2$\\
+3 & 16 & $4$ & 4 & 6 & $(n^2-24n+108)/48$\\
+3 & 18 & $15$ & 4 & 12 & $(n+6)/24$\\
+3 & 20 & $11$ & 4 & 24 & $23/2$\\
+3 & 22 & $25$ & 4 & 48 & $1$\\
+3 & 24 & $5$ & 5 & 10 & $(3n-30)/20$\\
+3 & 26 & $30$ & 5 & 20 & $-3/2$\\
+3 & 27 & $3$ & 6 & 12 & $(n-12)/12$\\
+3 & 28 & $6$ & 8 & 12 & $(n-12)/24$\\
+3 & 30 & $4$ & 8 & 24 & $-1/2$\\
+3 & 36 & $3$ &  &  & \\
+\bottomrule\narrowend\end{center}
+
+\clearpage
+\subsection{Eight points}
+\subsubsection*{Two bracelets}
+As before, sum the entries for all $d\mid n$ in both columns. At $n=71$ only the first entry contributes. At $n=36$ the nine contributing divisors are $1,2,3,4,6,9,12,18,36$ and the sum is $17\,399$.
+\begin{center}\small\renewcommand{\arraystretch}{1.06}
+\wide{.985}{rlrl}\toprule
+$d$&$P_{8,2,d}$&$d$&$P_{8,2,d}$\\\midrule
+1 & $(2n^2-19n+17)/2$ & 45 & $330$\\
+2 & $(3n^4-92n^3+1024n^2-4432n+7120)/256$ & 46 & $231/2$\\
+3 & $(n^3-26n^2+255n-426)/12$ & 47 & $46$\\
+4 & $(14n^3-357n^2+3241n-7623)/48$ & 48 & $464$\\
+5 & $(n^2-20n+215)/10$ & 49 & $126$\\
+6 & $(32n^2-549n+1242)/36$ & 50 & $160$\\
+7 & $(-9n+81)/2$ & 51 & $92$\\
+8 & $(2n^2+161n-2384)/16$ & 52 & $3n+102$\\
+9 & $(3n^2-102n+495)/4$ & 53 & $234$\\
+10 & $(64n-1015)/10$ & 54 & $126$\\
+11 & $(-5n+5)/2$ & 55 & $150$\\
+12 & $(7n^2-229n+1227)/3$ & 56 & $213$\\
+13 & $(-5n-43)/2$ & 57 & $135$\\
+14 & $(9n-279)/2$ & 58 & $63$\\
+15 & $(31n-981)/3$ & 60 & $(n+782)/2$\\
+16 & $(-23n-157)/2$ & 61 & $30$\\
+17 & $4n-152$ & 62 & $30$\\
+18 & $(-12n-807)/4$ & 63 & $117$\\
+19 & $-99$ & 64 & $56$\\
+20 & $(17n-1554)/2$ & 65 & $15$\\
+21 & $-147$ & 66 & $70$\\
+22 & $-385/2$ & 67 & $33$\\
+23 & $(11n-33)/2$ & 68 & $168$\\
+24 & $(82n-3942)/3$ & 69 & $33$\\
+25 & $20$ & 70 & $111$\\
+26 & $-233/2$ & 72 & $144$\\
+27 & $63$ & 76 & $135$\\
+28 & $-210$ & 78 & $26$\\
+29 & $7n+133$ & 80 & $24$\\
+30 & $-191$ & 84 & $99$\\
+31 & $285$ & 85 & $16$\\
+32 & $4n-104$ & 87 & $28$\\
+33 & $315$ & 88 & $70$\\
+34 & $-4$ & 90 & $12$\\
+35 & $3n+516$ & 92 & $66$\\
+36 & $9n-633$ & 96 & $32$\\
+37 & $378$ & 100 & $40$\\
+38 & $135$ & 102 & $8$\\
+39 & $332$ & 104 & $12$\\
+40 & $3n+662$ & 108 & $54$\\
+41 & $320$ & 114 & $3$\\
+42 & $426$ & 116 & $14$\\
+43 & $357$ & 120 & $40$\\
+44 & $(5n+270)/2$ & 126 & $39$\\
+\bottomrule\narrowend\end{center}
+
+\clearpage
+\subsubsection*{Eight points, three or more bracelets}
+\begin{center}\small\renewcommand{\arraystretch}{1.11}
+\wide{.96}{rrlrrl}\toprule
+$m$&$d$&$P_{8,m,d}$&$m$&$d$&$P_{8,m,d}$\\\midrule
+3 & 2 & $n-2$ & 4 & 4 & $(n^2-12n+32)/8$\\
+3 & 4 & $-2$ & 4 & 8 & $(3n^2-96n+576)/32$\\
+3 & 6 & $(n^2-20n-12)/24$ & 4 & 12 & $(-n)/3$\\
+3 & 8 & $(5n-48)/2$ & 4 & 16 & $(3n-60)/4$\\
+3 & 10 & $-8$ & 4 & 20 & $8$\\
+3 & 12 & $(-n-2)/4$ & 4 & 24 & $21$\\
+3 & 14 & $-12$ & 4 & 28 & $-6$\\
+3 & 15 & $(2n-30)/15$ & 4 & 32 & $60$\\
+3 & 16 & $-28$ & 4 & 36 & $60$\\
+3 & 18 & $-3$ & 4 & 39 & $4$\\
+3 & 20 & $4$ & 4 & 48 & $12$\\
+3 & 21 & $6$ & 4 & 72 & $6$\\
+3 & 22 & $15$ & 5 & 15 & $(4n-60)/15$\\
+3 & 24 & $34$ & 5 & 28 & $6$\\
+3 & 25 & $20$ & 5 & 32 & $8$\\
+3 & 26 & $30$ & 6 & 6 & $(n^2-24n+108)/72$\\
+3 & 27 & $12$ & 6 & 12 & $(n-6)/12$\\
+3 & 28 & $69$ & 6 & 15 & $(n-15)/15$\\
+3 & 30 & $84$ & 6 & 30 & $-1$\\
+3 & 32 & $56$ & 6 & 48 & $6$\\
+3 & 33 & $10$ & 6 & 57 & $1$\\
+3 & 34 & $32$ & 8 & 16 & $(3n-48)/8$\\
+3 & 36 & $93$ & 8 & 32 & $-6$\\
+3 & 38 & $27$ & 10 & 15 & $(2n-30)/15$\\
+3 & 39 & $12$ & 10 & 30 & $-2$\\
+3 & 40 & $34$ & 12 & 12 & $(n-12)/24$\\
+3 & 44 & $10$ & 12 & 24 & $-1/2$\\
+3 & 48 & $4$ &  &  & \\
+3 & 63 & $4$ &  &  & \\
+3 & 78 & $4$ &  &  & \\
+\bottomrule\narrowend\end{center}
+\subsection{Leading terms across the three weights}
+For fixed $k$ the implicit constants below are uniform in $n$. Collecting the highest degrees in Appendix~\ref{app:A} gives the following growth rates for two-member fibres.
+\begin{center}\small\renewcommand{\arraystretch}{1.24}
+\wide{.95}{rlll}\toprule
+$k$ & Even $n$ & Odd multiples of 3 & $\gcd(n,6)=1$\\\midrule
+6&$n^3/64+O(n^2)$&$5n^2/12+O(n)$&$n^2/12+O(n)$\\
+7&$n^3/16+\one_{3\mid n}n^3/48+O(n^2)$&$n^3/48+O(n^2)$&$n^2/4+O(n)$\\
+8&$3n^4/256+O(n^3)$&$n^3/12+O(n^2)$&$\Theta(n^2)$\\
+\bottomrule\narrowend\end{center}
+For $k=8$ and $\gcd(n,6)=1$ the leading coefficient is $1+\one_{5\mid n}/10$. For instance, all eight nontrivial sizes occur at order 240 in the following numbers.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\wide{.94}{lrrrrrrrr}\toprule
+$m$&2&3&4&5&6&8&10&12\\\midrule
+$H_{8,m}(240)$&39,033,831&3,105&11,668&60&761&84&28&9\\
+\bottomrule\narrowend\end{center}
+\clearpage
+\section{Factorizations and exceptions}\label{app:B}
+\subsection{The 34 exact factorizations}
+For each row and order $n=Lt$, choose $0<a<t/2$. Apply independent translations and reflections to $P,Q$ in $\Z_L$, denoting their images by $P',Q'$. All bracelets of $tP'\cup(a+tQ')$ form one class of size $m$. Each admissible integer $a$ gives a different class. Section~\ref{sub:blocks} proves completeness together with the exceptional table below.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.19}
+\wide{.91}{rrrll}\toprule
+Weight $k$ & Size $m$ & $L$ & $P$ & $Q$\\\midrule
+6 & 4 & 8 & $0,1,2,3$ & $0,4$\\
+6 & 4 & 8 & $0,1,3,6$ & $0,4$\\
+6 & 4 & 8 & $0,1,4,5$ & $0,2$\\
+7 & 5 & 10 & $0,1,2,3,4$ & $0,5$\\
+7 & 5 & 10 & $0,1,2,4,8$ & $0,5$\\
+7 & 5 & 10 & $0,1,3,4,7$ & $0,5$\\
+7 & 6 & 12 & $0,1,6,7$ & $0,2,4$\\
+7 & 6 & 12 & $0,3,6,9$ & $0,1,5$\\
+7 & 8 & 12 & $0,1,3,6$ & $0,4,8$\\
+8 & 5 & 15 & $0,1,2,3,4$ & $0,5,10$\\
+8 & 5 & 15 & $0,1,2,3,9$ & $0,5,10$\\
+8 & 5 & 15 & $0,1,2,4,13$ & $0,5,10$\\
+8 & 5 & 15 & $0,1,2,8,9$ & $0,5,10$\\
+8 & 5 & 15 & $0,1,4,7,8$ & $0,5,10$\\
+8 & 5 & 15 & $0,1,4,8,12$ & $0,5,10$\\
+8 & 5 & 15 & $0,2,4,6,8$ & $0,5,10$\\
+8 & 5 & 15 & $0,2,4,8,11$ & $0,5,10$\\
+8 & 8 & 16 & $0,1,2,7$ & $0,4,8,12$\\
+8 & 8 & 16 & $0,1,3,6$ & $0,4,8,12$\\
+8 & 8 & 16 & $0,1,3,10$ & $0,4,8,12$\\
+8 & 8 & 16 & $0,1,4,5$ & $0,2,8,10$\\
+8 & 8 & 16 & $0,1,4,13$ & $0,2,8,10$\\
+8 & 8 & 16 & $0,1,5,12$ & $0,2,8,10$\\
+8 & 8 & 16 & $0,1,8,9$ & $0,2,4,6$\\
+8 & 8 & 16 & $0,1,8,9$ & $0,2,6,12$\\
+8 & 8 & 16 & $0,2,4,6$ & $0,3,8,11$\\
+8 & 8 & 16 & $0,2,5,11$ & $0,4,8,12$\\
+8 & 8 & 16 & $0,2,6,12$ & $0,3,8,11$\\
+8 & 8 & 16 & $0,2,8,10$ & $0,3,7,12$\\
+8 & 10 & 15 & $0,1,2,4,8$ & $0,5,10$\\
+8 & 10 & 15 & $0,1,3,4,7$ & $0,5,10$\\
+8 & 10 & 15 & $0,1,3,7,9$ & $0,5,10$\\
+8 & 10 & 15 & $0,1,3,9,12$ & $0,5,10$\\
+8 & 12 & 12 & $0,1,2,4,5,9$ & $0,6$\\
+\bottomrule\narrowend\end{center}
+
+\subsection{Worked example}
+The last row with $t=3$ and $a=1$ places the two points of $Q$ at $1,19$ and the six points of $P$ at $0,3,6,12,15,27$. Translating the larger block by $3$ gives the next member in Figure~\ref{fig:chords}. Its six distinct positions and the six positions of its reflection yield all twelve bracelets.
+
+\clearpage
+\subsection{The 26 primitive exceptions}
+Each row specifies a whole class by one representative $A$ at its primitive order $N$. To obtain its signature in $\Z_n$ require $N\mid n$ and multiply all entries by $n/N$. Every realization is contained in a coset of the order-$N$ subgroup. The number of bracelets stays equal to $m$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.26}
+\wide{.90}{rrrl}\toprule
+Weight $k$ & Size $m$ & $N$ & Representative $A$\\\midrule
+6 & 4 & 24 & $0,1,2,5,14,18$\\
+6 & 4 & 24 & $0,1,3,7,15,20$\\
+6 & 4 & 32 & $0,1,3,7,19,24$\\
+6 & 4 & 32 & $0,1,3,8,19,23$\\
+6 & 4 & 32 & $0,1,3,16,23,27$\\
+6 & 4 & 32 & $0,1,4,9,16,22$\\
+6 & 5 & 31 & $0,1,3,8,12,18$\\
+7 & 6 & 24 & $0,1,2,6,9,12,17$\\
+8 & 5 & 28 & $0,1,2,3,8,9,17,21$\\
+8 & 5 & 28 & $0,1,2,6,8,13,16,21$\\
+8 & 5 & 28 & $0,1,3,4,7,8,11,17$\\
+8 & 5 & 28 & $0,1,3,5,12,15,21,24$\\
+8 & 5 & 28 & $0,1,3,7,11,15,18,24$\\
+8 & 5 & 28 & $0,1,3,8,12,14,19,24$\\
+8 & 5 & 30 & $0,1,2,4,8,11,16,21$\\
+8 & 5 & 30 & $0,1,2,6,8,11,14,21$\\
+8 & 5 & 30 & $0,1,2,6,11,14,18,21$\\
+8 & 5 & 30 & $0,1,2,6,11,18,21,24$\\
+8 & 5 & 32 & $0,1,2,5,8,10,17,21$\\
+8 & 5 & 32 & $0,1,2,5,8,17,21,26$\\
+8 & 5 & 32 & $0,1,2,5,9,13,16,18$\\
+8 & 5 & 32 & $0,1,2,5,10,17,21,24$\\
+8 & 5 & 32 & $0,1,2,5,13,16,18,25$\\
+8 & 5 & 32 & $0,1,4,7,8,12,17,23$\\
+8 & 5 & 32 & $0,1,4,7,12,17,23,24$\\
+8 & 5 & 32 & $0,1,4,7,15,16,20,25$\\
+\bottomrule\narrowend\end{center}
+\subsection{Recovering every member from a row}
+Let $s$ be the smallest distance in $D_N(A)$. Translate and reflect so that the points $0,s$ occur. Every other point must equal $d$ or $N-d$ for a listed distance $d$, and no positive point can be below $s$. Try the candidates in increasing order. At each insertion subtract all distances to earlier points from the remaining multiset and reject a negative multiplicity. On reaching $k$ points quotient the survivors by the dihedral action. The procedure misses no solution since every partial set in a solution uses a submultiset of the required distances.
+
+Applying this test to each row gives the indicated multiplicities.
+The primitive signatures are pairwise distinct and none coincides with
+a signature from a factorization at the same order. For example, the
+row of order $31$ has each of the fifteen possible distances exactly
+once. Its five realizations are those of Figure~\ref{fig:31}.
+\clearpage
+\section*{Acknowledgments and use of AI}
+This project began with the author's question about open problems in
+mathematical music theory. He chose the problem of six-note chords
+with identical interval counts. The five-point classification of Erickson
+and Jones~\cite{EJ} suggested asking for a description valid in every
+equal division of the octave. After the six-point case the author asked
+for the corresponding results for seven notes. At eight notes the first
+calculation gave the sharp bound of twelve. The author then asked for
+the full classification and proposed treating all three weights together.
+
+OpenAI's ChatGPT developed the proofs, designed and implemented the
+enumeration algorithms, ran the calculations and drafted the manuscript
+in response to these questions. In combining the three cases, the
+minimality argument for eight points led to the finite cover lemma
+and the uniqueness theorem for arbitrary fixed weight.
+The verification in Section~\ref{sec:verify} was performed within this
+project. The alternative searches share the downstream reductions
+with the primary search.
+\begin{thebibliography}{99}\setlength{\itemsep}{3pt}
+\bibitem{BG} A. Bekir and S. W. Golomb. There are no further counterexamples to S. Piccard's theorem. \emph{IEEE Transactions on Information Theory} \textbf{53} (2007), 2864--2867.
+\bibitem{Bloom} G. S. Bloom. A counterexample to a theorem of S. Piccard. \emph{Journal of Combinatorial Theory, Series A} \textbf{22} (1977), 378--379.
+\bibitem{EJ} W. Q. Erickson and N. B. Jones. Homometric subsets of $\Z_n$ with cardinality 5: classification and enumeration. \emph{Discrete Mathematics} \textbf{350} (2027), 115400. \href{https://doi.org/10.1016/j.disc.2026.115400}{DOI 10.1016/j.disc.2026.115400}. Problem numbers refer to \href{https://arxiv.org/abs/2412.08997v4}{arXiv:2412.08997v4}.
+\bibitem{JJ} F. Jedrzejewski and T. Johnson. The structure of Z-related sets. \emph{Mathematics and Computation in Music} (2013). \href{https://doi.org/10.1007/978-3-642-39357-0_10}{DOI 10.1007/978-3-642-39357-0\_10}. See also \href{https://arxiv.org/abs/1304.6608}{arXiv:1304.6608}.
+\bibitem{M} P. Methawisal. Unit actions on homometric five-point subsets of cyclic groups: orbit and fixed-point refinement of the seven-family classification. \href{https://arxiv.org/abs/2608.11414}{arXiv:2608.11414} (2026).
+\bibitem{R} J. Rosenblatt. Phase retrieval. \emph{Communications in Mathematical Physics} \textbf{95} (1984), 317--343. \href{https://doi.org/10.1007/BF01212402}{DOI 10.1007/BF01212402}.
+\bibitem{Wild} J. Wild. Order-31 example reproduced in \emph{Partition Puzzle 5: Feldman Analysis of Z-rels mod 31}, \href{https://essaysandendnotes.blogspot.com/2014/04/}{Essays \& Endnotes}, April 2014.
+\end{thebibliography}
+\end{document}

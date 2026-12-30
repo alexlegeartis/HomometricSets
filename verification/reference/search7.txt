@@ -1,0 +1,5 @@
+shared=2 cases=6 calls=80694 split=3345 hits=60 keys=60 peak=2 mask=7 maxcoord=6
+shared=3 cases=26 calls=1967196 split=203232 hits=1855 keys=1463 peak=5 mask=17 maxcoord=29
+shared=4 cases=98 calls=10096258 split=1501062 hits=15627 keys=10729 peak=12 mask=25 maxcoord=34
+shared=5 cases=165 calls=7769850 split=1365190 hits=40339 keys=23668 peak=21 mask=31 maxcoord=33
+shared=7 cases=28 calls=28 split=0 hits=7023 keys=1971 peak=7 mask=7 maxcoord=37

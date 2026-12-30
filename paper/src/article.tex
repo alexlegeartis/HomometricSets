@@ -1,0 +1,53 @@
+\input{common}
+\hypersetup{pdftitle={Homometric sets of six, seven and eight points in cyclic groups}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Hk}{H_{k,m}}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\supp}{supp}
+\input{figures}
+\title[Homometric sets in cyclic groups]{Homometric sets of six, seven and eight points\\ in cyclic groups}
+\author{Alexey Kravatskiy}
+\address{MIRIAI (Moscow Independent Research Institute of Artificial Intelligence), Moscow, Russia}
+\email{\href{mailto:kravatskii.a@miriai.org}{kravatskii.a@miriai.org}}
+\date{30 December 2026}
+\subjclass[2020]{Primary 05A15. Secondary 05B10, 94A12, 00A65}
+\keywords{Homometric sets, cyclic groups, interval multisets, Z-relation, turnpike problem}
+\begin{document}
+\begin{abstract}
+We classify the $k$-element subsets of a cyclic group that have the same
+multiset of pairwise distances, up to translation and inversion, for
+$k=6,7,8$. The largest numbers of inequivalent realizations are $5$, $8$
+and $12$, respectively. We count the distance multisets of each multiplicity
+for every group order. For arbitrary fixed $k$ we prove existence and
+uniqueness, up to equivalence, of an irredundant catalogue of reduced linear
+templates. A computer-assisted enumeration using cyclic gaps yields
+$37$, $265$ and $1\,637$ such templates for pairs at the three weights.
+On the real line the corresponding minima are $1$, $6$ and $17$.
+At these weights every multiset of distances on the line has at most two
+realizations up to isometry, even when distances repeat.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{templates}
+\input{line}
+\input{extremal}
+\input{general}
+\input{search}
+\input{graphs}
+\input{enumeration}
+\input{verification}
+\appendix
+\input{divisors}
+\input{blocks}
+\input{acknowledgments}
+\input{references}
+\end{document}

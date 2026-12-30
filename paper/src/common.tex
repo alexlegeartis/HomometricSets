@@ -1,0 +1,18 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[a4paper,hmargin=22mm,vmargin=22mm,headheight=14pt,headsep=15pt]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Alexey Kravatskiy},bookmarksnumbered=true}
+\emergencystretch=1.5em
+\raggedbottom
+\allowdisplaybreaks[2]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dash}{\textemdash}
+\makeatletter\let\readrows\@@input\makeatother
+\newcommand{\wide}[2]{\begin{tabular*}{#1\linewidth}{@{\extracolsep{\fill}}#2@{}}}
+\newcommand{\narrowend}{\end{tabular*}}

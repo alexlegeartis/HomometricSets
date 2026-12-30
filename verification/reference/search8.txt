@@ -1,0 +1,6 @@
+shared=2 cases=10 calls=2591288 split=101707 hits=60 keys=60 peak=2 mask=9 maxcoord=9
+shared=3 cases=46 calls=87504974 split=7942171 hits=3455 keys=2689 peak=6 mask=22 maxcoord=67
+shared=4 cases=283 calls=996802518 split=131742747 hits=84236 keys=60303 peak=14 mask=33 maxcoord=93
+shared=5 cases=791 calls=1936621705 split=317140935 hits=276614 keys=158792 peak=30 mask=44 maxcoord=96
+shared=6 cases=1229 calls=904050170 split=167940410 hits=726920 keys=358462 peak=47 mask=47 maxcoord=68
+shared=8 cases=127 calls=127 split=0 hits=304272 keys=28037 peak=8 mask=8 maxcoord=81

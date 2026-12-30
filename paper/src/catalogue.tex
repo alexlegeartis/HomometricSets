@@ -1,0 +1,59 @@
+\input{common}
+\hypersetup{pdftitle={Catalogue of homometric pairs in cyclic groups}}
+\definecolor{sea}{gray}{0.08}
+\definecolor{carmine}{gray}{0.08}
+\newcommand{\recordpage}[4]{%
+  \clearpage
+  \ifnum#2=1\relax\pdfbookmark[1]{Weight #1}{weight#1}\fi
+  \hypertarget{idx#1-#2}{}\pdfbookmark[2]{#2--#3}{id#1-#2}
+  \noindent\textbf{Weight #1.\quad Templates #2--#3.}\quad\emph{#4.}\par\smallskip}
+\title[Catalogue of homometric pairs]{Catalogue of homometric pairs in cyclic groups}
+\author{Alexey Kravatskiy}
+\date{30 December 2026}
+\begin{document}
+\pdfbookmark[1]{Reading the catalogue}{catalogue}
+\maketitle
+
+This supplement to \emph{Homometric sets of six, seven and eight points
+in cyclic groups} gives all $1\,939$ templates of Theorem~A.
+The weight $k$ and the number within that weight identify an entry.
+The table gives the range of numbers for each free rank~$r$.
+The weight names link to the corresponding lists.
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrl@{}}
+\toprule
+Weight & $r=4$ & $r=3$ & $r=2$ & $r=1$ & $r=0$ & Total\\\midrule
+\hyperlink{idx6-1}{Six}&\dash&1&2--7&8--13&14--37&37\\
+\hyperlink{idx7-1}{Seven}&\dash&1--4&5--21&22--72&73--265&265\\
+\hyperlink{idx8-1}{Eight}&1--2&3--15&16--56&57--271&272--1,637&1,637\\
+\bottomrule
+\end{tabular*}\end{center}
+\subsection*{From one record to a pair}
+Fix $n\ge k$ and work modulo $n$. Skip a record unless $d\mid n$. Choose $t$ of \emph{exact} order $d$. These choices are $un/d$ for units $u$ modulo $d$. Use $t=0$ at $d=1$. The first $r$ variables in $x,y,z,w$ range independently over $\Z_n$. At $r=0$ multiply all listed integers by $t$.
+
+Discard an evaluation if either side has a repeated point, or if $B=b\pm A$. The two remaining sets have the same cyclic distance multiset. The equivalence on each set allows only translation and reflection. In particular a unit multiplier can produce a new pair.
+
+\subsection*{From pairs to classes}
+Identify each set up to its own translation and reflection. Draw one undirected edge for each distinct pair obtained. Each connected component with at least two vertices is a complete graph on a whole nontrivial homometry class. Records may overlap. The accompanying proof establishes minimality in the linear format defined in the article.
+
+\subsection*{On the real line}
+Use the records with $d=1$. They have IDs 2 at weight six, 5 and 22--26 at weight seven, and 16--19 and 57--69 at weight eight. Set $t=0$, allow real values of the free variables and omit modular reduction. Keep the same exclusions. The article gives simpler coordinates.
+
+\subsection*{Example}
+In template $17$ at weight eight, take $n=71$, $x=-17$, $y=-16$
+and $t=0$. Up to independent translations and reflections this gives
+\[
+  \{0,1,3,4,7,12,13,17\},\qquad \{0,3,4,6,7,12,16,17\}.
+\]
+In each set the interval $1$ occurs three times, while the largest
+distance is $17$. All $28$ intervals agree with multiplicity.
+The sets are inequivalent, as their cyclic gap words are inequivalent
+under rotation and reversal.
+
+The machine-readable catalogue uses the same numbering and coordinates.
+The proof that the list is exhaustive, and the precise sense in which it
+is minimal, are given in the article.
+\input{tables/catalogue6}
+\input{tables/catalogue7}
+\input{tables/catalogue8}
+\end{document}

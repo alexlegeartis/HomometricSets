@@ -1,0 +1,28 @@
+\section{Two results for arbitrary weights}\label{sec:general}
+The transversal construction gives a lower bound with no enumeration.
+
+\begin{proposition}\label{prop:growth}
+For all $k\ge8$, $M(k)\ge 2k-4$.
+\end{proposition}
+\begin{proof}
+Use Section~\ref{sec:extremal} with $h=2$ and $q=k-2$. For $q=7$ take the listed transversal. For $q=6$ or $q\ge8$ replace $3$ in $\{0,\ldots,q-1\}$ by $q+3$. Its cyclic gaps have two consecutive, distinct, unique lengths $4$ and $q-3$. A symmetry must fix both adjacent gap positions, hence is the identity.
+\end{proof}
+The values $M(4)=2$, $M(5)=3$ from \cite{R,EJ} and our $M(6)=5$, $M(7)=8$ might suggest the next Fibonacci number. The actual value is $M(8)=12$. At weight nine the construction gives fourteen at order 42. We leave the upper bound open.
+
+\subsection{Why divisors appear}
+
+\begin{proposition}\label{prop:polys}
+For fixed $k\ge2$ and $m\ge1$ there are finitely many nonzero rational polynomials $P_{k,m,d}$ of degree at most $k-1$ such that $\Hk(n)=\sum_{d\mid n}P_{k,m,d}(n)$ for all $n\ge1$. The polynomials are unique.
+\end{proposition}
+\begin{proof}
+Label a rooted set by $(0,x_2,\ldots,x_k)$ with distinct entries. Every partner has a representative containing zero, so its remaining entries are drawn from the finitely many expressions $x_i-x_j$, with $x_1=0$. Distinctness, homometry, congruence, and the number $s$ of signed translations fixing the source are all determined by Boolean combinations of homogeneous linear congruences. This also gives a bound on fibre size depending only on $k$.
+
+A bracelet with stabilizer order $s$ has $2n/s$ distinct images. Each has $k!$ labellings, and a fraction $1/n$ of all these labellings have first point zero. Thus sum the indicator of multiplicity $m$ over valid rooted inputs with weight $s/(2k!m)$. On each cell of the finite congruence arrangement the indicator and weight are constant.
+
+By inclusion-exclusion it suffices to count solutions of $Mx=0$ modulo $n$. With nonzero Smith invariants $a_1,\ldots,a_\ell$ the number is
+\[
+                        n^{k-1-\ell}\prod_{i=1}^{\ell}\gcd(n,a_i).
+\]
+Expand $\gcd(n,a)=\sum_{d\mid a,\ d\mid n}\varphi(d)$ and combine simultaneous divisibility constraints by taking least common multiples. To prove uniqueness, subtract two answers. For any index $e$, evaluate at $n=ep$ for arbitrarily large primes $p$ exceeding the support. The sum of the polynomials indexed by divisors of $e$ vanishes at infinitely many arguments. Induction on $e$ gives the claim.
+\end{proof}
+The same calculation works in any finite abelian group $G$ with translations and sign. Replace $n$ by $|G|$ and $\gcd(n,a_i)$ by the size of the kernel of multiplication by $a_i$ on $G$. Section~\ref{sec:counts} obtains the small-weight polynomials by a more economical integral-point calculation.

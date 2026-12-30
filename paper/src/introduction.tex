@@ -1,0 +1,94 @@
+\section{Introduction}\label{sec:intro}
+
+In a division of the octave into $36$ equal steps, consider the eight notes
+\[
+                \{0,1,3,6,12,15,19,27\}.
+\]
+Hold the antipodal pair $\{1,19\}$ fixed and move the other six notes
+by three steps. The internal intervals in each block are unchanged.
+The twelve directed intervals from the moving block to the fixed one
+run through all residues congruent to $1$ modulo $3$, once each.
+The move permutes these intervals. Reflecting the moving block alone
+gives further realizations. Together these operations produce twelve
+chords with the same interval counts, inequivalent under transposition
+and inversion. Can there be a thirteenth, perhaps in a finer division
+of the octave?
+
+\begin{figure}[ht]
+\centering
+\pic{0,3,6,12,15,27}{1,19}{0,1,3,6,12,15,19,27}\hfill
+\pic{3,6,9,15,18,30}{1,19}{1,3,6,9,15,18,19,30}\hfill
+\pic{6,9,12,18,21,33}{1,19}{1,6,9,12,18,19,21,33}\hfill
+\pic{0,9,12,15,21,24}{1,19}{0,1,9,12,15,19,21,24}
+\caption{Four realizations of one interval multiset in $\Z_{36}$. The
+diameter joins the two fixed notes. The hexagon rotates by three steps
+between consecutive drawings.}\label{fig:chords}
+\end{figure}
+
+\subsection{The reconstruction problem}
+For $A\subseteq\Z_n=\Z/n\Z$ of size $k$, form the multiset
+\[
+ D_n(A)=\bigl\{\!\bigl\{\min(|x-y|,n-|x-y|):\{x,y\}\subseteq A,\ x\ne y\bigr\}\!\bigr\},
+\]
+using representatives in $[0,n)$. We call $k$ the \emph{weight}. Two sets are \emph{homometric} if these multisets agree. A \emph{bracelet} is an orbit under $x\mapsto b\pm x$. We do not quotient by any other units. A \emph{fibre} is the set of all bracelets with a given distance multiset, also called its \emph{signature}. Write $\Hk(n)$ for the number of fibres of exactly $m$ bracelets, and $M(k)$ for the largest size over all $n$.
+
+The directed difference multiset $\Delta A$ consists of $y-x$ for $x,y\in A$, $x\ne y$. Each distance $d$ gives $d$ and $-d$, with two copies even when $2d=n$. Thus $D_n$ and $\Delta$ determine each other. Adding $k$ copies of zero gives the autocorrelation of the indicator of $A$. Its discrete Fourier transform is $|\widehat{\mathbf 1_A}|^2$. The same reconstruction question describes a binary phase retrieval problem and, in musical set theory, the classification of Z-related pitch-class sets.
+
+\subsection{Classification and enumeration}
+Rosenblatt \cite[Theorem 3.9]{R} treats four points. Erickson and
+Jones \cite[Problems 1.1 and 5.2]{EJ} classify the five-point pairs
+and count the resulting classes. They ask for a description at higher
+weights. In this paper each pair of bracelets is unordered, and the
+quantity we count is the number of entire fibres. For example, a fibre
+of size three contributes one to $H_{k,3}$ and zero to $H_{k,2}$.
+The number of unordered pairs is $\sum_{m\ge2}\binom m2\Hk(n)$.
+
+\begin{mainthm}[Computer-assisted classification]\label{thm:A}
+For $k=6,7,8$ the following table gives all possible nontrivial fibre
+sizes in cyclic groups of arbitrary order. The accompanying catalogue
+generates every unordered pair of distinct bracelets in a common fibre
+and is minimal in the linear format of Section~\ref{sec:templates}.
+\begin{center}\normalfont\small
+\wide{.92}{cccl}\toprule
+$k$ & $M(k)$ & Cyclic templates & Possible sizes $m\ge2$\\\midrule
+6 & 5 & 37 & $2,3,4,5$\\
+7 & 8 & 265 & $2,3,4,5,6,8$\\
+8 & 12 & $1\,637$ & $2,3,4,5,6,8,10,12$\\
+\bottomrule\narrowend
+\end{center}
+For every $n\ge1$ and $m\ge2$ we have
+\begin{equation}\label{eq:divisors}
+                  \Hk(n)=\sum_{d\mid n} P_{k,m,d}(n),
+\end{equation}
+where Appendix~\ref{app:A} lists every nonzero polynomial.
+\end{mainthm}
+
+In particular the answer to the opening question is negative.
+The table below gives the least order $n$ at which a given size occurs.
+A dash indicates an impossible size.
+\begin{center}\renewcommand{\arraystretch}{1.19}
+\wide{.91}{crrrrrrrr}\toprule
+$k\backslash m$ & 2&3&4&5&6&8&10&12\\\midrule
+\readrows tables/first-rows.tex
+\bottomrule\narrowend\end{center}
+
+\subsection{Method of proof}
+Matching all distances of two six-point sets by a bijection already
+allows $15!$ permutations. Ordering the points around the circle replaces
+this choice by a sequence of much smaller ones. Once the common gaps have
+been matched, the shortest unresolved interval must fill a gap on the
+other side. Treating equalities as separate cases gives a finite search
+that is independent of the circumference.
+
+Two different questions remain after this search. Which descriptions of
+pairs are redundant? How many partners does a given set have when it lies
+in several descriptions? The first leads to the canonical catalogue
+of Theorem~\ref{thm:B}. For the second we intersect the domains of the
+linear maps found by the search and count integral points in each stratum.
+This distinction is essential even for the example in
+Figure~\ref{fig:chords}, whose single signature accounts for $66$ pairs.
+
+Sections~\ref{sec:line}--\ref{sec:general} give consequences on the line,
+describe the largest fibres and treat arbitrary weights.
+Sections~\ref{sec:search}--\ref{sec:counts} prove Theorem~\ref{thm:A}.
+Section~\ref{sec:verify} describes the verification.

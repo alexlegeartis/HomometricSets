@@ -1,0 +1,66 @@
+\section{Canonical linear templates}\label{sec:templates}
+For arbitrary $k$ we consider the problem of describing all homometric
+pairs in all cyclic groups by a single finite list of formulas.
+The order of the group is part of each instance.
+A template is an unordered pair of lists $A,B$ of $k$ points in
+\[
+                          G=\Z^r\oplus\Z_d,\qquad d\ge1 .
+\]
+We call it \emph{reduced} if the directed differences generate $G$. In a reduced template we require that the lists consist of distinct points, are incongruent under translations and sign, and satisfy $\Delta A=\Delta B$ in $G$. Choose $x_1,\ldots,x_r\in\Z_n$ freely. Choose $t\in\Z_n$ of \emph{exact} order $d$, which requires $d\mid n$. Use $t=0$ if $d=1$. Evaluate each row by
+\[
+                 (b_1,\ldots,b_r,c)\longmapsto
+                     b_1x_1+\cdots+b_rx_r+ct .
+\]
+Discard collisions within either list and instances in which the sets become congruent. Equivalently, we use every homomorphism to a cyclic group that is injective on the torsion subgroup. The formal equality of differences proves homometry after evaluation.
+
+For each remaining pair, put an undirected edge between its two bracelets. Ignore duplicate edges. With a complete catalogue the nontrivial fibres are exactly the connected components with at least two vertices. Each is a clique since every pair appears.
+
+A \emph{complete catalogue} is a finite list whose outputs are precisely
+the nontrivial homometric pairs in all cyclic groups. Call it
+\emph{irredundant} if removal of any entry destroys completeness.
+The following table refines Theorem~\ref{thm:A} by free rank.
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\wide{.92}{crrrrrr}\toprule
+&\multicolumn{5}{c}{Number of free variables $r$}&\\
+\cmidrule(lr){2-6}
+Weight&4&3&2&1&0&Total\\\midrule
+6&\dash&1&6&6&24&37\\
+7&\dash&4&17&51&193&265\\
+8&2&13&41&215&1,366&1,637\\
+\bottomrule\narrowend\end{center}
+
+\begin{mainthm}[Canonical catalogue]\label{thm:B}
+For every fixed $k\ge 2$ there is a finite complete catalogue of reduced templates. After eliminating redundant entries, it is unique up to group isomorphisms, translations and signs on each list, and exchange. Its cardinality is minimal even among catalogues using arbitrary free ranks and possibly unused coordinates, with the same specialization rule.
+\end{mainthm}
+
+\subsection{Existence}
+Root each list at zero and use formal generators $a_2,\ldots,a_k,b_2,\ldots,b_k$. For each bijection of the $k(k-1)$ ordered pairs of different indices to a second copy, impose the matched difference equations $a_i-a_j=b_u-b_v$. This defines a finitely generated abelian group $H$. Its torsion subgroup $T$ is finite. For every $K\le T$ with $T/K$ cyclic, use the images of the two rooted lists in $H/K$. Omit collisions and congruences. These images generate the quotient, which has cyclic torsion, and the formal differences match.
+
+An actual homometric pair determines some such bijection and a homomorphism $H\to\Z_n$. Take $K$ to be the kernel on $T$. Then $T/K$ is cyclic and its image is faithful. Collisions and congruences in the quotient would persist in the given pair. Thus this finite construction covers every pair.
+
+\subsection{A finite cover lemma}
+For a template $U$ let $\ff(U)$ be all its nontrivial outputs, recording the order $n$ with each unordered pair of bracelets. The key point is that covering one template by finitely many others forces containment in a \emph{single} one.
+
+\begin{lemma}\label{lem:cover}
+Suppose $U,V_1,\ldots,V_h$ are reduced templates and $\ff(U)\subseteq\bigcup_i\ff(V_i)$. For some $i$ there is a surjection $G_{V_i}\to G_U$ injective on torsion that carries the two formal sets of $V_i$ to those of $U$, up to the allowed symmetries. In particular $\ff(U)\subseteq\ff(V_i)$.
+\end{lemma}
+\begin{proof}
+Write $G_U=\Z^s\oplus\Z_e$. For each $V_i$ test whether such a map exists. Choose the order of the lists, signs, and bijections of their entries. The required images of every directed difference are now prescribed in $G_U$, with translations eliminated. These differences generate $G_{V_i}$. A presentation on this generating set has finitely many relations. Check those relations on the prescribed images, and check that the image of a generator of the finite factor has its full order. This last test uses one equality and finitely many inequalities. The resulting map is surjective since its images include all differences of $U$.
+
+All these tests, and distinctness and incongruence in $U$, involve only finitely many equalities in $G_U$. They can be preserved simultaneously under
+\[
+        (v,c)\longmapsto (\ell(v\bmod p),c)\in\Z_p\oplus\Z_e\simeq\Z_{pe}
+\]
+for a sufficiently large prime $p\nmid e$. For the finitely many nonzero free vectors in the tests take $p$ so that all reduce to nonzero vectors and their number is smaller than $p$. Their annihilators do not cover the dual vector space, so choose a linear functional $\ell$ outside the union. For $s=0$ only the identity on the finite factor is needed.
+
+This cyclic instance of $U$ is covered by some $V_i$. Its successful correspondence therefore passes the very same tests in $G_U$. Composition with admissible specializations proves the inclusion.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:B}] In an irredundant finite catalogue no family contains another. If two such catalogues are complete, apply Lemma~\ref{lem:cover} from the first to the second and then back. Both inclusions must be equalities. Surjections both ways force equal free ranks and equal torsion orders, so the resulting maps are isomorphisms. This proves uniqueness.
+
+A competing record may have unused coordinates. If it has any nontrivial output, the formal lists must be collision-free and incongruent. If their formal difference multisets differed, the same finite separation argument would give an invalid cyclic output. Translate each list to contain zero and restrict the ambient group to the subgroup generated by its differences. This preserves admissibility of every old evaluation and can only enlarge the family. The resulting reduced records still give a complete catalogue. Deleting redundant records now proves the lower bound.\end{proof}
+
+\begin{remark}
+Minimality refers to one pair of linear lists per record with one
+exact-order parameter. Allowing arbitrary case distinctions within a
+record would make the number of records meaningless.
+\end{remark}

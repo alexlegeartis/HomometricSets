@@ -1,0 +1,101 @@
+\section{Intersections and exact enumeration}\label{sec:counts}
+\subsection{Which graphs apply to a given word?}
+Restore both directions and all source orientations. Fixing an orientation is essential, since several partners can be available in different orientations of the same domain. We identify target maps related by one dihedral permutation on the entire domain. We work with rational subspaces meeting the strictly positive orthant, always intersecting with that orthant when using them as domains.
+
+Start with the source spaces. Close the list under the following operations, keeping all orientations and ignoring any result without positive points.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Intersect any two spaces.
+\item On a space $F$ restrict all maps whose domains contain $F$ and include the identity. For $p\in\D$ cut $F$ by $g=pg$, and for each two distinct target maps up to symmetry cut it by $Ag=pBg$.
+\end{enumerate}
+Each proper operation lowers the dimension of at least one operand. To implement this, process dimensions from five down to one. At level $i$ meet the current spaces with all spaces of dimension at least $i$. Every new proper subspace of a current space has smaller dimension and there are only finitely many operations at the current level. A one-dimensional space has no proper positive subspace.
+
+Let $m_F$ count the restricted maps including the identity up to target symmetry, and $s_F$ count permutations fixing $F$ pointwise. Any positive $g$ in the union belongs to a unique smallest space $F$. Every original domain containing $g$ contains $F$. If two outputs at $g$ are congruent, the corresponding cut contains $g$ and hence all of $F$. The same argument applies to the stabilizer. Thus the exact multiplicity and stabilizer size at $g$ are $m_F,s_F$. Outside the union the multiplicity is one.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.07}
+\wide{.99}{rrrrrrrrrrr}\toprule
+$k$ & $\dim F\backslash m_F$ &1&2&3&4&5&6&8&10&12\\\midrule
+\readrows tables/gap-rows.tex
+\bottomrule\narrowend\end{center}
+The entries count orbits of spaces. There are 613, 5,585 and 46,871 orbits, respectively. Every space has a rational positive point outside the finite union of proper cuts, hence also an integral one by scaling. The column $m_F=1$ accounts for degenerations of otherwise nontrivial graphs. Other singleton fibres can occur outside the union.
+
+An oriented source space is represented by its sorted primitive rays. To compare target maps, keep that row order and minimize only over a common permutation of the columns on the target side.
+\subsection{Weights and series}
+Assign integer weights in descending dimension for $m\ge2$,
+\[
+ w_m(F)=s_F\mathbf 1_{m_F=m}-\sum_{U\supsetneq F}w_m(U).
+\]
+Use all orientations in the sum. At a positive word with smallest space $F$, the total weight of the spaces containing it equals $s_F\mathbf 1_{m_F=m}$. Its bracelet has $2k/s_F$ distinct gap words. A fibre contributes $m$ bracelets, so
+\[
+  \sum_{n\ge1}H_{k,m}(n)z^n=
+  \frac1{2km}\sum_{[F]}|\D F|\, w_m(F)
+       \sum_{g\in F\cap\Z_{>0}^k}z^{N(g)} .
+\]
+Here $|\D F|$ counts the distinct source spaces in one orbit.
+
+\subsection{Computing the inner sum}
+Slice each cone at $N=1$. Recursively join the first vertex to triangulations of all facets missing it, using the inherited ray order. These pulling triangulations agree on shared faces by induction. Facets are obtained by setting coordinates to zero and retaining the faces of codimension one. Take the distinct relatively open simplices of all dimensions whose interiors have positive coordinates. This partitions the desired open cone.
+
+For a simplicial piece with primitive rays $v_i$ and gcd $e$ of the absolute maximal minors of the ray matrix, its series is
+\[
+ \frac{\displaystyle\sum_{\substack{1\le b_i\le e\\
+                       v=\sum_i b_iv_i/e\ \in\Z^k}}z^{N(v)}}
+      {\displaystyle\prod_i(1-z^{N(v_i)})}.
+\]
+Indeed each positive coefficient is uniquely a nonnegative integer plus a number in $(0,1]$. At an integral point the denominators divide $e$ by Cramer's rule. In an already simplicial cone every proper face lies on the boundary of the orthant. The following counts are over all space representatives.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.13}
+\wide{.98}{rrrrrrrrrrrr}\toprule
+$k\backslash e$&1&2&3&4&5&6&7&8&9&11&13\\\midrule
+6&600&19&2&\dash&\dash&\dash&\dash&\dash&\dash&\dash&\dash\\
+7&5,526&217&36&14&6&\dash&\dash&\dash&\dash&\dash&\dash\\
+8&45,896&2,057&496&261&91&52&30&8&18&8&2\\
+\bottomrule\narrowend\end{center}
+The index $e$ is also the number of shifts in the numerator, counted with multiplicity. Indeed it is the lattice index of the span of the rays over $\Z$ in the saturation of that span. Each coset has a unique representative with coefficients in $(0,1]$. The code verifies the shift count for every piece.
+
+\subsection{From cone sums to polynomials}
+After collecting equal rational terms, we interpolate candidate divisor polynomials. Proposition~\ref{prop:polys} guarantees the form of the answer. We do not need an a priori bound on the divisors that occur. The next step checks the resulting rational identity exactly.
+
+\subsection{Certificates for the polynomial identities}
+A polynomial term $cn^r$ supported on multiples of $d$ gives the series
+\[
+           c\left(z\frac{d}{dz}\right)^r\frac{z^d}{1-z^d}.
+\]
+It has denominator $(1-z^d)^{r+1}$ and numerator degree at most the denominator degree. Each cone term has the same degree bound since all shift coefficients are at most one. For each $d$, take the maximum required exponent of $1-z^d$ on either side. The product is a common denominator of degree $D$ with constant coefficient one.
+
+The cleared difference is a polynomial of degree at most $D$. Both constant terms vanish. It suffices to check equality at the coefficients of $z^1,\ldots,z^D$. We compute the cone coefficients by repeated addition of geometric series, clearing rational coefficients by their common denominator, and evaluate Appendix~\ref{app:A} independently at each integer.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.13}
+\wide{.9}{rrrrr}\toprule
+Weight & Size $m$ & Collected terms & Nonzero $P_{k,m,d}$ & $D$\\\midrule
+6&2&80&31&687\\
+6&3&17&13&205\\
+6&4&4&4&88\\
+6&5&1&1&31\\\midrule
+7&2&371&60&2,203\\
+7&3&14&14&364\\
+7&4&7&4&114\\
+7&5&2&2&40\\
+7&6&1&1&24\\
+7&8&2&2&48\\\midrule
+8&2&1,233&88&4,949\\
+8&3&79&30&862\\
+8&4&27&12&391\\
+8&5&3&3&90\\
+8&6&7&6&207\\
+8&8&2&2&64\\
+8&10&2&2&60\\
+8&12&2&2&48\\
+\bottomrule\narrowend\end{center}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:A}]
+The search of Section~\ref{sec:search} covers all homometric pairs,
+including those satisfying extra linear relations. The graph certificates
+in Section~\ref{sec:graphs} establish both coverage and minimality of the
+listed templates. Every nontrivial fibre size must occur in the intersection
+table, and all eighteen rational identities pass the coefficient test above.
+Thus~\eqref{eq:divisors} holds for all orders. Evaluating through order
+$48$ gives the first occurrences in the introduction.
+\end{proof}
+\subsection{A consistency check across the three weights}
+The least orders exhibiting all the nontrivial sizes at one weight are $248$, $60$ and $240$, respectively. For instance, at weight eight the sizes $8,10,12$ require divisibility by $16,15,12$, and every size occurs at their least common multiple. To realize all eighteen weight--size combinations at once, the five-member hexachord class also forces $31\mid n$. The first such order is $7\,440=31\cdot240$ by direct evaluation.
