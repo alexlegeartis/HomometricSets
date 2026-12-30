@@ -1,28 +1,88 @@
-\section{Verification and examples}\label{sec:verify}
-\subsection{Scope of the computation}
-Theorem~\ref{thm:B} and the two propositions in Section~\ref{sec:general}
-admit proofs independent of the enumeration. For Theorem~\ref{thm:A}, the inputs
-are the three weights. The ancillary material includes the complete
-search, intermediate cones, reduced graphs, certificates, intersection
-spaces and exact polynomial coefficients. The same material is available
-in the project repository.\footnote{\url{https://github.com/alexlegeartis/HomometricSets}}
-There are two separate checks.
-The first starts with the stored graphs and verifies the substitutions,
-formal differences and private edges. The second regenerates the graphs
-from the common-gap patterns and verifies the enumeration of fibres.
-Only the latter calculation addresses completeness of the initial search.
-\subsection{Arithmetic in the finite reductions}
-There are at most twelve insertions. Before the final gap each new gap is a sum of some existing gaps. The two partial words together start with coefficients at most two and these at most double at each step. The final gap may be a difference of partial sums. Thus cut coefficients have magnitude at most $2^{13}$. The code checks a ray-coordinate bound of $10^6$ and a maximum of 512 rays for sections. Each crossing calculation is bounded by $2\cdot8\cdot2^{13}\cdot10^{12}<2^{63}$. Packed residual comparisons require less than $2^{15}$ per 16-bit lane. Primitive rows in graph elimination have magnitudes below $10^8$, with elimination products and dot products in signed 64-bit arithmetic. Entries for intersection screening have magnitudes below $2^{14}$, so dot products are below $2^{31}$ in magnitude and products of two such values below $2^{62}$. The counting code uses arbitrary-precision integers and fractions.
+\section{Verification and consequences}\label{sec:verify}
 
-\subsection{Checking the intersection index}
-A nonzero rational intersection contains a primitive integral vector, nonzero modulo seven. When the spanning rays retain rank modulo seven, every integral point reduces into their modular span by solving with a minor prime to seven. Disjoint projective reductions eliminate an intersection. Any rank loss triggers unrestricted testing. Exact tests reject an equation of one strict sign on the interior or inconsistent ratios on two rays. The remaining intersections use the sections of Section~\ref{sec:graphs}. No modular agreement is used as a certificate of a real intersection.
-\subsection{Two additional searches}
-At weight six an alternative search anchors a shortest gap in both words. Choose five further unordered pairs of source points from the remaining fourteen and choose orientations for their arcs. This gives $\binom{14}5 2^5=64\,064$ possibilities. Test equal circumferences, order the five labels up to reversal and match the remaining distances up to complementation.
+\subsection{Which results depend on computation?}
+The proof of Theorem~\ref{thm:B} and the two propositions in
+Section~\ref{sec:general} use no computer enumeration. Theorems~\ref{thm:C}--\ref{thm:E} use the classification or counts of
+Theorem~\ref{thm:A}. Theorem~\ref{thm:E} also uses the small
+factorization and reconstruction checks in Section~\ref{sub:blocks}
+and Appendix~\ref{app:B}.
 
-At weight seven match the seven target gaps to distinct unordered source pairs, choosing orientations. If the selected arcs cover all source gaps, equality of circumferences forces a permutation. Otherwise put an omitted source gap last. The selected arcs are among the 21 linear intervals on the remaining six gaps. At least two can be chosen as single gaps by Section~\ref{sec:search}. Reduce by reflection, order the arcs up to dihedral symmetry and match the remaining distances. These searches give the same reduced graph lists. They share the downstream mathematical reductions with the primary calculation.
+The ancillary material contains the programs, intermediate cones,
+reduced graphs, template certificates, intersection spaces and exact
+polynomial coefficients. It is also available in the project
+repository.\footnote{\url{https://github.com/alexlegeartis/HomometricSets}}
+Starting with the stored graphs, one can verify the substitutions,
+formal differences and private edges of Section~\ref{sec:graphs}.
+This checks the passage from graphs to templates. Checking that
+the graphs themselves exhaust the possibilities requires regenerating
+them from the common-gap matchings of Section~\ref{sec:search}.
+The counts can then be reproduced from the graphs independently of
+the choice of template coordinates.
 
-\subsection{Fixed orders}
-A separate enumeration visits every bracelet directly, computes its distance multiset and sorts equal signatures together. Orbit sizes sum to $\binom nk$ in every run. Direct counts agree with the formulas, including the singleton counts, at the following orders.
+\subsection{Exact arithmetic}
+The initial matching leaves at most $2(8-2)=12$ gaps to be filled.
+Before the last insertion, each new gap is a sum of existing ones.
+For each variable the sum of its coefficients in the two partial
+words starts at two and at most doubles at each insertion. The last
+gap may be a difference of partial sums. These bounds give a maximum
+absolute coefficient of $2^{13}$ in the arc comparisons.
+
+The search checks that ray coordinates are below $10^6$ and that
+there are at most $512$ rays in the sections. Hence the crossing
+calculation of Lemma~\ref{lem:cut} is bounded in absolute value by
+$2\cdot8\cdot2^{13}\cdot10^{12}<2^{63}$. For the final matching,
+arc values packed into $16$-bit fields are checked to be below
+$2^{15}$. Primitive rows in graph elimination have entries of
+absolute value below $10^8$. Products in the elimination and the
+associated scalar products use signed $64$-bit integers. In the
+intersection tests the entries are below $2^{14}$ in absolute value,
+so scalar products are smaller than $2^{31}$ in magnitude and products
+of two such values smaller than $2^{62}$. The generating functions
+are computed with arbitrary-precision integers and rational numbers.
+
+\subsection{Testing many intersections}
+Most pairs of source spaces can be ruled out before computing an
+intersection over $\Q$. A nonzero rational intersection contains a
+primitive integral vector, which remains nonzero modulo seven. If the
+spanning rays of a space retain their rank modulo seven, every integral
+point of the space reduces into their modular span. This follows by
+solving for its coefficients with a minor prime to seven. Thus disjoint
+projective reductions certify that two spaces meet only at zero.
+
+If either rank drops we omit this test. For the surviving pairs we
+test the defining equations on the rays, ruling out an equation of
+one strict sign on the interior or inconsistent ratios on two rays.
+All remaining intersections are computed by exact sections as in
+Section~\ref{sec:graphs}.
+
+\subsection{Two alternative searches}
+At weight six we repeated the search by fixing a shortest gap in
+each word. Each of the other five target gaps must be an oriented
+arc belonging to one of the fourteen remaining source pairs.
+The choice of pairs and orientations gives
+$\binom{14}{5}2^5=64\,064$ possibilities. We imposed equality of
+circumferences, ordered the five labels up to reversal and matched
+the remaining distances up to complementation.
+
+At weight seven we matched the seven target gaps to distinct unordered
+source pairs and chose orientations for their arcs. If these arcs
+cover every source gap, equality of circumferences forces each gap
+to be covered once, so the target gaps are a permutation of the
+source gaps. Otherwise we may place an omitted source gap last.
+The chosen arcs are then among the $21$ linear intervals in the
+remaining six gaps. At least two may be chosen as single gaps by
+Section~\ref{sec:search}. We reduced the choices by reflection, ordered
+the arcs up to dihedral symmetry and matched the remaining distances.
+
+Both searches gave the same reduced graph lists as the common-gap
+search. They share the subsequent reductions with that search. At
+weight eight the proof of completeness relies on the common-gap search.
+
+\subsection{Direct enumeration at fixed orders}
+A separate check enumerated every bracelet at each order listed below
+and grouped the bracelets by their signatures. The orbit sizes summed
+to $\binom nk$ in every case. The counts agreed with the formulas
+for every fibre size, including size one.
 \begin{center}\small\renewcommand{\arraystretch}{1.16}
 \wide{.87}{clrr}\toprule
 $k$&Orders tested&Bracelets&Edges through 48\\\midrule
@@ -30,10 +90,17 @@ $k$&Orders tested&Bracelets&Edges through 48\\\midrule
 7&7--64 and 71&53,777,249&47,151\\
 8&8--64 and 71&351,806,556&265,036\\
 \bottomrule\narrowend\end{center}
-The last column counts distinct pairs generated by the linear graphs. At every order through 48 the generated sets have matching intervals, each class is a clique and the counts exhaust the direct totals. For comparison, a direct check at weight nine through 42 finds one class of size fourteen at 42. The all-orders upper bound at weight nine is outside Theorem~\ref{thm:A}.
+The last column counts distinct unordered pairs generated from the
+linear graphs up to and including order $48$. At these orders we
+also checked the signatures of the generated pairs and verified that
+each component was complete and the direct totals were attained.
 
 \subsection{Equal divisions of the octave}
-Each entry below counts interval patterns admitting at least two pitch-class sets under transposition and inversion. The parenthesis gives the largest number of realizations of one pattern. The order-24 totals agree with Jedrzejewski and Johnson \cite{JJ}.
+We return to the question in the introduction. Each entry below gives
+the number of interval multisets admitting more than one chord up to
+transposition and inversion. The number in parentheses is the largest
+number of realizations of a single multiset. The counts for $24$ steps
+agree with those of Jedrzejewski and Johnson~\cite{JJ}.
 \begin{center}\small\renewcommand{\arraystretch}{1.16}
 \wide{.9}{crrrr}\toprule
 Weight & 12 steps & 24 steps & 36 steps & 48 steps\\\midrule
@@ -41,9 +108,62 @@ Weight & 12 steps & 24 steps & 36 steps & 48 steps\\\midrule
 7 & 3 (2)&676 (6)&2,885 (8)&8,505 (8)\\
 8 & 1 (2)&2,532 (6)&17,706 (12)&60,650 (12)\\
 \bottomrule\narrowend\end{center}
-At weight eight in $\Z_{12}$ the sole pair has representatives $\{0,1,2,3,4,6,8,9\}$ and $\{0,1,2,3,5,6,7,9\}$. Each has five occurrences of each distance from one to five and three of distance six.
+For eight notes in the usual twelve-step octave there is just one
+ambiguous interval multiset. Its two realizations are represented by
+\[
+           \{0,1,2,3,4,6,8,9\},\qquad \{0,1,2,3,5,6,7,9\}.
+\]
+Each of the intervals from one to five semitones occurs five times
+and the tritone occurs three times. In $36$ steps the $17\,706$
+ambiguous signatures at the same weight split as
+\[
+ \begin{array}{c@{\qquad}rrrrr}
+    m & 2&3&4&6&12\\ \midrule
+    H_{8,m}(36) &17\,399&136&160&10&1 .
+ \end{array}
+\]
+Thus Figure~\ref{fig:chords} illustrates the unique signature at this
+order with twelve realizations.
+
+\subsection{How often does reconstruction fail?}
+The number of ambiguous signatures alone does not determine the
+probability of an error in reconstruction. Suppose that a bracelet
+is chosen uniformly from the $b_k(n)$ bracelets of weight $k$ at
+order $n$. We observe its signature, or equivalently the Fourier
+magnitudes in~\eqref{eq:fourier}, and must return a single bracelet.
+Conditional on a signature with $m$ realizations, the $m$ possible
+answers are equally likely. The probability of ambiguity and the
+smallest possible error probability are therefore
+\[
+ \Pr(\text{ambiguity})=\frac{\sum_{m\ge2}mH_{k,m}(n)}{b_k(n)},
+ \qquad
+ \Pr(\text{error})_{\min}=\frac{\sum_{m\ge2}(m-1)H_{k,m}(n)}{b_k(n)} .
+\]
+For example, the two numerators at $(k,n)=(8,36)$ are $35\,918$
+and $18\,212$, respectively, out of $421\,856$ bracelets.
+
+The dependence on the order can be pronounced even at adjacent
+values of $n$. For eight points the minimum error probability is
+$4\,375/74\,949\,600$ at order $71$ and $319\,495/83\,148\,033$ at
+order $72$. These are approximately $0.0058\%$ and $0.3842\%$.
+Appendix~\ref{app:A} explains the different orders of growth.
+The sampling convention matters here. Choosing a subset uniformly
+would weight each bracelet in proportion to the size of its orbit.
 
 \subsection{Further questions}
-The gap search classifies pairs, while intersections determine how those pairs fit into whole fibres. This distinction matters at composite orders. For instance, the two weights $7$ and $8$ have equally many extremal signatures for every $n$ even though their numbers of generic parameters and their full multiplicity distributions differ.
+The construction in Section~\ref{sub:transversal} gives fourteen
+realizations at weight nine. Direct enumeration through order $42$
+finds one such fibre at $42$. Is $M(9)=14$?
 
-For the next weight, a natural question is whether fourteen is the maximum over all orders. A second question is to characterize, without exhaustive enumeration, the reduced templates of largest free rank at each weight. Such a description would explain the changes in the leading terms of the counts as the prime factors of $n$ vary. Finally one can ask for orbits under multiplication by arbitrary units, as in the five-point analysis of Methawisal \cite{M}. Throughout this paper only translations and sign are quotiented out.
+A second question concerns the templates of largest free rank.
+Can one characterize them for general $k$ without enumerating all
+lower-dimensional families? At the three weights considered here,
+the leading terms of the counts depend strongly on which torsion
+orders are available. It would be useful to explain this dependence
+directly from the structure of the families.
+
+Finally, multiplication by a unit of $\Z_n$ permutes the homometry
+classes of any fixed weight and size. One may ask for the orbits of
+this action, as in Methawisal's analysis of the five-point
+case~\cite{M}. Throughout this paper congruence uses only translations
+and sign.

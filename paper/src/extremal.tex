@@ -1,7 +1,24 @@
-\section{Extremal fibres and exact factorizations}\label{sec:extremal}
-Write $I_d(n)=\one_{d\mid n}$, and define $B_L(n)$ to be zero if $L\nmid n$ and $\lfloor(t-1)/2\rfloor$ if $n=Lt$.
+\section{The largest fibres and their structure}\label{sec:extremal}
+
+The jump from two realizations on the line to twelve on the circle
+raises a natural question. What do the sets in the largest fibres look
+like? At weight six they come from a single configuration in a regular
+$31$-gon. At weights seven and eight they come from the same
+construction in a regular $12$-gon, with one additional parameter
+measuring the displacement of two blocks.
+
+Write $I_d(n)=\one_{d\mid n}$ and let
+\[
+ B_L(n)=
+ \begin{cases}
+   \lfloor(t-1)/2\rfloor &\text{if }n=Lt,\\
+   0 &\text{if }L\nmid n.
+ \end{cases}
+\]
+When $n=Lt$, this counts the integers $a$ with $0<a<t/2$.
+
 \begin{mainthm}\label{thm:D}
-The largest multiplicities and their counts are
+The maximum fibre sizes and the numbers of fibres attaining them are
 \[
    \begin{aligned}
      M(6)&=5, & H_{6,5}(n)&=I_{31}(n),\\
@@ -10,9 +27,15 @@ The largest multiplicities and their counts are
    \end{aligned}
 \]
 \end{mainthm}
-These equalities follow from Theorem~\ref{thm:A}. We now identify the actual sets in every extremal fibre.
 
-\subsection{A perfect difference set in the regular 31-gon}
+These formulas follow from Theorem~\ref{thm:A} by writing
+\[
+               B_L(n)=\left(\frac{n}{2L}-\frac12\right)I_L(n)
+                        -\frac12 I_{2L}(n).
+\]
+It remains to exhibit enough distinct signatures to account for each count.
+
+\subsection{Five realizations in a regular 31-gon}
 \begin{figure}[ht]
 \centering
 \cir{0,1,3,8,12,18}{1}{8}\hfill
@@ -25,15 +48,44 @@ from $1$ to $15$ occurs once in each set. The marked chord has length
 $7$ in the cyclic metric.}\label{fig:31}
 \end{figure}
 
-The class in Figure~\ref{fig:31} was already known \cite{Wild}.
-The ordered differences of $A=\{0,1,3,8,12,18\}$ cover every nonzero residue modulo 31 once. Multiplication by $2^j$ for $0\le j<5$ preserves this property. The displayed sets are the distinct lexicographic minima of the resulting bracelets. When $31\mid n$, multiply their entries by $n/31$. The five remain inequivalent since any translation matching two nonempty subsets of the subgroup lies in that subgroup. The count proves uniqueness.
+The set $A=\{0,1,3,8,12,18\}$ is a perfect difference set in
+$\Z_{31}$. Every nonzero residue occurs exactly once in $\Delta A$.
+Multiplication by any unit preserves this property, but need not
+preserve the bracelet. In fact $2^jA$ for $0\le j<5$ gives the five
+distinct bracelets in Figure~\ref{fig:31}, in the order shown.
+The labels are their lexicographically least representatives.
+This example was already known~\cite{Wild}. The third and fifth
+bracelets are precisely the two in~\eqref{eq:bloom}.
 
-\subsection{A transversal and a coset}
-Choose $q>h\ge2$ and let $L=qh$. In $\Z_L$ take a transversal $P$ of the residues modulo $q$ with trivial dihedral stabilizer. In $\Z_{Lt}$ choose $0<a<t/2$. For both signs $s$ and $0\le j<q$ form
-\[
-       S_{s,j}=t(sP+j)\ \cup\ \{a+qtb:0\le b<h\}.
-\]
-The cross-differences cover $a+t\Z_L$ exactly once, since reduction modulo $q$ determines the element of $P$. The internal differences are fixed. Any congruence must preserve the larger block, so its translation is zero modulo $t$ and its sign is positive since $2a\ne t$. The smaller block forces translation by a multiple of $qt$. Triviality of the stabilizer now gives $2q$ distinct bracelets.
+Whenever $31\mid n$, multiplication by $n/31$ embeds the configuration
+in $\Z_n$. The five bracelets remain distinct, since a translation
+identifying two nonempty subsets of the subgroup must itself lie in
+that subgroup. By Theorem~\ref{thm:D} this accounts for every
+five-member fibre at weight six.
+
+\subsection{Moving a transversal past a coset}\label{sub:transversal}
+To generalize Figure~\ref{fig:chords}, take integers $q>h\ge2$,
+put $L=qh$, and let $P\subseteq\Z_L$ contain one representative of
+each residue modulo $q$. Suppose that the only dihedral symmetry
+preserving $P$ is the identity. For $n=Lt$ and $0<a<t/2$, consider
+the $2q$ sets
+\begin{equation}\label{eq:transversal}
+ S_{s,j}=t(sP+j)\ \cup\ \{a+qtb:0\le b<h\},
+ \qquad s\in\{1,-1\},\quad 0\le j<q.
+\end{equation}
+The differences from the first block to the second run through the
+coset $a+t\Z_L$ exactly once. Indeed, after subtracting $a$ and dividing
+by $t$, reduction modulo $q$ determines the element of $P$, and then
+the difference determines $b$. The internal differences of the two
+blocks are independent of $s$ and $j$.
+
+A congruence between two of these sets must preserve the larger block,
+as is seen by reducing modulo $t$. Its translation is therefore zero
+modulo $t$, and its sign is positive since $a\ne-a$ modulo $t$.
+Preserving the smaller block now forces the translation to be a
+multiple of $qt$. The hypothesis on $P$ forces the signs to coincide
+and the two indices $j$ to agree modulo $q$. Thus the $2q$ bracelets
+are distinct.
 
 \begin{center}\small\renewcommand{\arraystretch}{1.14}
 \wide{.90}{rrrrlr}\toprule
@@ -42,13 +94,46 @@ $k$&$q$&$h$&$L$&$P$&Size\\\midrule
 8&6&2&12&$0,1,2,4,5,9$&12\\
 9&7&2&14&$0,1,2,3,5,6,11$&14\\
 \bottomrule\narrowend\end{center}
-The listed transversals have trivial stabilizers by inspection. The shortest interval recovers $a$, so the first two rows exhaust the counts above. The final row gives a lower bound.
+The three transversals in the table have respectively $24$, $24$ and
+$28$ dihedral images, as one checks by translating them and their
+negatives. In each case the least distance in the union is $a$, so
+different offsets give different signatures. The first two rows thus
+account for all the extremal fibres in Theorem~\ref{thm:D}.
+The last gives fourteen realizations at weight nine.
 
-\subsection{A classification by two blocks}\label{sub:blocks}
-The extremal construction has a useful converse. It gives the following short classification of nine multiplicities across the three weights. For all other multiplicities the pair catalogue still applies.
+\subsection{Which fibres split into two blocks?}\label{sub:blocks}
+The preceding construction works because each cross-difference occurs
+exactly once in its coset. This suggests replacing the transversal
+and subgroup by any pair $P,Q\subseteq\Z_L$ for which
+\[
+              P\times Q\longrightarrow\Z_L,\qquad
+                        (p,q)\longmapsto q-p
+\]
+is bijective. We call such a pair an \emph{exact factorization}.
+Equivalently, $|P||Q|=L$ and $(P-P)\cap(Q-Q)=\{0\}$. This formulation
+shows that either block may be translated or reflected independently.
+For $n=Lt$ and an integer $0<a<t/2$ let
+\begin{equation}\label{eq:blocks}
+          S=tP'\cup(a+tQ'),
+\end{equation}
+where $P'$ and $Q'$ range over the dihedral images of $P$ and $Q$ in
+$\Z_L$. All these sets have the same signature.
 
+For example, the last row of the first table in Appendix~\ref{app:B}
+takes $P=\{0,1,2,4,5,9\}$ and $Q=\{0,6\}$ in $\Z_{12}$.
+It gives precisely the construction of Figure~\ref{fig:chords}
+when $t=3$ and $a=1$. The next result identifies nine combinations of
+weight and multiplicity for which a short list of factorizations and
+individual examples describes whole fibres.
+
+\goodbreak
 \begin{mainthm}\label{thm:E}
-In each row of the table, every class of size $m$ arises uniquely from a factorization in Appendix~\ref{app:B} and an admissible offset, or by scaling one exceptional signature from that appendix. We suppress the argument $n$ in $B_L$ and $I_d$.
+For each $(k,m)$ in the table below, every fibre of size $m$ arises
+in exactly one of two ways. It consists of the bracelets
+in~\eqref{eq:blocks} for a unique row of the factorization table in
+Appendix~\ref{app:B} and a unique offset $a$, or it is obtained by
+scaling a unique exceptional signature from that appendix. The
+arguments $n$ of $B_L$ and $I_d$ are suppressed in the last column.
 \begin{center}\normalfont\small\renewcommand{\arraystretch}{1.14}
 \wide{.91}{rrrrl}\toprule
 $k$&$m$&Factorizations&Exceptions&$\Hk(n)$\\\midrule
@@ -64,26 +149,42 @@ $k$&$m$&Factorizations&Exceptions&$\Hk(n)$\\\midrule
 \bottomrule\narrowend\end{center}
 \end{mainthm}
 
-\begin{proof}[Proof of Theorem~\ref{thm:E}]
-\emph{Construction.}
-For an entry $P,Q\subseteq\Z_L$ in Appendix~\ref{app:B}, $|P|+|Q|=k$ and the map $(p,q)\mapsto q-p$ is bijective onto $\Z_L$. Equivalently, $|P||Q|=L$ and $(P-P)\cap(Q-Q)=\{0\}$. This condition survives independent reflection and translation of the two blocks. For $n=Lt$ choose an integer offset $0<a<t/2$ and form
-\[
-                       tP'\ \cup\ (a+tQ')
-\]
-with $P',Q'$ ranging independently over all dihedral images in $\Z_L$. Internal differences stay fixed and the cross-differences in one direction give $a+t\Z_L$ once each.
+\begin{proof}
+We first count the bracelets obtained from one row and one offset.
+We then show that every realization of their signature belongs to
+this list. The second step is needed because an additional realization
+would change the multiplicity to which the row contributes.
 
-Write $o(P)$ for the number of dihedral images of $P$. The two block types are distinct. A translation preserving $\{0,a\}$ modulo $t$ must be zero modulo $t$. A reflection would exchange the blocks, which are inequivalent. Thus the quotient is by simultaneous translation in $\Z_L$. This action is free since any common stabilizing translation would fix a pair with a prescribed difference by uniqueness. The number of resulting bracelets is
-\[
-                               m=o(P)o(Q)/L .
-\]
-The two smallest distinct positive representatives of directed differences are $a,t-a$. This recovers the offset and $L$ at fixed $n$. The remaining question is whether some additional realization could belong to the same fibre.
+\smallskip\noindent\emph{Counting the bracelets.}
+Let $o(P)$ denote the number of dihedral images of $P$ in $\Z_L$.
+In each row the two blocks are incongruent. Modulo $t$, a translation
+preserving $\{0,a\}$ must be zero and a reflection preserving it must
+exchange its two elements. The latter would identify the two blocks.
+Consequently the only identifications among the $o(P)o(Q)$ choices
+in~\eqref{eq:blocks} are simultaneous translations in $\Z_L$.
+This action is free. A common stabilizing translation would fix the
+unique pair with any specified difference, so it would be zero.
+The number of bracelets is therefore
+\begin{equation}\label{eq:orbits}
+                         m=\frac{o(P)o(Q)}{L}.
+\end{equation}
 
-\emph{Recovery in the quotient.}
-Reduce any realization of the signature of the construction modulo $t$. All differences in the quotient are in $\{0,a,-a\}$. Fixing one occupied residue shows that there are at most three. Three would require $3a=0$ modulo $t$, and their multiplicities $u,v,w$ would satisfy
+\smallskip\noindent\emph{Recovering the two residues.}
+The two smallest distinct positive representatives in $\Delta S$ are
+$a$ and $t-a$. Indeed, the cross-differences fill both cosets
+$\pm a+t\Z_L$, while the internal differences are multiples of $t$.
+We thus recover $a$, $t$ and $L$ from the signature and $n$.
+
+Now take any realization of this signature and reduce it modulo $t$.
+All differences lie in $\{0,a,-a\}$, so at most three residues are
+occupied. Three would require $3a=0$ modulo $t$. If their
+multiplicities were $u,v,w>0$, then
 \[
-             u+v+w=k,\qquad uv+vw+wu=L,\qquad u,v,w>0 .
+                    u+v+w=k,\qquad uv+vw+wu=L,
 \]
-Indeed each pair of distinct residues contributes exactly one orientation to the residue $a$. The possible values of $uv+vw+wu$ and the required values of $L$ are disjoint.
+since each pair of distinct residues contributes exactly one
+orientation to the residue $a$. The possible sums for positive
+$u,v,w$ are disjoint from the required values of $L$.
 \begin{center}\renewcommand{\arraystretch}{1.16}
 \wide{.81}{cll}\toprule
 $k$ & Possible sums for three residues & Required $L$\\\midrule
@@ -91,12 +192,47 @@ $k$ & Possible sums for three residues & Required $L$\\\midrule
 7 & $11,14,15,16$ & $10,12$\\
 8 & $13,17,19,20,21$ & $12,15,16$\\
 \bottomrule\narrowend\end{center}
-There are therefore exactly two occupied residues. By a translation and possibly a reflection put them at $0,a$, with the larger block at zero. Their sizes sum to $k$ and multiply to $L$, so they are determined. When the sizes agree we may arrange the block types in either order. The full cross-differences force an exact factorization in $\Z_L$.
+Exactly two residues are therefore occupied. We may put them at $0,a$
+with the larger block at zero. The block sizes are determined by
+their sum $k$ and product $L$. When the sizes agree we may exchange
+the blocks by reflection. The cross-differences force the resulting
+blocks in $\Z_L$ to form an exact factorization.
 
-\emph{Recovering the block types.}
-The internal signature is the sum of the two directed difference multisets in $\Z_L$, read from the multiples of $t$. For each of the six pairs $(k,L)$ in the table, enumerate the two block sizes just determined, using one representative of each bracelet at order $L$. Test bijectivity and record the internal signature, identifying exchange when the sizes agree. Each signature occurs once in these lists, including those outside the multiplicities of Theorem~\ref{thm:E}. This recovers the two block types and proves that every constructed class has exactly the stated size.
+\smallskip\noindent\emph{Recovering the two bracelets in $\Z_L$.}
+The multiples of $t$ in $\Delta S$, divided by $t$, give the multiset
+sum $\Delta P\uplus\Delta Q$. For the six possibilities for $(k,L)$,
+this sum determines the two block bracelets up to exchange. The
+finite check is small enough to describe explicitly. We took one
+representative of each bracelet of the required sizes in $\Z_L$,
+formed all pairs up to exchange and kept those with $L$ distinct
+cross-differences. The numbers of retained pairs and of distinct
+internal sums were as follows.
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\wide{.9}{lrrrrrr}\toprule
+$(k,L)$ & $(6,8)$ & $(7,10)$ & $(7,12)$ & $(8,12)$ & $(8,15)$ & $(8,16)$\\\midrule
+Factorizations &5&6&12&10&19&20\\
+Internal sums  &5&6&12&10&19&20\\
+\bottomrule\narrowend\end{center}
+This check includes the factorizations for which~\eqref{eq:orbits}
+gives a multiplicity outside the theorem. It proves that the
+bracelets already counted exhaust the fibre.
 
-\emph{Exceptions and exhaustion.}
-A signature of order $N$ is primitive if its directed differences generate $\Z_N$. In a group of order $n$ the subgroup generated by the differences is intrinsic. Translating one point to zero places every point in that subgroup, and the same holds for all partners. Hence scaling a primitive signature from $N$ to $n$ gives one class of unchanged size for each $N\mid n$. The primitive order is recovered by dividing $n$ by the gcd of $n$ and all the differences.
+\smallskip\noindent\emph{Exceptions and completeness.}
+Call a signature in $\Z_N$ \emph{primitive} if its differences generate
+$\Z_N$. In any realization, translating one point to zero places the
+whole set in the subgroup generated by its differences. This subgroup
+depends only on the signature and has order
+$n/\gcd(n,\Delta S)$, where the gcd includes all the differences.
+Consequently scaling a primitive signature from order $N$ to order
+$n$ gives exactly one fibre of unchanged size whenever $N\mid n$.
 
-Each exception in Appendix~\ref{app:B} is primitive. Its size, distinctness and absence from the corresponding construction are checked at the primitive order. A constructed pair of blocks remains of the same type after division by $\gcd(a,t)$, so an exceptional signature stays exceptional at every multiple. Each factorization supplies $B_L(n)$ classes and each exception supplies $I_N(n)$. Their sum agrees identically with Appendix~\ref{app:A}. \end{proof}
+The exceptional rows of Appendix~\ref{app:B} have distinct primitive
+signatures. The reconstruction there verifies their multiplicities
+and excludes every listed factorization at the primitive order.
+A set in~\eqref{eq:blocks} reduces to the same factorization with $a$
+and $t$ divided by $\gcd(a,t)$, because the two least differences are
+$a$ and $t-a$. Thus scaling cannot turn an exception into a member
+of a listed family. Each factorization contributes $B_L(n)$ fibres
+and each exception contributes $I_N(n)$. Their sum agrees with
+\eqref{eq:divisors} in every row, proving completeness.
+\end{proof}

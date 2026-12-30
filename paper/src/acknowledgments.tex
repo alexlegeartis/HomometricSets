@@ -1,19 +1,20 @@
 \clearpage
 \section*{Acknowledgments and use of AI}
-This project began with the author's question about open problems in
-mathematical music theory. He chose the problem of six-note chords
-with identical interval counts. The five-point classification of Erickson
-and Jones~\cite{EJ} suggested asking for a description valid in every
-equal division of the octave. After the six-point case the author asked
-for the corresponding results for seven notes. At eight notes the first
-calculation gave the sharp bound of twelve. The author then asked for
-the full classification and proposed treating all three weights together.
+The project began with a question the author asked about open problems
+in mathematical music theory. The author chose to study six-note
+chords with the same interval counts. The five-point classification
+of Erickson and Jones~\cite{EJ} suggested looking for a single
+description valid in every equal division of the octave. After the
+six-point case, the author extended the question to seven notes.
+For eight notes the initial goal was to determine the largest possible
+number of realizations. Once the bound of twelve was obtained, the
+author proposed completing the classification and treating the three
+weights together. The argument for minimality at weight eight led
+to Lemma~\ref{lem:cover} and the general uniqueness theorem.
 
-OpenAI's ChatGPT developed the proofs, designed and implemented the
-enumeration algorithms, ran the calculations and drafted the manuscript
-in response to these questions. In combining the three cases, the
-minimality argument for eight points led to the finite cover lemma
-and the uniqueness theorem for arbitrary fixed weight.
-The verification in Section~\ref{sec:verify} was performed within this
-project. The alternative searches share the downstream reductions
-with the primary search.
+The author used OpenAI's ChatGPT throughout this project. In response
+to the author's questions, ChatGPT developed the mathematical
+arguments, designed and implemented the algorithms, ran the
+computations and checks, and drafted and revised the manuscript.
+The checks described in Section~\ref{sec:verify} were carried out
+within the project.

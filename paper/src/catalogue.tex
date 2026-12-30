@@ -15,10 +15,10 @@
 \maketitle
 
 This supplement to \emph{Homometric sets of six, seven and eight points
-in cyclic groups} gives all $1\,939$ templates of Theorem~A.
-The weight $k$ and the number within that weight identify an entry.
-The table gives the range of numbers for each free rank~$r$.
-The weight names link to the corresponding lists.
+in cyclic groups} contains the $1\,939$ templates of Theorem~A.
+The templates are numbered separately at each weight. The table
+gives the ranges of indices for each free rank $r$. Each weight
+links to the first page of its list.
 \begin{center}\small\renewcommand{\arraystretch}{1.25}
 \begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrrrl@{}}
 \toprule
@@ -28,31 +28,51 @@ Weight & $r=4$ & $r=3$ & $r=2$ & $r=1$ & $r=0$ & Total\\\midrule
 \hyperlink{idx8-1}{Eight}&1--2&3--15&16--56&57--271&272--1,637&1,637\\
 \bottomrule
 \end{tabular*}\end{center}
-\subsection*{From one record to a pair}
-Fix $n\ge k$ and work modulo $n$. Skip a record unless $d\mid n$. Choose $t$ of \emph{exact} order $d$. These choices are $un/d$ for units $u$ modulo $d$. Use $t=0$ at $d=1$. The first $r$ variables in $x,y,z,w$ range independently over $\Z_n$. At $r=0$ multiply all listed integers by $t$.
 
-Discard an evaluation if either side has a repeated point, or if $B=b\pm A$. The two remaining sets have the same cyclic distance multiset. The equivalence on each set allows only translation and reflection. In particular a unit multiplier can produce a new pair.
+\subsection*{Specializing a template}
+The two rows of a template give sets $A$ and $B$ in $\Z_n$. The
+parameter $t$ must have exact order $d$, so a template applies only
+when $d\mid n$. The possible values of $t$ are $un/d$ for units $u$
+modulo $d$, with $t=0$ if $d=1$. The first $r$ variables in the list
+$x,y,z,w$ range independently over $\Z_n$. When $r=0$, the displayed
+integers are the coefficients of $t$.
+
+A specialization gives a nontrivial homometric pair provided that
+both sets have the indicated weight and $B\ne b\pm A$ for every
+$b\in\Z_n$. Each set is considered up to its own translation and
+reflection. Multiplication by a unit other than $\pm1$ can therefore
+give a different pair.
+
+\subsection*{An example}
+Template~2 at weight six, with $x=-17$ and $y=-11$, gives
+\[
+  \{0,1,4,10,12,17\},\qquad \{0,1,8,11,13,17\}.
+\]
+At order $37$ these are the only two bracelets with this signature.
+At order $31$ the same template with the same parameters gives two
+of the five bracelets in Figure~2 of the article. The other three
+are recovered by considering all templates applicable at order $31$.
 
 \subsection*{From pairs to classes}
-Identify each set up to its own translation and reflection. Draw one undirected edge for each distinct pair obtained. Each connected component with at least two vertices is a complete graph on a whole nontrivial homometry class. Records may overlap. The accompanying proof establishes minimality in the linear format defined in the article.
+A bracelet is a set up to translation and reflection. At a fixed
+order $n$, form a graph with one vertex per bracelet and one edge
+per distinct pair produced by the catalogue. Different templates
+can give the same edge. By completeness, each nontrivial homometry
+class is a connected component in which every two vertices are
+adjacent. In the example at order $31$ the five vertices of the
+class give ten edges.
 
 \subsection*{On the real line}
-Use the records with $d=1$. They have IDs 2 at weight six, 5 and 22--26 at weight seven, and 16--19 and 57--69 at weight eight. Set $t=0$, allow real values of the free variables and omit modular reduction. Keep the same exclusions. The article gives simpler coordinates.
+The templates with $d=1$ also give the classification on the line.
+These are template~2 at weight six, templates~5 and 22--26 at weight
+seven, and templates 16--19 and 57--69 at weight eight. Here $t=0$
+and the free parameters are real. There is no modular reduction.
+The exclusions for repeated points and congruent sets still apply.
+Section~3 of the article gives alternative coordinates for these
+families.
 
-\subsection*{Example}
-In template $17$ at weight eight, take $n=71$, $x=-17$, $y=-16$
-and $t=0$. Up to independent translations and reflections this gives
-\[
-  \{0,1,3,4,7,12,13,17\},\qquad \{0,3,4,6,7,12,16,17\}.
-\]
-In each set the interval $1$ occurs three times, while the largest
-distance is $17$. All $28$ intervals agree with multiplicity.
-The sets are inequivalent, as their cyclic gap words are inequivalent
-under rotation and reversal.
-
-The machine-readable catalogue uses the same numbering and coordinates.
-The proof that the list is exhaustive, and the precise sense in which it
-is minimal, are given in the article.
+The machine-readable catalogue has the same numbering and coordinates
+as the tables that follow.
 \input{tables/catalogue6}
 \input{tables/catalogue7}
 \input{tables/catalogue8}

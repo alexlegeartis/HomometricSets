@@ -1,24 +1,62 @@
-\section{Canonical linear templates}\label{sec:templates}
-For arbitrary $k$ we consider the problem of describing all homometric
-pairs in all cyclic groups by a single finite list of formulas.
-The order of the group is part of each instance.
-A template is an unordered pair of lists $A,B$ of $k$ points in
-\[
-                          G=\Z^r\oplus\Z_d,\qquad d\ge1 .
-\]
-We call it \emph{reduced} if the directed differences generate $G$. In a reduced template we require that the lists consist of distinct points, are incongruent under translations and sign, and satisfy $\Delta A=\Delta B$ in $G$. Choose $x_1,\ldots,x_r\in\Z_n$ freely. Choose $t\in\Z_n$ of \emph{exact} order $d$, which requires $d\mid n$. Use $t=0$ if $d=1$. Evaluate each row by
-\[
-                 (b_1,\ldots,b_r,c)\longmapsto
-                     b_1x_1+\cdots+b_rx_r+ct .
-\]
-Discard collisions within either list and instances in which the sets become congruent. Equivalently, we use every homomorphism to a cyclic group that is injective on the torsion subgroup. The formal equality of differences proves homometry after evaluation.
+\section{Linear families of homometric pairs}\label{sec:templates}
 
-For each remaining pair, put an undirected edge between its two bracelets. Ignore duplicate edges. With a complete catalogue the nontrivial fibres are exactly the connected components with at least two vertices. Each is a clique since every pair appears.
+The example~\eqref{eq:bloom} belongs to a two-parameter family. Put
+\begin{equation}\label{eq:six}
+\begin{aligned}
+ A(x,y)&=\{0,x,y-2x,2y-2x,2y,3y-x\},\\
+ B(x,y)&=\{0,x,y+2x,2y-x,2y+x,3y-x\}.
+\end{aligned}
+\end{equation}
+Taking $x=1$ and $y=6$ gives Bloom's pair. More generally, if $x$ and $y$
+are formal generators of $\Z^2$, direct subtraction gives the same
+multiset of differences in the two rows. The equality survives every
+substitution for $x$ and $y$ in an abelian group. Some substitutions
+identify points in a row, and others make the rows congruent. All
+remaining substitutions give nontrivial homometric pairs.
 
-A \emph{complete catalogue} is a finite list whose outputs are precisely
-the nontrivial homometric pairs in all cyclic groups. Call it
-\emph{irredundant} if removal of any entry destroys completeness.
-The following table refines Theorem~\ref{thm:A} by free rank.
+The example in Figure~\ref{fig:chords} depends on a different feature of
+the ambient group. The diameter joins two points whose difference has
+order two. To describe families of this kind we allow a parameter of
+specified finite order as well.
+
+\subsection{Templates and specializations}
+A \emph{linear template} $U$ of weight $k$ consists of two lists of
+$k$ points in a group
+\[
+                         G_U=\Z^r\oplus\Z_d,\qquad d\ge1.
+\]
+We regard the lists as unordered and allow their exchange. A
+\emph{specialization} to $\Z_n$ is a homomorphism
+\[
+ (b_1,\ldots,b_r,c)\longmapsto b_1x_1+\cdots+b_rx_r+ct
+\]
+that is injective on the torsion subgroup. In other words, the $x_i$
+are arbitrary and $t$ has exact order $d$. Such a $t$ exists precisely
+when $d\mid n$, and $t=0$ when $d=1$. We discard a specialization
+if either list has a repeated point or the two lists are congruent.
+The remaining outputs are unordered pairs of bracelets. We include
+$n$ in the data of an output and write $\ff(U)$ for the set of all
+outputs as $n$ varies.
+
+We call $U$ \emph{reduced} if its two lists are incongruent $k$-element
+sets in $G_U$, their directed difference multisets agree, and these
+differences generate $G_U$. For instance, in~\eqref{eq:six} one recovers
+$x$ and $y-2x$ as differences, and these generate $\Z^2$.
+Substituting $x-3y$ and $x-2y$ for the two parameters of template~2
+in the six-point catalogue gives~\eqref{eq:six}.
+
+A finite list of templates is \emph{complete} if the union of their
+outputs is precisely the set of nontrivial homometric pairs in all
+cyclic groups. It is \emph{irredundant} if deleting any entry destroys
+completeness. At a fixed $n$, draw an edge between the two bracelets
+of each output, ignoring repetitions. For a complete list, each
+nontrivial fibre appears as a complete connected component of this
+graph. Irredundancy says that each template supplies at least one
+edge, at some order, that no other template supplies. We call such an
+edge \emph{private} to the template.
+
+Here are the numbers of reduced templates in Theorem~\ref{thm:A},
+grouped by the rank of the free part of $G_U$.
 \begin{center}\small\renewcommand{\arraystretch}{1.16}
 \wide{.92}{crrrrrr}\toprule
 &\multicolumn{5}{c}{Number of free variables $r$}&\\
@@ -29,38 +67,107 @@ Weight&4&3&2&1&0&Total\\\midrule
 8&2&13&41&215&1,366&1,637\\
 \bottomrule\narrowend\end{center}
 
-\begin{mainthm}[Canonical catalogue]\label{thm:B}
-For every fixed $k\ge 2$ there is a finite complete catalogue of reduced templates. After eliminating redundant entries, it is unique up to group isomorphisms, translations and signs on each list, and exchange. Its cardinality is minimal even among catalogues using arbitrary free ranks and possibly unused coordinates, with the same specialization rule.
+What significance can we attach to these numbers? Two different
+parametrizations may describe the same pairs. More generally one
+might hope to replace several families by a single family with more
+parameters. The following theorem settles both issues.
+
+\begin{mainthm}\label{thm:B}
+For each fixed $k\ge2$ there exists a finite complete catalogue of
+reduced templates. Its irredundant form is unique up to group
+isomorphisms, independent translations and changes of sign of the two
+sets, and exchange of the sets. Its cardinality is minimal among all
+finite complete catalogues of linear templates, even if the free ranks
+are unrestricted and some coordinates are unused.
 \end{mainthm}
 
 \subsection{Existence}
-Root each list at zero and use formal generators $a_2,\ldots,a_k,b_2,\ldots,b_k$. For each bijection of the $k(k-1)$ ordered pairs of different indices to a second copy, impose the matched difference equations $a_i-a_j=b_u-b_v$. This defines a finitely generated abelian group $H$. Its torsion subgroup $T$ is finite. For every $K\le T$ with $T/K$ cyclic, use the images of the two rooted lists in $H/K$. Omit collisions and congruences. These images generate the quotient, which has cyclic torsion, and the formal differences match.
+Translate the two sets separately so that $a_1=b_1=0$. Each matching
+of the $k(k-1)$ ordered differences gives a presentation of an abelian
+group $H$. Its generators are $a_2,\ldots,a_k,b_2,\ldots,b_k$ and its
+relations have the form $a_i-a_j=b_u-b_v$, one for each matched pair.
+The torsion subgroup $T$ of $H$ is finite but need not be cyclic.
+For every subgroup $K\le T$ for which $T/K$ is cyclic, consider the two
+lists in $H/K$. The torsion subgroup of this quotient is $T/K$.
+If both lists consist of distinct points and are incongruent, they give
+a reduced template, since their differences include all the generators.
 
-An actual homometric pair determines some such bijection and a homomorphism $H\to\Z_n$. Take $K$ to be the kernel on $T$. Then $T/K$ is cyclic and its image is faithful. Collisions and congruences in the quotient would persist in the given pair. Thus this finite construction covers every pair.
+There are only finitely many matchings and finitely many choices of
+$K$ for each. Conversely, a pair in $\Z_n$ determines a matching and
+a homomorphism $H\to\Z_n$. Its kernel on $T$ is one of the subgroups
+$K$ above. The induced map on $H/K$ is injective on torsion, and any
+collision or congruence in the quotient would persist in the given
+pair. This proves existence.
 
-\subsection{A finite cover lemma}
-For a template $U$ let $\ff(U)$ be all its nontrivial outputs, recording the order $n$ with each unordered pair of bracelets. The key point is that covering one template by finitely many others forces containment in a \emph{single} one.
+\subsection{Why a finite cover has to contain a whole family}
+The key is to specialize a template to a single cyclic group in such a
+way that every relevant comparison of points and differences survives.
+The finite number of competing templates is essential here.
 
 \begin{lemma}\label{lem:cover}
-Suppose $U,V_1,\ldots,V_h$ are reduced templates and $\ff(U)\subseteq\bigcup_i\ff(V_i)$. For some $i$ there is a surjection $G_{V_i}\to G_U$ injective on torsion that carries the two formal sets of $V_i$ to those of $U$, up to the allowed symmetries. In particular $\ff(U)\subseteq\ff(V_i)$.
+Let $U,V_1,\ldots,V_h$ be reduced templates. If
+$\ff(U)\subseteq\bigcup_i\ff(V_i)$, then for some $i$ there is a
+surjection $G_{V_i}\to G_U$, injective on torsion, carrying the two
+sets of $V_i$ to those of $U$ up to the symmetries of
+Theorem~\ref{thm:B}. In particular $\ff(U)\subseteq\ff(V_i)$.
 \end{lemma}
+
 \begin{proof}
-Write $G_U=\Z^s\oplus\Z_e$. For each $V_i$ test whether such a map exists. Choose the order of the lists, signs, and bijections of their entries. The required images of every directed difference are now prescribed in $G_U$, with translations eliminated. These differences generate $G_{V_i}$. A presentation on this generating set has finitely many relations. Check those relations on the prescribed images, and check that the image of a generator of the finite factor has its full order. This last test uses one equality and finitely many inequalities. The resulting map is surjective since its images include all differences of $U$.
+Fix $i$ and a proposed correspondence between the lists, including
+the signs and the bijections between their points. Subtracting points
+eliminates the two translations. We now know the required image in
+$G_U$ of every directed difference of $V_i$. Since these differences
+generate $G_{V_i}$, the map exists if and only if the prescribed
+images satisfy a finite set of defining relations. It is then onto,
+since the images include all differences of $U$. To test injectivity
+on torsion, express a generator of the torsion subgroup as a sum of
+differences and check that its image has the same order.
 
-All these tests, and distinctness and incongruence in $U$, involve only finitely many equalities in $G_U$. They can be preserved simultaneously under
-\[
-        (v,c)\longmapsto (\ell(v\bmod p),c)\in\Z_p\oplus\Z_e\simeq\Z_{pe}
-\]
-for a sufficiently large prime $p\nmid e$. For the finitely many nonzero free vectors in the tests take $p$ so that all reduce to nonzero vectors and their number is smaller than $p$. Their annihilators do not cover the dual vector space, so choose a linear functional $\ell$ outside the union. For $s=0$ only the identity on the finite factor is needed.
+Thus each proposed correspondence can be tested by finitely many
+equalities and inequalities of the form $w=0$ or $w\ne0$ in $G_U$.
+There are only finitely many correspondences. We also include the
+tests that the two sets of $U$ have no repeated points and are
+incongruent.
 
-This cyclic instance of $U$ is covered by some $V_i$. Its successful correspondence therefore passes the very same tests in $G_U$. Composition with admissible specializations proves the inclusion.
+Write $G_U=\Z^s\oplus\Z_e$. We claim that all these tests have the same
+outcomes after a suitable specialization
+\begin{equation}\label{eq:separation}
+ (v,c)\longmapsto(\ell(v\bmod p),c)\in\Z_p\oplus\Z_e\simeq\Z_{pe}.
+\end{equation}
+Indeed, choose a prime $p\nmid e$ so large that every nonzero free
+component in the tests remains nonzero modulo $p$ and there are fewer
+than $p$ such components. Each excludes a hyperplane of linear
+functionals $\ell$ on $\Z_p^s$. Their union cannot exhaust the dual
+space. When $s=0$ the identity on the finite group suffices.
+
+The resulting cyclic pair lies in $\ff(V_i)$ for some $i$. The
+correspondence witnessing this membership passes all its tests after
+specialization, hence also in $G_U$. Composing the resulting map with
+any specialization of $U$ proves the last assertion.
 \end{proof}
-\begin{proof}[Proof of Theorem~\ref{thm:B}] In an irredundant finite catalogue no family contains another. If two such catalogues are complete, apply Lemma~\ref{lem:cover} from the first to the second and then back. Both inclusions must be equalities. Surjections both ways force equal free ranks and equal torsion orders, so the resulting maps are isomorphisms. This proves uniqueness.
 
-A competing record may have unused coordinates. If it has any nontrivial output, the formal lists must be collision-free and incongruent. If their formal difference multisets differed, the same finite separation argument would give an invalid cyclic output. Translate each list to contain zero and restrict the ambient group to the subgroup generated by its differences. This preserves admissibility of every old evaluation and can only enlarge the family. The resulting reduced records still give a complete catalogue. Deleting redundant records now proves the lower bound.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Delete redundant entries from the finite catalogue constructed above.
+Given two irredundant complete catalogues, apply Lemma~\ref{lem:cover}
+to a member $U$ of the first, then to the resulting member $V$ of
+the second. We obtain
+\[
+                \ff(U)\subseteq\ff(V)\subseteq\ff(U')
+\]
+with $U'$ in the first catalogue. Irredundancy forces $U'=U$.
+The surjections in the two directions force equality of free ranks
+and of torsion orders, so both maps are isomorphisms. This matches the
+two catalogues entry by entry.
 
-\begin{remark}
-Minimality refers to one pair of linear lists per record with one
-exact-order parameter. Allowing arbitrary case distinctions within a
-record would make the number of records meaningless.
-\end{remark}
+Finally, consider a complete catalogue whose templates need not be
+reduced. Discard entries with no outputs. If the formal difference
+multisets of a remaining entry differed, the separation argument
+in~\eqref{eq:separation} would preserve that discrepancy along with
+distinctness and incongruence, producing an invalid output. Thus the
+formal differences agree. After translating each list to contain zero,
+restrict the ambient group to the subgroup generated by the differences.
+Every old specialization restricts to an admissible one on this subgroup,
+and any new outputs are homometric. We have obtained a complete reduced
+catalogue without increasing its size. Uniqueness after deletion of
+redundancies proves minimality.
+\end{proof}

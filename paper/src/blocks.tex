@@ -1,31 +1,56 @@
 \clearpage
 \section{Factorizations and exceptions}\label{app:B}
 \subsection{The 34 exact factorizations}
-For each row and order $n=Lt$, choose $0<a<t/2$. Apply independent translations and reflections to $P,Q$ in $\Z_L$, denoting their images by $P',Q'$. All bracelets of $tP'\cup(a+tQ')$ form one class of size $m$. Each admissible integer $a$ gives a different class. Section~\ref{sub:blocks} proves completeness together with the exceptional table below.
+Each row represents one family of fibres from Theorem~\ref{thm:E}.
+For $n=Lt$ and an integer $0<a<t/2$, its members are the bracelets
+of $tP'\cup(a+tQ')$, where $P'$ and $Q'$ range independently over
+the dihedral images of $P$ and $Q$ in $\Z_L$. Different offsets
+give different fibres.
 
 \begin{center}\small\renewcommand{\arraystretch}{1.19}
 \wide{.91}{rrrll}\toprule
 Weight $k$ & Size $m$ & $L$ & $P$ & $Q$\\\midrule
 \readrows tables/block-rows.tex
 \bottomrule\narrowend\end{center}
-
-\subsection{Worked example}
-The last row with $t=3$ and $a=1$ places the two points of $Q$ at $1,19$ and the six points of $P$ at $0,3,6,12,15,27$. Translating the larger block by $3$ gives the next member in Figure~\ref{fig:chords}. Its six distinct positions and the six positions of its reflection yield all twelve bracelets.
+\subsection{The last row}
+For $t=3$ and $a=1$, the set $3P$ is $\{0,3,6,12,15,27\}$ and
+$1+3Q=\{1,19\}$. This is the first chord of Figure~\ref{fig:chords}.
+The hexagon $P$ has $24$ dihedral images in $\Z_{12}$ and the
+diameter $Q$ has six. Formula~\eqref{eq:orbits} therefore gives
+$24\cdot6/12=12$ bracelets. Fixing the diameter leaves six positions
+of the hexagon and six of its reflection, as in the introduction.
 
 \clearpage
 \subsection{The 26 primitive exceptions}
-Each row specifies a whole class by one representative $A$ at its primitive order $N$. To obtain its signature in $\Z_n$ require $N\mid n$ and multiply all entries by $n/N$. Every realization is contained in a coset of the order-$N$ subgroup. The number of bracelets stays equal to $m$.
-
+Each row specifies a fibre by giving one of its members $A$ at its
+primitive order $N$. The corresponding fibre at order $n$ exists
+if $N\mid n$ and has representative $(n/N)A$. All its realizations
+lie in cosets of the subgroup of order $N$. Its size is still $m$.
 \begin{center}\small\renewcommand{\arraystretch}{1.26}
 \wide{.90}{rrrl}\toprule
 Weight $k$ & Size $m$ & $N$ & Representative $A$\\\midrule
 \readrows tables/exception-rows.tex
 \bottomrule\narrowend\end{center}
-\subsection{Recovering every member from a row}
-Let $s$ be the smallest distance in $D_N(A)$. Translate and reflect so that the points $0,s$ occur. Every other point must equal $d$ or $N-d$ for a listed distance $d$, and no positive point can be below $s$. Try the candidates in increasing order. At each insertion subtract all distances to earlier points from the remaining multiset and reject a negative multiplicity. On reaching $k$ points quotient the survivors by the dihedral action. The procedure misses no solution since every partial set in a solution uses a submultiset of the required distances.
 
-Applying this test to each row gives the indicated multiplicities.
-The primitive signatures are pairwise distinct and none coincides with
-a signature from a factorization at the same order. For example, the
-row of order $31$ has each of the fifteen possible distances exactly
-once. Its five realizations are those of Figure~\ref{fig:31}.
+\subsection{Recovering every member from one representative}
+Let $s$ be the smallest distance in $D_N(A)$. By translation and
+reflection we may assume that $0$ and $s$ belong to the realization
+we seek. Each remaining point is either $d$ or $N-d$ for a distance
+$d$ in the signature, and its representative in $[0,N)$ is greater
+than $s$.
+
+We examine these candidates in increasing order. When adding a point,
+we subtract its distances to all earlier points from the remaining
+multiset, starting with the distance between $0$ and $s$ already
+removed. A negative multiplicity rules out the partial set, since
+every subset of a realization uses a submultiset of the prescribed
+distances. At $k$ points we have used all $\binom{k}{2}$ distances.
+Taking the dihedral orbits of the surviving sets therefore gives
+exactly the required fibre.
+
+This reconstruction gives the multiplicity indicated in each row.
+The primitive signatures are pairwise distinct and none coincides
+with one arising from a listed factorization at the same order.
+For example, the row at $N=31$ has each of the fifteen possible
+distances once. Its five realizations are shown in
+Figure~\ref{fig:31}.

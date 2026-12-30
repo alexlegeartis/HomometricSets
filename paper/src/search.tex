@@ -1,14 +1,122 @@
-\section{Enumeration by common gaps}\label{sec:search}
-We now begin the computational part of the proof of Theorem~\ref{thm:A}.
+\section{Reconstructing pairs from common gaps}\label{sec:search}
+
+We turn to the proof of Theorem~\ref{thm:A}. In the existence proof
+of Theorem~\ref{thm:B} we matched all directed differences at once.
+Here we match only a few of them at the outset and let the order of
+the points force further matches. We first explain the argument for
+numerical gaps. We then show how to carry it out simultaneously for
+all circumferences, including cases in which several lengths coincide.
+
 \subsection{Cyclic words}
-Fix $k=6,7$ or $8$. Let $g=(g_0,\dots,g_{k-1})$ be the positive gap lengths in cyclic order. Their sum $N(g)$ is the circumference. An integral word yields the set of prefix sums up to, but excluding, the full sum. Changing the starting point and orientation induces the group $\D$ of the $2k$ permutations $i\mapsto j\pm i$ modulo $k$ on gap positions.
+Let $g=(g_0,\ldots,g_{k-1})$ be the successive positive gaps between
+points around a circle of circumference $N(g)=\sum_i g_i$. For
+integral gaps the corresponding subset of $\Z_{N(g)}$ consists of
+the prefix sums, beginning at zero and omitting the full sum.
+Different choices of starting point and orientation give the orbit
+of $g$ under the dihedral group $\D$ of the $2k$ permutations
+$i\mapsto j\pm i$ of the gap positions.
 
-A directed arc is a sum of $1$ to $k-1$ consecutive gaps. Each unordered pair supplies two arcs $d,N-d$, even when $2d=N$. Thus equal distance multisets at a fixed circumference are equivalent to equal multisets of directed arcs. During the search all gaps can be real. We will enumerate finitely many linear descriptions of pairs $(g,h)$ that work for every circumference.
+A \emph{directed arc} is a sum of between one and $k-1$ consecutive
+gaps, read cyclically. The two arcs joining a pair of points have
+lengths $d$ and $N(g)-d$. We count both even when their lengths agree.
+At a fixed circumference, equality of signatures is therefore
+equivalent to equality of the two multisets of arc lengths.
 
-\subsection{Matching common gaps first}
-For two homometric words let $c$ be the multiset intersection size of their single gaps. Match all those occurrences bijectively and label them $1,\ldots,c$. The remaining gaps in opposite words have disjoint sets of values. Every arc of at least two gaps is strictly longer than the second smallest single gap, counting repetitions. The first two entries of the common arc multiset are therefore single gaps in both words. Consequently $c\ge2$. Also $c\ne k-1$ since the sums agree.
+Let $g,h$ be two such words. Match as many single gaps of $g$ as
+possible to equal single gaps of $h$, counting occurrences. If $c$ is
+the number of matches, then $c\ge2$. Indeed, an arc containing two
+or more gaps is strictly longer than the second smallest gap, counted
+with multiplicity. The two shortest arcs must therefore be single gaps
+in both words. Also $c\ne k-1$, since the two words have equal sums.
 
-For each $c$, choose the common positions in each word up to $\D$ and exchange. Fill these positions with labels in the first word and run through bijections to the second. Reduce the bijections by the two position stabilizers and, for identical position patterns, inversion of the bijection. The numbers of resulting patterns are as follows.
+\subsection{The shortest missing gap}
+Imagine erasing all the unmatched gaps in both words. An arc of two
+or more gaps becomes known as soon as every gap in it is known. A
+known arc that we have yet to match is called \emph{pending}. We
+keep one occurrence for each starting position and length, cancel
+equal pending arcs on opposite sides in pairs, and remove an arc
+when it is matched to a newly supplied single gap.
+
+\begin{lemma}\label{lem:missing}
+In any completion respecting the initial maximal matching, the
+shortest missing gap occurs as a pending arc of the opposite word.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the length of the shortest missing gap in the completion.
+By maximality of the initial matching, all missing gaps of length $v$
+are on the same side. Every as yet incomplete arc of two or more gaps
+is strictly longer than $v$. The opposite word must therefore have
+a pending occurrence of $v$ to balance the two multisets.
+\end{proof}
+
+\begin{lemma}\label{lem:forced}
+Suppose that some gaps are missing and that a shortest pending arc
+has length $x$ in one word, with no pending occurrence of $x$ in
+the other. Every completion respecting the initial matching has a
+missing gap of length $x$ in the other word.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:missing}, every missing gap has length at least $x$.
+Thus every incomplete arc of two or more gaps is longer than $x$.
+Only a single gap on the opposite side can balance the excess at $x$.
+\end{proof}
+
+\subsection{A six-point calculation}\label{sub:worked}
+For the pair~\eqref{eq:bloom} in $\Z_{37}$, the four common gaps
+are $1,3,2,20$. Erasing the others gives
+\[
+           g=(1,3,\square,2,\square,20),\qquad
+           h=(1,\square,3,2,\square,20).
+\]
+The two occurrences of $20+1$ cancel. The shortest remaining arc is
+$1+3=4$ in $g$, so one of the two vacant positions in $h$ must
+contain $4$. The lemma determines the length but leaves the position
+open. We follow the choice of the fifth position. The next steps on
+the branch leading to~\eqref{eq:bloom} are
+\[
+\begin{array}{c@{\qquad}c@{\qquad}l}
+  g & h & \text{next match}\\[2pt]
+ (1,3,\square,2,\square,20)&(1,\square,3,2,4,20)&3+2=5\text{ in }g\\
+ (1,3,\square,2,5,20)&(1,\square,3,2,4,20)&2+4=6\text{ in }g\\
+ (1,3,6,2,5,20)&(1,\square,3,2,4,20)&2+5=7\text{ in }h .
+\end{array}
+\]
+
+We can carry out the very same calculation with variables. Replace
+$1,3,2,20$ by $a,b,c,d$, respectively, for the duration of this
+example. The four matches give
+\begin{equation}\label{eq:workedwords}
+ \begin{aligned}
+ g&=(a,b,a+b+c,c,b+c,d),\\
+ h&=(a,b+2c,b,c,a+b,d).
+ \end{aligned}
+\end{equation}
+The circumferences already agree. After cancelling identical linear
+forms in the two arc multisets, only two arcs and their complements
+remain on either side. The two arcs that had lengths $10$ and $12$
+are now
+\[
+ \begin{array}{c@{\qquad}cc}
+       &10&12\\ \midrule
+ g&2a+2b+c&2a+2b+2c\\
+ h&2b+2c&2b+3c .
+ \end{array}
+\]
+Matching the columns imposes just one equation, $c=2a$.
+With $x=a$ and $y=b+3a$, the prefix sums in~\eqref{eq:workedwords}
+are exactly the two sets in~\eqref{eq:six}. The last gap $d$ is
+free to vary the circumference. This calculation illustrates why
+we need to retain solutions on subspaces of smaller dimension.
+
+\subsection{All initial matchings}
+Returning to the general case, we choose $c$ positions in each word
+up to the two dihedral actions and exchange. For each pair of position
+sets, the possible matchings are the bijections between them, modulo
+their two stabilizers. When the position sets coincide, exchange also
+identifies a bijection with its inverse. This gives the following
+numbers of initial matchings.
 \begin{center}
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
@@ -22,56 +130,113 @@ $k\backslash c$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & Total\\
 \end{tabular*}
 \end{center}
 
-Replace the matched labels by positive variables $x_1,\ldots,x_c$, allowing accidental equalities. Start two lists of \emph{pending arcs}. Each contains the sums of all currently filled runs of length $2,\ldots,k-1$, with a separate occurrence for every start and length. Single common gaps are already matched. On filling any slot, add exactly the newly completed runs. Delete occurrences only in matched pairs, or when a new single gap consumes a pending arc of the opposite word. A known arc has strictly positive length.
+We assign the matched occurrences positive variables $x_1,\ldots,x_c$.
+Different variables are allowed to take the same value. Throughout
+the search every completed gap and every pending arc is a homogeneous
+linear form in these variables. Whenever a gap is filled, exactly the
+arcs of two or more gaps that become complete at that step are added
+to the pending list.
 
-\subsection{The smallest missing gap}
+\subsection{Comparisons of linear forms}
+A branch of the search represents the relative interior of a pointed
+polyhedral cone. Initially it is the open positive orthant. We store
+the primitive integral generators of the extreme rays of its closure.
+To compare two linear forms, let $f$ be their difference. If $f$ takes
+both strict signs on the rays, the relative interior splits into three
+nonempty parts according as $f<0$, $f=0$ or $f>0$. The closures are
+obtained by intersecting the closed cone with the corresponding closed
+half-spaces or hyperplane.
 
-\begin{lemma}\label{lem:missing}
-If any single gap is missing in a valid completion of a partial
-matching, the shortest missing gap occurs as a pending arc on the
-other side, provided the initial matching of equal single gaps is maximal.
-\end{lemma}
+Otherwise $f$ vanishes identically or has one strict sign throughout
+the relative interior. Indeed, each point of the relative interior is
+a combination of all the rays with positive coefficients, as we see
+by first subtracting a sufficiently small multiple of their sum.
+In particular, vanishing on a boundary ray alone does not give an
+equality case inside the current branch.
 
-\begin{proof}
-If gaps remain unfilled, let $v$ be the smallest unfilled gap in a genuine completion with the chosen maximal matching. All missing single gaps of length $v$ are on just one side. Every still incomplete arc of at least two gaps is longer than $v$. Equality of the residual multisets forces a pending occurrence of $v$ on the opposite side. In particular a branch with no pending arcs and at least one unfilled gap cannot succeed.
-\end{proof}
-\subsection{Open cells and their closures}
-All decisions compare homogeneous linear forms in the $c$ variables. A search node represents the \emph{relative interior} of a pointed polyhedral cone. The initial cone is the nonnegative orthant, whose relative interior has all coordinates positive. Store the primitive integer extreme rays of the closed cone and the supports of their slacks in all inequalities used to define it. The initial inequalities are the coordinate inequalities.
-
-If $f$ takes both strict signs on the rays, the interior splits into the three nonempty cases $f<0$, $f=0$, $f>0$. The closures are obtained by imposing $f\le0$, $f=0$, $f\ge0$, respectively. Otherwise $f$ has a constant strict sign throughout the interior or vanishes identically. This follows because every interior point can be expressed using strictly positive coefficients on all rays. Subtract a sufficiently small multiple of the sum of the rays and expand the remainder.
-
-\subsection{Exact sections and half-spaces}
+For a ray $u$ let $\supp(u)$ be the set of defining inequalities of
+the cone that are strict at $u$. This set allows us to compute the
+rays after a comparison without listing all the faces of the cone.
 
 \begin{lemma}\label{lem:cut}
-For a section by $f=0$, keep the old zero rays. For a cut by $f\ge0$, keep the old nonnegative rays. In both operations, for each pair of old rays $u,v$ with $f(u)>0>f(v)$, add the primitive vector proportional to
+For the section by $f=0$, the surviving old rays are those on which
+$f$ vanishes. For the intersection with $f\ge0$, they are those on
+which $f$ is nonnegative. In either case the new rays are generated by
 \[
-                             f(u)v-f(v)u
+                          f(u)v-f(v)u ,
 \]
-if no third old ray has slack support contained in $\supp(u)\cup\supp(v)$.
+where $f(u)>0>f(v)$ and no third old ray has support contained in
+$\supp(u)\cup\supp(v)$.
 \end{lemma}
+
 \begin{proof}
-The smallest face containing $u+v$ is obtained by setting to zero exactly the inequalities tight on both rays. Its extreme rays are precisely those with support contained in the indicated union. The support test therefore holds exactly for the two-dimensional faces. Every new extreme ray lies in the cutting hyperplane, in the relative interior of its smallest old face. The dimension must drop to one upon section, so that face has dimension two. Conversely the section of each crossing two-face yields an extreme ray.
+The smallest face containing $u+v$ is defined by the inequalities
+tight on both rays. Its rays are precisely those whose supports lie
+in $\supp(u)\cup\supp(v)$. The condition in the lemma therefore says
+that $u$ and $v$ span a two-dimensional face. When the signs are
+opposite, its section by $f=0$ is the stated ray. Conversely, a new
+extreme ray lies in the cutting hyperplane and meets the relative
+interior of its smallest old face. The section lowers the dimension
+of that face by one and leaves a ray. Hence the face was
+two-dimensional.
 \end{proof}
-A crossing ray is a positive combination of its two parents, so its support on the old inequalities is exactly their union. For a half-space cut append a support bit for the new inequality on each strictly surviving old ray. Equality sections need no extra bit.
 
-\subsection{Preserving lower-dimensional solutions}
-The stored rays represent the closure. A zero value on some of them alone never justifies proceeding along an equality branch. An equality inside a cell requires either mixed strict signs or an identity. When signs are mixed, a separate equality cell is always included in a comparison split. This distinction keeps coincidences of distances and dependent gaps in the search.
-\subsection{The next gap}
-Choose the shortest pending arc across both lists at the sum of all current primitive rays. Call its form $x$ and its side $U$, and write $W$ for the opposite side. If an occurrence on $W$ agrees identically with $x$, cancel both and continue. Cancellation is valid pointwise even if the selected arc is shortest only at the chosen sample.
+The new generator is a positive combination of $u$ and $v$, so its
+support on the old inequalities is exactly their union. For a
+half-space cut we add the new inequality to the support of each
+surviving old ray on which it is strict. We scale every generator to
+a primitive integer vector.
 
-Otherwise check whether $x$ is minimal throughout the cell. If a form $y$ can be strictly smaller, split by the sign of $x-y$ using Section~\ref{sec:search} and try again. Both signs occur since $x$ was minimal at an interior sample. Once $x$ is minimal throughout, any tie with the opposite list would be an identity. The opposite list therefore has no occurrence of $x$.
+\subsection{Choosing the next match}
+To find a shortest pending arc we first evaluate the forms at the
+sum of the primitive rays, an interior point. Let $x$ be a form
+attaining the minimum, say in word $U$, and write $W$ for the other
+word. If a form in $W$ agrees identically with $x$ on this cone,
+the two occurrences may be cancelled everywhere, regardless of which
+form is shortest elsewhere in the cone.
 
-\begin{lemma}\label{lem:forced}
-If there are unfilled positions, then in every genuine completion respecting the maximal matching, one of the empty positions of $W$ must be a gap of length $x$.
-\end{lemma}
-\begin{proof}
-If an empty position remains, let $v$ be the smallest unfilled gap. Lemma~\ref{lem:missing} shows $v\ge x$. Every incomplete arc of at least two gaps is strictly longer than $x$. To match the excess occurrence on $U$, a single unfilled gap on $W$ must equal $x$.
-\end{proof}
-Try every such slot, consuming the chosen arc. Identical new gaps on a given side may be inserted in increasing slot order. Indeed before any gap of a tied length is inserted, all required pending arcs of that length on the other side already exist. Filling one of these slots creates only longer arcs. Assign the tied values in order, even when some ties are exposed later by a restriction. No placement is possible on a full word.
+Otherwise, if some form $y$ can be strictly smaller than $x$, then
+$x-y$ takes both signs. Indeed it was nonpositive at the interior
+sample. We split into the three cases just described and repeat the
+comparison in each. When $x$ is minimal throughout the relative
+interior, equality there with a pending form of $W$ would imply an
+identity. Hence Lemma~\ref{lem:forced} applies. We try every vacant
+position of $W$ in turn, matching the new gap to the chosen arc.
+If no position is available, this branch fails. A branch with missing
+gaps and no pending arcs fails by Lemma~\ref{lem:missing}.
 
-Two inexpensive necessary tests are used. Write $T_U,T_W$ for sums of already filled gaps and $b_U,b_W$ for the numbers of empty positions. If $U$ is full we need $T_U-T_W\ge b_W x$. When $b_W=1$ and $b_U>0$, all gaps remaining on $U$ must be strictly larger than $x$ by maximality. Thus $T_W-T_U>(b_U-1)x$. The program prunes only if the corresponding test is impossible in the cell.
+Two observations reduce the number of choices. First, gaps of equal
+length on one side may be inserted in increasing order of position.
+All opposite arcs needed to supply a tied length are already complete
+before the first insertion of that length, since insertion creates
+only longer arcs. Thus a completion with ties always has a path in
+this order, even if an equality is detected only after restricting
+to a smaller cone.
 
-\subsection{Final comparisons}
-If just one gap remains in total, the difference of the partial sums fixes it. Retain the positive part, add the gap and all newly completed longer arcs to its list, and test the residual equality. For two full words the circumferences must agree. Cancel all identical pending forms. For any remaining occurrence, every match must give a difference taking both signs on the rays. Branch over all candidates for an occurrence with the fewest options, cutting by the equality and cancelling identities again. Each such equality lowers dimension.
+Second, write $T_U,T_W$ for the sums of the filled gaps and $b_U,b_W$
+for the numbers of vacant positions. If $U$ is full, equality of
+circumferences requires $T_U-T_W\ge b_Wx$. If $b_W=1$ and $b_U>0$,
+the last gap of $W$ must be $x$ and all remaining gaps of $U$ are
+strictly larger by maximality. Thus $T_W-T_U>(b_U-1)x$. We discard
+a branch only when the relevant inequality is impossible throughout
+its relative interior.
 
-This is finite. Between slot insertions and cancellations there are finitely many pairwise comparisons of the fixed lists. An imposed comparison cannot change sign again inside a descendant. At a successful leaf every directed arc is matched. The preceding arguments prove that all nontrivial pairs occur. Keeping extra completions with additional common gaps is harmless.
+\subsection{Completing the matching}
+When only one position remains vacant, equality of circumferences
+fixes its value. We restrict to the region where this value is positive
+and add the last gap and the arcs it completes to the pending list.
+For two full words we impose equality of circumferences and cancel
+all identical pending forms. For each remaining occurrence, a possible
+match must have a difference of both signs on the rays. We choose
+an occurrence with fewest candidates, take the equality section for
+each candidate in turn, and cancel identities again. Each such section
+lowers the dimension.
+
+The procedure terminates. There are finitely many insertions and
+cancellations, and between them only finitely many comparisons of
+fixed forms. A comparison once decided cannot change sign in a
+descendant. Every successful branch matches all arcs, and every
+homometric pair survives along a branch beginning with a maximal
+matching of its common gaps. If a specialization introduces extra
+common gaps, the same pair may also occur on another branch. We
+deal with this redundancy next.

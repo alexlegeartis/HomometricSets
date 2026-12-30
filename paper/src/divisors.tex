@@ -1,24 +1,44 @@
 \clearpage
 \section{Divisor polynomials}\label{app:A}
 \subsection{Six points}
-For each weight $k$ use $\Hk(n)=\sum_{d\mid n}P_{k,m,d}(n)$. Only the divisors of $n$ contribute. Blank entries and all omitted polynomials are zero. The individual terms may be fractional or negative. They count whole classes only after summation.
+All tables in this appendix use the convention
+\[
+           H_{k,m}(n)=\sum_{d\mid n}P_{k,m,d}(n).
+\]
+Blank entries and omitted polynomials are zero. Individual summands
+can be negative or fractional. For instance, at $n=31$ the rows
+for $d=1$ and $d=31$ contribute $50$ and $10$, respectively,
+to $H_{6,2}(31)$.
 \begin{center}\small\renewcommand{\arraystretch}{1.13}
 \wide{.97}{rllll}\toprule
 $d$&$P_{6,2,d}$&$P_{6,3,d}$&$P_{6,4,d}$&$P_{6,5,d}$\\\midrule
 \readrows tables/counts6.tex
 \bottomrule\narrowend\end{center}
 
-\subsection{Recovering classes of size one for any weight}
-Subtract $\sum_{m\ge2}m\Hk(n)$ from the number of bracelets. The latter is
+\subsection{Singleton fibres at any weight}
+Let $b_k(n)$ denote the number of bracelets of weight $k$ in $\Z_n$.
+Burnside's lemma gives
 \[
-  \frac1{2n}\left(\sum_{\ell\mid\gcd(n,k)}\varphi(\ell)\binom{n/\ell}{k/\ell}
-  +\sum_{s\text{ reflection}} [z^k](1+z)^{f_s}(1+z^2)^{(n-f_s)/2}\right).
+ b_k(n)=\frac1{2n}\left(
+   \sum_{\ell\mid\gcd(n,k)}\varphi(\ell)\binom{n/\ell}{k/\ell}
+  +\sum_{s\text{ reflection}} [z^k](1+z)^{f_s}(1+z^2)^{(n-f_s)/2}
+ \right).
 \]
-Here $f_s$ counts fixed points of the reflection $s$. For odd $n$ all reflections fix one point. For even $n$ half fix two and half fix none. The formula follows by counting fixed subsets cycle by cycle and averaging over the dihedral action.
+A rotation of order $\ell$ has orbits of size $\ell$. A reflection
+$s$ fixes $f_s$ points and interchanges the remaining points in pairs.
+For odd $n$, every reflection fixes one point. For even $n$, half
+the reflections fix two points and half fix none. Counting bracelets
+in fibres of each size now gives
+\[
+                  H_{k,1}(n)=b_k(n)-\sum_{m\ge2}mH_{k,m}(n).
+\]
 
 \clearpage
 \subsection{Seven points}
-Read down the left half, then down the right. The first table counts pairs that form entire fibres. The second counts the other nontrivial multiplicities.
+Each table continues in the right-hand columns. The first counts
+signatures with exactly two realizations. Pairs belonging to larger
+fibres are accounted for only in the second table, with each fibre
+counted once.
 \subsubsection*{Two bracelets}
 \begin{center}\small\renewcommand{\arraystretch}{1.03}
 \wide{.96}{rlrl}\toprule
@@ -35,7 +55,8 @@ $m$&$d$&$P_{7,m,d}$&$m$&$d$&$P_{7,m,d}$\\\midrule
 \clearpage
 \subsection{Eight points}
 \subsubsection*{Two bracelets}
-As before, sum the entries for all $d\mid n$ in both columns. At $n=71$ only the first entry contributes. At $n=36$ the nine contributing divisors are $1,2,3,4,6,9,12,18,36$ and the sum is $17\,399$.
+At $n=71$ only the first entry contributes. At $n=36$ the contributing
+divisors are $1,2,3,4,6,9,12,18,36$ and the sum is $17\,399$.
 \begin{center}\small\renewcommand{\arraystretch}{1.06}
 \wide{.985}{rlrl}\toprule
 $d$&$P_{8,2,d}$&$d$&$P_{8,2,d}$\\\midrule
@@ -44,13 +65,16 @@ $d$&$P_{8,2,d}$&$d$&$P_{8,2,d}$\\\midrule
 
 \clearpage
 \subsubsection*{Eight points, three or more bracelets}
-\begin{center}\small\renewcommand{\arraystretch}{1.11}
+\begin{center}\small\renewcommand{\arraystretch}{1.04}
 \wide{.96}{rrlrrl}\toprule
 $m$&$d$&$P_{8,m,d}$&$m$&$d$&$P_{8,m,d}$\\\midrule
 \readrows tables/counts8b.tex
 \bottomrule\narrowend\end{center}
-\subsection{Leading terms across the three weights}
-For fixed $k$ the implicit constants below are uniform in $n$. Collecting the highest degrees in Appendix~\ref{app:A} gives the following growth rates for two-member fibres.
+
+\subsection{Leading terms}
+The highest-degree terms in the preceding tables give the following
+estimates for $H_{k,2}(n)$. For each $k$ the implicit constants are
+uniform in $n$.
 \begin{center}\small\renewcommand{\arraystretch}{1.24}
 \wide{.95}{rlll}\toprule
 $k$ & Even $n$ & Odd multiples of 3 & $\gcd(n,6)=1$\\\midrule
@@ -58,7 +82,23 @@ $k$ & Even $n$ & Odd multiples of 3 & $\gcd(n,6)=1$\\\midrule
 7&$n^3/16+\one_{3\mid n}n^3/48+O(n^2)$&$n^3/48+O(n^2)$&$n^2/4+O(n)$\\
 8&$3n^4/256+O(n^3)$&$n^3/12+O(n^2)$&$\Theta(n^2)$\\
 \bottomrule\narrowend\end{center}
-For $k=8$ and $\gcd(n,6)=1$ the leading coefficient is $1+\one_{5\mid n}/10$. For instance, all eight nontrivial sizes occur at order 240 in the following numbers.
+
+For $k=8$ and $\gcd(n,6)=1$ the leading coefficient is
+$1+\one_{5\mid n}/10$. For comparison, $H_{8,m}(n)=O(n^2)$ for
+$m\ge3$, and the bound improves to $O(n)$ for odd $n$. Thus the
+two-member fibres alone determine the leading term of the minimum
+error probability in Section~\ref{sec:verify}. Since the identity
+rotation gives $b_8(n)\sim n^7/(2\cdot8!)$, this probability is
+asymptotic to
+\[
+ \begin{cases}
+  945\,n^{-3} &\text{for even }n,\\
+  6\,720\,n^{-4} &\text{for odd multiples of }3,\\
+  80\,640(1+\one_{5\mid n}/10)\,n^{-5}
+        &\text{for }\gcd(n,6)=1.
+ \end{cases}
+\]
+At order $240$ all eight nontrivial sizes occur. Their counts are
 \begin{center}\small\renewcommand{\arraystretch}{1.16}
 \wide{.94}{lrrrrrrrr}\toprule
 $m$&2&3&4&5&6&8&10&12\\\midrule

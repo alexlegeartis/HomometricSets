@@ -1,50 +1,158 @@
-\section{From gap pairs to linear templates}\label{sec:graphs}
-\subsection{Extending a successful cell}
-For each ray of the closed cell, evaluate the completed words and store them as one row of a pair of matrices $(X,Y)$. The $k(k-1)$ arc columns of $X$ agree with those of $Y$ as multisets of entire columns. Indeed, each match is a linear identity on the cell and hence on its span. The two circumference columns also agree.
+\section{From gap words to templates}\label{sec:graphs}
 
-Each column of $Y$ is a consecutive sum of columns of $X$ because a single gap is itself an arc. Consequently the relation on the rows defines a linear map
+A successful branch of the search describes two words whose entries
+are linear forms on a cone. The inequalities defining the cone record
+the order in which the search matched the arcs. Once we have the
+matching, we can forget that order. This observation substantially
+reduces the number of families we must consider.
+
+\subsection{Extending a matching}
+Evaluate the two completed words on the primitive rays of the closed
+cone and place the results in the rows of two matrices $X$ and $Y$,
+using the same order of the rays. A consecutive sum of columns of
+$X$ records an arc as a function on the rays. The $k(k-1)$ arc
+columns of $X$ and $Y$ agree as multisets of vectors. Indeed, each
+match is a linear identity on the relative interior and so holds
+on its span. The two circumference columns agree for the same reason.
+
+In particular each column of $Y$, being a single gap, is a consecutive
+sum of columns of $X$. Hence $\lambda X=0$ implies $\lambda Y=0$,
+and we obtain a well-defined linear map
 \[
-       A:E=\operatorname{rowspan}X\longrightarrow\operatorname{rowspan}Y,
-       \qquad \lambda X\longmapsto\lambda Y .
+  A\colon E=\operatorname{rowspan}X\longrightarrow
+           \operatorname{rowspan}Y,\qquad \lambda X\longmapsto\lambda Y .
 \]
-The reverse argument supplies its inverse. Each map takes strictly positive inputs to strictly positive outputs, and integral inputs to integral outputs. The arc identities hold throughout $E$. We may therefore replace the cell by the entire positive part of this graph.
+Interchanging $X$ and $Y$ gives its inverse. Each map takes positive
+words to positive words and integral words to integral words, since
+its coordinates are sums of gaps. All arc identities still hold on
+$E$. Thus the whole positive part of the graph of $A$ consists of
+homometric pairs. In what follows we use \emph{graph} in this linear
+sense.
 
-\subsection{Removing duplicate descriptions}
-Discard a graph when one fixed dihedral permutation identifies the two words on the entire span. A graph may still specialize to congruent words on a proper subspace. Such specializations remain in the calculation and are handled in Section~\ref{sec:counts}.
+\subsection{When two graphs give the same pairs}
+If a single dihedral permutation identifies $g$ with $Ag$ throughout
+$E$, the graph contributes no nontrivial pairs and we omit it.
+A graph on which this happens only for special $g$ is retained.
+Section~\ref{sec:counts} accounts for these specializations.
 
-We store both directions and use reduced row echelon form with primitive integral scaling, minimizing over independent dihedral permutations on the two sides. A lower-dimensional graph may be deleted if a larger one restricts to it, up to these same actions. A projective index modulo 11 suggests candidate inclusions. Every deletion requires an exact check of the larger domain's equations on a basis of the smaller one and equality of the two images on that basis under one common permutation. An unrecognized inclusion would only leave redundant data.
-
+We consider both directions of every graph. To compare two graphs
+we take a basis of paired rows in reduced row echelon form, scale
+each row to primitive integers and minimize lexicographically over
+independent dihedral permutations of the source and target.
+We also remove a graph if it is the restriction of another, up to
+these permutations. To verify an inclusion it suffices to check
+the equations of the larger domain on a basis of the smaller one
+and compare the two image bases using a single target permutation.
+We use reduction modulo $11$ to suggest candidates and verify each
+deletion over the rationals. A missed inclusion would leave a
+redundant graph.
 \begin{center}\small\renewcommand{\arraystretch}{1.15}
 \wide{.96}{rrrrrr}
 \toprule
-$k$ & Raw rows & Directed orbits & Retained & Fixed by exchange & Unordered\\\midrule
+$k$ & Initial graphs & Directed orbits & Retained & Fixed by exchange & Unordered\\\midrule
 6&2,628&1,462&404&12&208\\
 7&37,891&18,327&4,363&55&2,209\\
 8&608,343&224,648&38,589&297&19,443\\
 \bottomrule\narrowend\end{center}
-The raw rows are distinct within each initial matching size. The retained orbits are closed under exchange. Thus the last column is half the sum of the preceding two.
-\subsection{Canonical nonnegative rays}
-We intersect the nonnegative orthant with the domain equations. At each section one can take every crossing pair in Lemma~\ref{lem:cut}, remove duplicates and retain only minimal nonempty coordinate supports. In a subspace intersected with the orthant, a ray is extreme exactly when its support is minimal. Indeed, a nonproportional vector supported there permits subtraction up to a first vanishing coordinate. Conversely, a decomposition of a minimal vector would force each summand to be proportional by the same subtraction argument. The resulting primitive rays span the domain since it contains a strictly positive point. We retain the ordered pairs of ray matrices and check the inverse maps and all arc identities on their columns.
-\subsection{Finding coordinates}
-For a graph with $b$ rows let $P_i,Q_i$ be the prefix columns of $X,Y$, including zero, and let $T$ be the common circumference column. The columns of $X$ and of $Y$ generate the same lattice $L\subseteq\Z^b$ by the consecutive sum property. It contains $T$. Our point coordinates live in
-\[
-                   L/\Z T\simeq \Z^{r}\oplus\Z_d,\qquad
-                   r=\operatorname{rank}L-1 ,
-\]
-where $d$ is the largest integer with $T/d\in L$. This follows by extending the primitive vector $T/d$ to a basis of $L$.
 
-One can project to independent rows and compute the index $q$ of $L$ in the resulting integer lattice by the gcd of the maximal minors. The gcd of the determinants using $T$ and $r$ gap columns is then $dq$. Indeed, expand the gap columns in a basis starting with $T/d$ and use multilinearity in both directions. A choice of $r$ prefix differences completing $T$ to absolute determinant $dq$ gives a basis together with $T/d$. In every graph the finite search over prefix differences produces such a choice. Changes of coordinates, translations, signs and exchange let many graphs share a single formula.
+The initial counts are taken separately for each number of common
+gaps and then added. The retained directed orbits are closed under
+exchange. An orbit fixed by exchange contributes one unordered graph,
+as does each pair of orbits interchanged by exchange. This explains
+the last column.
 
-\subsection{A short certificate for every graph}
-We verify coverage independently of the choice of coordinates. For each graph the certificate specifies a template number, a unit $u$ modulo $d$, and $r$ ordered pairs of prefix indices. Substitute
-\[
-                  t=uT/d,\qquad x_j=P_{i_j}-P_{h_j}
-\]
-in that record. In $\Q^b/\Z T$ the resulting sets must equal the two prefix sets up to exchange and separate translations and signs. To check this, multiply both sides by $d$. For each matched point, the difference must be a single integral multiple of $dT$ across all rows.
+\subsection{A canonical choice of rays}
+We now replace the original search cone by the intersection of $E$
+with the nonnegative orthant. The primitive rays of this intersection
+span $E$ because $E$ contains a strictly positive word. From now on,
+$X$ consists of these rays and $Y$ of their images in the same order.
 
-Specialize by any real row combination giving a positive integral source word of sum $n$. The image is integral. All $x_j$ are integral. Both formal lists contain zero, so all specialized points are integral modulo $n$ even after allowing translations. Hence $ct$ is integral for each last coordinate $c$ of the first list. Since $\gcd(d,c_1,\ldots,c_k)=1$ and $dt=un$, the number $t$ is integral. It has order exactly $d$ modulo $n$. This proves coverage. Conversely the two formal directed difference multisets agree in the displayed group for every record, so the substitutions of Section~\ref{sec:templates} always preserve homometry.
+In an intersection of a linear space with the nonnegative orthant,
+an extreme ray is characterized by minimal nonempty coordinate support.
+Indeed, a vector of smaller support can be subtracted, up to the
+first vanishing coordinate, to give a nontrivial decomposition.
+Two nonproportional vectors with the same minimal support would yield
+a smaller one by the same subtraction. Thus we can impose the equations
+of $E$ successively, forming all crossing pairs in Lemma~\ref{lem:cut}
+at each step and retaining only primitive vectors of minimal support.
+For the resulting matrices we check the maps in both directions,
+equality of circumferences and equality of all arc columns as multisets.
 
-\subsection{Verifying irredundancy}
-Call an edge \emph{private} to a template if it is an output of that template alone. The certificate gives a candidate private edge for every template. Test every other record with $d\mid n$ and every possible $t$. Each free basis vector is a formal directed difference, so its value must occur among the $k(k-1)$ directed differences of the edge. Assign the variables in order, deducting every newly determined difference with its multiplicity. Reject a deficit and compare the final bracelets exactly. This exhaustive test finds no second template for any witness.
+\subsection{The group of point coordinates}
+Suppose $X$ has $b$ rows. Write $P_i,Q_i$ for the prefix columns of
+$X,Y$, beginning with the zero column, and $T$ for their common
+circumference column. The columns of the two matrices generate the
+same lattice $L\subseteq\Z^b$, since every gap on either side is a
+sum of gaps on the other. The lattice contains $T$. To regard the
+prefixes as points on a circle we must identify two columns differing
+by a whole number of turns. The resulting group is
+\begin{equation}\label{eq:lattice}
+              L/\Z T\simeq\Z^r\oplus\Z_d,\qquad
+              r=\operatorname{rank}L-1 ,
+\end{equation}
+where $d$ is the largest integer with $T/d\in L$. This follows by
+extending the primitive vector $T/d$ to a basis of $L$.
 
-Theorem~\ref{thm:B} therefore makes each of our three catalogues minimal. The verification checks generation of the full group since each free basis vector is a difference and the last coordinates generate the finite factor.
+For example, set $c=2a$ in~\eqref{eq:workedwords} and take coefficient
+vectors in the variables $a,b,d$ of that example. The first, second
+and last gaps of $g$ give the three coordinate vectors, while the
+circumference is $8a+3b+d$. In the quotient by $(8,3,1)$ the first
+two coordinate vectors form a basis. This explains both the two free
+parameters in~\eqref{eq:six} and the absence of a parameter of finite
+order.
+
+For the general calculation we project onto independent rows and
+compute the index $q$ of the projected lattice in $\Z^{r+1}$ as the
+gcd of the maximal minors. The gcd of the determinants formed with
+$T$ and $r$ gap columns is $dq$. To see this, expand in a basis
+beginning with $T/d$ and use multilinearity, first expressing the
+columns in the basis and then the basis in the columns. Thus $r$
+prefix differences with absolute determinant $dq$ when adjoined
+to $T$ form a basis with $T/d$. For every retained graph the finite
+list of prefix differences contains such a choice.
+
+\subsection{Certifying coverage}
+The same template can represent many different orders of the points.
+To verify that the shortened catalogue still covers every graph,
+we supply, for each graph, the index of a template, a unit $u$ modulo
+its torsion order $d$, and $r$ ordered pairs of prefix indices.
+The proposed substitution is
+\begin{equation}\label{eq:certificate}
+           t=uT/d,\qquad x_j=P_{i_j}-P_{h_j}.
+\end{equation}
+After this substitution the two formal sets must agree with the
+prefix sets in $\Q^b/\Z T$ up to exchange and independent translations
+and signs. We check this in integers by multiplying through by $d$.
+The discrepancy at each matched point must be an integral multiple
+of the vector $dT$, with the same multiplier in every coordinate.
+
+There is a small integrality issue. A row combination giving a positive
+integral word $g$ of circumference $n$ gives an integral word $Ag$,
+and all $x_j$ in~\eqref{eq:certificate} specialize to integers.
+A priori $t$ specializes only to the rational number $un/d$.
+Both formal sets contain zero, so the verified congruences imply
+that all their internal differences are integral modulo $n$.
+In particular $ct$ is integral for each last coordinate $c$ of the
+first set. These coordinates together with $d$ have gcd one, and
+$dt=un$ is integral. Hence $t$ itself is integral and has exact order
+$d$ modulo $n$. Every nontrivial integral pair on the graph is
+therefore an admissible output. Conversely, for each template the
+formal difference multisets agree in~\eqref{eq:lattice}, so every
+admissible output is homometric.
+
+\subsection{Certifying irredundancy}
+For each template the certificate also gives a candidate private
+edge. To test it against a different template, we need only consider
+$d\mid n$ and the finitely many $t$ of order $d$. In our coordinates
+each free basis vector is itself a formal difference. Its value must
+therefore occur among the $k(k-1)$ directed differences of the proposed
+edge. As each variable is assigned we subtract all newly determined
+differences with their multiplicities, rejecting a choice as soon as
+any multiplicity becomes negative. A final comparison of the bracelets
+tests each surviving assignment. No candidate edge is produced by a
+second template.
+
+The free basis vectors and the gcd test on the last coordinates also
+certify generation of the full group. A private edge rules out formal
+congruence of the two sets. The catalogues are thus reduced, complete
+and irredundant. By Theorem~\ref{thm:B} their sizes are minimal.

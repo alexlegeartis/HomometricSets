@@ -1,10 +1,30 @@
 \section{Homometric sets on the line}\label{sec:line}
 
+The six-point example~\eqref{eq:bloom} has the special property that
+its fifteen distances are distinct. Bekir and Golomb~\cite{BG} studied
+the reconstruction problem under this hypothesis. Once repetitions
+are allowed it is natural to ask whether there are other six-point
+families, and whether a third realization can occur. We can answer
+both questions by looking at cyclic groups of large prime order.
+
 \begin{mainthm}\label{thm:C}
-In any torsion-free abelian group, using directed differences and identifying translations and sign, every nontrivial fibre of size-$k$ subsets for $k=6,7,8$ consists of exactly two members. All such pairs arise from the templates with $d=1$. On the real line these lists have minimum sizes $1,6,17$ among pairs of real linear formulas with unrestricted real parameters. No condition on repeated distances is required.
+Let $k\in\{6,7,8\}$. In a torsion-free abelian group, a multiset of
+directed differences has at most two realizations by $k$-element sets,
+up to translation and sign. All nontrivial pairs are specializations
+of the templates with $d=1$.
+
+On the real line the minimum numbers of linear families needed to
+describe all nontrivial pairs are $1$, $6$ and $17$ for $k=6,7,8$,
+respectively. The parameters may range over all of $\R$, with the
+usual exclusions for repeated points and congruent sets. Distances
+may repeat.
 \end{mainthm}
-\subsection{Prime cyclic groups}
-Here are the prime-order consequences of Appendix~\ref{app:A}. The thresholds also exceed or equal every prime occurring as a template order $d$ for the corresponding weight.
+
+\subsection{Reduction to prime order}
+When $n=p$ is prime, only $d=1$ and $d=p$ can contribute to
+\eqref{eq:divisors}. Beyond the thresholds below the second term
+vanishes, and the same thresholds exclude every template with
+nontrivial torsion. Appendix~\ref{app:A} then gives
 \begin{center}\renewcommand{\arraystretch}{1.27}
 \wide{.91}{cccc}
 \toprule
@@ -13,35 +33,73 @@ $k$ & Prime range & $H_{k,2}(p)$ & $H_{k,m}(p)$ for $m>2$\\\midrule
 7 & $p>47$ & $(p-1)(p-3)/4$ & 0\\
 8 & $p>67$ & $(p-1)(2p-17)/2$ & 0\\
 \bottomrule\narrowend\end{center}
-For example, the common test order $p=71$ gives 350, 1,190 and 4,375 nontrivial fibres. These are counts of distinct distance multisets.
+In particular the two sets in~\eqref{eq:bloom} constitute a whole
+fibre in $\Z_{37}$. Their gaps of length $20$ are unique, so any
+congruence would also identify the sets on the line.
 
-\begin{proof}[Proof of Theorem~\ref{thm:C}] Translate the input sets to contain zero. The subgroup they generate is free abelian of finite rank. If there are three pairwise incongruent realizations, reduce to a large prime using the finite separation argument of Lemma~\ref{lem:cover}, preserving distinctness and all failures of congruence. This contradicts the table.
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Suppose that three pairwise incongruent realizations exist. Translate
+each to contain zero. Together they generate a finitely generated
+torsion-free abelian group, hence a free abelian group. By
+\eqref{eq:separation} we can map it to $\Z_p$ for an arbitrarily large
+prime $p$ while preserving distinctness within each set and all three
+failures of congruence. Their difference multisets still agree. This
+contradicts the last column of the table.
 
-If a pair belongs to no $d=1$ template, the failure of every possible correspondence is again a finite list of tests. One can use the relations in Lemma~\ref{lem:cover}, or simply try all directed differences as parameters since each free basis vector is a formal difference in the computed templates. Preserve all failures simultaneously in a large prime group. Only $d=1$ can contribute there, contradicting Theorem~\ref{thm:A}. Formal differences prove the converse. On $\R$ the absolute distances and the signed differences determine each other.
+The same reasoning shows that the templates with $d=1$ suffice.
+Indeed, for each such template and each correspondence with a proposed
+pair, its formal differences generate the parameter group. The
+correspondence therefore prescribes the images of all generators.
+As in Lemma~\ref{lem:cover}, finitely many relations decide whether it
+extends to a homomorphism. If every correspondence failed, we could
+preserve all failures in one large prime cyclic group, contradicting
+Theorem~\ref{thm:A}. Conversely, every admissible specialization
+preserves the formal equality of differences. On the line the directed
+differences determine the absolute distances and vice versa.
 
-For minimality, each retained template has a private cyclic output by Section~\ref{sec:graphs}. Lift its parameter values to integers and evaluate without modular reduction. This pair remains nontrivial. If a second $d=1$ template realized the lifted pair over $\R$, its parameters would be integral differences. Reducing modulo the original order would contradict privacy.
+It remains to show that allowing arbitrary real coefficients in the
+formulas cannot shorten the list. First, each of our $d=1$ templates
+has a private pair on the line. To see this, take a private cyclic
+edge, whose existence follows from irredundancy, and lift its parameter
+values to integers. A collision or congruence of the lifted sets would
+persist upon reduction. If another listed template realized the lifted
+pair over $\R$, its parameters would be integral, since each is an
+integer combination of differences of the two sets. Reduction would
+contradict the choice of the edge.
 
-Now consider any competing linear family with a nontrivial output. Collisions, congruences and membership in any of our line families are each finite unions of linear subspaces of its parameter space. For membership, substitute all possible directed differences and test the resulting point correspondences. Since finitely many proper subspaces cannot cover a real vector space, one of the listed families covers the whole nontrivial output of the competitor. It can cover at most one private pair. This proves the claimed minima.\end{proof}
+Now let a competing pair of real linear formulas describe homometric
+pairs whenever its two sets are nondegenerate and incongruent.
+In its parameter space, a collision or a congruence is a finite union
+of linear subspaces. So is membership in a fixed listed family, if
+we allow its degenerate specializations as well. Indeed, after fixing
+the point correspondences and signs, this membership amounts to
+solving linear equations for the listed parameters and translations.
+The projection of their solution space is a subspace.
 
-\begin{remark}
-The same finite separation argument extends Theorem~\ref{thm:A}'s pair catalogue and its multiplicity bounds to abelian groups in which every finite subgroup is cyclic. Apply it in the subgroup generated by the rooted input, which is a free abelian group of finite rank in direct sum with a finite cyclic group.
-\end{remark}
+These finitely many subspaces cover the competing parameter space.
+Over $\R$ one of them must be the whole space. If the competing family
+has a nontrivial output, all its nontrivial outputs therefore belong
+to a single listed family. It can account for at most one of the
+private pairs. Counting the entries with $d=1$ proves the assertion.
+\end{proof}
 
-\subsection{Explicit real parameters}
-Allow arbitrary real parameters, discard repeated points and congruent pairs, and take translations and reflections of the two sets independently. For integer sets the same formulas work with integer parameters, since the displayed changes of basis are unimodular and the original free variables occur as directed differences.
-
-\subsubsection*{Six points}
-The single family, record 2, takes the familiar form
+\subsection{The complete list on the line}
+At weight six the only family is~\eqref{eq:six}. For an example with
+repeated distances, take $(x,y)=(4,1)$ and translate each set to
+have minimum zero. The result is
 \[
-\begin{aligned}
- A&=\{0,x,y-2x,2y-2x,2y,3y-x\},\\
- B&=\{0,x,y+2x,2y-x,2y+x,3y-x\}.
-\end{aligned}
+           \{0,1,6,7,9,11\},\qquad \{0,1,2,6,8,11\}.
 \]
-Taking $x=1,y=6$ gives Bloom's example \cite{Bloom}. The distinct-distance problem was studied by Bekir and Golomb \cite{BG}. Our calculation includes repeated distances throughout.
+Each of $1,2,5,6$ occurs twice, and every other distance from $1$ to
+$11$ occurs once.
 
-\subsubsection*{Seven and eight points}
-For the following rows put $A=xU\cup(y+xV)$ and $B=xU'\cup(y+xV')$. The IDs refer to the corresponding weight in the catalogue.
+At weights seven and eight there are five two-parameter families
+in all. Four have the form
+\[
+        A=xU\cup(y+xV),\qquad B=xU'\cup(y+xV').
+\]
+The following table gives their four coefficient sets. The numbers
+in the second column refer to the catalogue at the indicated weight.
 \begin{center}\small\renewcommand{\arraystretch}{1.15}
 \wide{.98}{rrllll}\toprule
 $k$&ID&$U$&$V$&$U'$&$V'$\\\midrule
@@ -50,14 +108,44 @@ $k$&ID&$U$&$V$&$U'$&$V'$\\\midrule
 8&17&$0,1,3,4,7$&$0,1,5$&$0,3,4,6,7$&$0,4,5$\\
 8&18&$0,2,3,6,9$&$0,2,7$&$0,3,6,7,9$&$0,5,7$\\
 \bottomrule\narrowend\end{center}
-For weight eight, record 19, put $C=\{-2x-y,-2x,-2x+y,0,x\}$ and take
+The four rows share a simple explanation. Write $u_0=\max U$ and
+$v_0=\max V$. In each row $U'=u_0-U$ and $V'=v_0-V$, so each
+block is reflected about its own midpoint. The internal differences
+are preserved. For the cross-differences it suffices to check that
+the multiset of $v-u$ is invariant under
+$w\mapsto v_0-u_0-w$. For instance, in the first row the multiset is
+\[
+           -6,-5,-3,-2,-1,-1,0,0,1,2,4,5 ,
+\]
+which is symmetric about $-1/2$. The same check in the next three
+rows gives centres $-4$, $-1$ and $-1$, respectively. It follows
+that the two sets have the same cross-differences $y+x(v-u)$ for
+every choice of the parameters.
+
+For the fifth family (template~19 at weight eight), put
+$C=\{-2x-y,-2x,-2x+y,0,x\}$ and take
 \[
       A=C\cup\{-x-3y,-2y,y\},\qquad B=C\cup\{-x+3y,-y,2y\}.
 \]
 
-\subsubsection*{The remaining pairs up to a common nonzero scale}
+The remaining pairs are determined up to a common nonzero scale and
+independent isometries of the two sets. The following table gives one
+representative of each family.
 \begin{center}\small\renewcommand{\arraystretch}{1.085}
 \wide{.95}{rrll}\toprule
 $k$&ID&$A$&$B$\\\midrule
 \readrows tables/line-rows.tex
 \bottomrule\narrowend\end{center}
+All these formulas also classify pairs of subsets of $\Z$ when the
+parameters are restricted to integers. The changes of basis from the
+catalogue are unimodular, and the original parameters are integral
+combinations of differences.
+
+\begin{remark}
+More generally, suppose that every finite subgroup of an abelian group
+is cyclic. The subgroup generated by finitely many rooted realizations
+is then a direct sum of a free abelian group and a finite cyclic group.
+Applying~\eqref{eq:separation} with this finite factor intact extends
+the pair classification and the upper bounds of Theorem~\ref{thm:A}
+to that group.
+\end{remark}
