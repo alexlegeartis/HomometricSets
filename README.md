@@ -48,7 +48,7 @@ The [verification guide](verification/README.md) maps the programs to the proofs
 
 ## How the project developed
 
-The project began with a musical question. Which six-note chords have identical interval counts even though no transposition or inversion turns one into the other? The [five-point classification of Erickson and Jones](https://arxiv.org/abs/2412.08997) suggested looking for a single answer valid in every equal division of the octave.
+The author asked ChatGPT for an overview of current research and open problems in mathematical music theory. Of the problems it identified, he chose to pursue the classification of Z-related hexachords. Which six-note chords have identical interval counts even though no transposition or inversion turns one into the other? The [five-point classification of Erickson and Jones](https://arxiv.org/abs/2412.08997) suggested looking for a single answer valid in every equal division of the octave.
 
 At six points, 37 templates suffice. The seven-point case raised a second question. Several formulas can produce the same pair, and several pairs can belong to a larger fibre. Counting the overlaps required tracking the intersections of the domains of the gap maps. This also gave a sharp bound at eight points. The author then asked for the full eight-point catalogue.
 
