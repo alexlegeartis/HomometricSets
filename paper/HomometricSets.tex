@@ -29,34 +29,37 @@
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\D}{\mathcal D}
 \DeclareMathOperator{\supp}{supp}
-\definecolor{sea}{HTML}{00685F}
-\definecolor{mid}{HTML}{465E70}
-\definecolor{hair}{HTML}{A6B6BD}
-\definecolor{carmine}{HTML}{B44328}
-\definecolor{ink}{HTML}{172F43}
+% The same dial is used for both figures. A filled dot marks an occupied pitch.
+\newcommand{\braceletdial}[1]{%
+  \draw[lightgray,line width=.68pt] (0,0) circle (1);
+  \pgfmathtruncatemacro{\lastmark}{#1-1}
+  \foreach \pt in {0,...,\lastmark}{
+    \draw[lightgray,line width=.62pt]
+      ({90-360*\pt/#1}:.935)--({90-360*\pt/#1}:1.065);
+  }}
 \newcommand{\pic}[3]{\begin{minipage}{0.244\linewidth}
 \centering
 \begin{tikzpicture}[x=1.42cm,y=1.42cm]
-  \draw[hair,line width=.55pt](0,0) circle (1);
-  \foreach \pt in {0,...,35}{\fill[mid!60] ({90-10*\pt}:1) circle (0.85pt);}
-  \draw[sea!55,line width=.75pt] plot[variable=\p,samples at={#1}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
-  \draw[carmine!75,line width=.8pt] plot[variable=\p,samples at={#2}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
-  \foreach \pt in {#1}{\fill[sea] ({90-10*\pt}:1) circle (2.65pt);}
-  \foreach \pt in {#2}{\fill[carmine] ({90-10*\pt}:1) circle (2.65pt);}
+  \braceletdial{36}
+  \draw[lightgray,line width=.84pt,line join=round]
+    plot[variable=\p,samples at={#1}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
+  \draw[lightgray,line width=1pt,dash pattern=on 3pt off 2pt]
+    plot[variable=\p,samples at={#2}] ({cos(90-10*\p)},{sin(90-10*\p)});
+  \fill[black] (0,0) circle (1.05pt);
+  \foreach \pt in {#1,#2}{\fill[black] ({90-10*\pt}:1) circle (2.5pt);}
 \end{tikzpicture}\\[1pt]
 {\fontsize{8.6}{10}\selectfont $#3$}
 \end{minipage}}
 \newcommand{\cir}[3]{\begin{minipage}{0.193\linewidth}
 \centering
 \begin{tikzpicture}[x=1.255cm,y=1.255cm]
-  \draw[hair,line width=.55pt](0,0) circle (1);
-  \foreach \pt in {0,...,30}{\fill[mid!72] ({90-360*\pt/31}:1) circle (0.85pt);}
+  \braceletdial{31}
   \foreach \a in {#1}{\foreach \b in {#1}{\ifnum\a<\b
-    \draw[ink!30,line width=.36pt]({90-360*\a/31}:1)--({90-360*\b/31}:1);
+    \draw[lightgray,line width=.58pt]
+      ({90-360*\a/31}:1)--({90-360*\b/31}:1);
     \fi}}
-  \draw[sea,line width=1.5pt]({90-360*#2/31}:1)--({90-360*#3/31}:1);
-  \foreach \pt in {#1}{\fill[ink] ({90-360*\pt/31}:1) circle (2.15pt);}
-  \foreach \pt in {#2,#3}{\fill[sea] ({90-360*\pt/31}:1) circle (2.7pt);}
+  \draw[black,line width=.95pt] ({90-360*#2/31}:1)--({90-360*#3/31}:1);
+  \foreach \pt in {#1}{\fill[black] ({90-360*\pt/31}:1) circle (2.35pt);}
 \end{tikzpicture}\\[-1pt]
 {\fontsize{8.3}{10}\selectfont $#1$}
 \end{minipage}}
@@ -99,7 +102,7 @@ shows what can happen if we transpose just six of its eight notes.
 \pic{6,9,12,18,21,33}{1,19}{1,6,9,12,18,19,21,33}\hfill
 \pic{0,9,12,15,21,24}{1,19}{0,1,9,12,15,19,21,24}
 \caption{Four realizations of one interval multiset in $\Z_{36}$. The
-top vertex is $0$, and the vertices are numbered clockwise. The diameter
+top vertex is $0$, and the vertices are numbered clockwise. The dashed diameter
 stays fixed as the hexagon turns through three steps at a time.}\label{fig:chords}
 \end{figure}
 
@@ -639,7 +642,7 @@ It remains to exhibit enough distinct signatures to account for each count.
 \cir{0,1,3,10,14,26}{3}{10}\hfill
 \cir{0,1,8,11,13,17}{1}{8}
 \caption{Five perfect difference sets in $\Z_{31}$. Every distance
-from $1$ to $15$ occurs once in each set. The marked chord has length
+from $1$ to $15$ occurs once in each set. The black chord has length
 $7$ in the cyclic metric.}\label{fig:31}
 \end{figure}
 
@@ -2106,24 +2109,24 @@ distances once. Its five realizations are shown in
 Figure~\ref{fig:31}.
 \clearpage
 \section*{Acknowledgments and use of AI}
-The project began with a question the author asked about open problems
-in mathematical music theory. The author chose to study six-note
-chords with the same interval counts. The five-point classification
-of Erickson and Jones~\cite{EJ} suggested looking for a single
-description valid in every equal division of the octave. After the
-six-point case, the author extended the question to seven notes.
-For eight notes the initial goal was to determine the largest possible
-number of realizations. Once the bound of twelve was obtained, the
-author proposed completing the classification and treating the three
-weights together. The argument for minimality at weight eight led
-to Lemma~\ref{lem:cover} and the general uniqueness theorem.
+My original aim was to extend the classification of Erickson and
+Jones~\cite{EJ} to Z-related hexachords in every equal division of
+the octave. After the six- and seven-point cases, I asked how many
+inequivalent eight-note chords could share a single interval multiset.
+The answer, twelve, prompted me to pursue a full classification at
+weight eight as well.
 
-The author used OpenAI's ChatGPT throughout this project. In response
-to the author's questions, ChatGPT developed the mathematical
-arguments, designed and implemented the algorithms, ran the
-computations and checks, and drafted and revised the manuscript.
-The checks described in Section~\ref{sec:verify} were carried out
-within the project.
+The general uniqueness theorem grew out of a question about the
+eight-point catalogue. Could a different choice of linear formulas
+describe the same pairs in fewer than $1\,637$ families? The key
+observation in the proof of minimality turned out to be independent
+of the number of points. It appears here as Lemma~\ref{lem:cover}.
+
+I used OpenAI's ChatGPT throughout this project. I chose the research
+questions and directed the investigation. ChatGPT developed the
+mathematical arguments, designed and implemented the algorithms,
+performed the computations and the checks described in
+Section~\ref{sec:verify}, and drafted and revised the manuscript.
 \begin{thebibliography}{99}\setlength{\itemsep}{3pt}
 \bibitem{BG} A. Bekir and S. W. Golomb,
 \href{https://doi.org/10.1109/TIT.2007.899468}{\emph{There are no further counterexamples to S. Piccard's theorem}},

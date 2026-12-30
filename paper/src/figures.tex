@@ -1,31 +1,34 @@
-\definecolor{sea}{HTML}{00685F}
-\definecolor{mid}{HTML}{465E70}
-\definecolor{hair}{HTML}{A6B6BD}
-\definecolor{carmine}{HTML}{B44328}
-\definecolor{ink}{HTML}{172F43}
+% The same dial is used for both figures. A filled dot marks an occupied pitch.
+\newcommand{\braceletdial}[1]{%
+  \draw[lightgray,line width=.68pt] (0,0) circle (1);
+  \pgfmathtruncatemacro{\lastmark}{#1-1}
+  \foreach \pt in {0,...,\lastmark}{
+    \draw[lightgray,line width=.62pt]
+      ({90-360*\pt/#1}:.935)--({90-360*\pt/#1}:1.065);
+  }}
 \newcommand{\pic}[3]{\begin{minipage}{0.244\linewidth}
 \centering
 \begin{tikzpicture}[x=1.42cm,y=1.42cm]
-  \draw[hair,line width=.55pt](0,0) circle (1);
-  \foreach \pt in {0,...,35}{\fill[mid!60] ({90-10*\pt}:1) circle (0.85pt);}
-  \draw[sea!55,line width=.75pt] plot[variable=\p,samples at={#1}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
-  \draw[carmine!75,line width=.8pt] plot[variable=\p,samples at={#2}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
-  \foreach \pt in {#1}{\fill[sea] ({90-10*\pt}:1) circle (2.65pt);}
-  \foreach \pt in {#2}{\fill[carmine] ({90-10*\pt}:1) circle (2.65pt);}
+  \braceletdial{36}
+  \draw[lightgray,line width=.84pt,line join=round]
+    plot[variable=\p,samples at={#1}] ({cos(90-10*\p)},{sin(90-10*\p)}) --cycle;
+  \draw[lightgray,line width=1pt,dash pattern=on 3pt off 2pt]
+    plot[variable=\p,samples at={#2}] ({cos(90-10*\p)},{sin(90-10*\p)});
+  \fill[black] (0,0) circle (1.05pt);
+  \foreach \pt in {#1,#2}{\fill[black] ({90-10*\pt}:1) circle (2.5pt);}
 \end{tikzpicture}\\[1pt]
 {\fontsize{8.6}{10}\selectfont $#3$}
 \end{minipage}}
 \newcommand{\cir}[3]{\begin{minipage}{0.193\linewidth}
 \centering
 \begin{tikzpicture}[x=1.255cm,y=1.255cm]
-  \draw[hair,line width=.55pt](0,0) circle (1);
-  \foreach \pt in {0,...,30}{\fill[mid!72] ({90-360*\pt/31}:1) circle (0.85pt);}
+  \braceletdial{31}
   \foreach \a in {#1}{\foreach \b in {#1}{\ifnum\a<\b
-    \draw[ink!30,line width=.36pt]({90-360*\a/31}:1)--({90-360*\b/31}:1);
+    \draw[lightgray,line width=.58pt]
+      ({90-360*\a/31}:1)--({90-360*\b/31}:1);
     \fi}}
-  \draw[sea,line width=1.5pt]({90-360*#2/31}:1)--({90-360*#3/31}:1);
-  \foreach \pt in {#1}{\fill[ink] ({90-360*\pt/31}:1) circle (2.15pt);}
-  \foreach \pt in {#2,#3}{\fill[sea] ({90-360*\pt/31}:1) circle (2.7pt);}
+  \draw[black,line width=.95pt] ({90-360*#2/31}:1)--({90-360*#3/31}:1);
+  \foreach \pt in {#1}{\fill[black] ({90-360*\pt/31}:1) circle (2.35pt);}
 \end{tikzpicture}\\[-1pt]
 {\fontsize{8.3}{10}\selectfont $#1$}
 \end{minipage}}

@@ -48,7 +48,7 @@ The [verification guide](verification/README.md) maps the programs to the proofs
 
 ## How the project developed
 
-The starting point was a question about mathematical music theory. The author chose six-note chords with equal interval counts and asked how the answer compared with the [five-point classification of Erickson and Jones](https://arxiv.org/abs/2412.08997). This led to the problem of finding formulas for every cyclic group at once.
+The project began with a musical question. Which six-note chords have identical interval counts even though no transposition or inversion turns one into the other? The [five-point classification of Erickson and Jones](https://arxiv.org/abs/2412.08997) suggested looking for a single answer valid in every equal division of the octave.
 
 At six points, 37 templates suffice. The seven-point case raised a second question. Several formulas can produce the same pair, and several pairs can belong to a larger fibre. Counting the overlaps required tracking the intersections of the domains of the gap maps. This also gave a sharp bound at eight points. The author then asked for the full eight-point catalogue.
 
